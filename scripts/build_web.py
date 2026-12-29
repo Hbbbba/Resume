@@ -29,12 +29,10 @@ I18N = {
                  ("cv_en_2page.pdf", "Research resume (PDF), 2 pages"),
                  ("cv_en.pdf", "Full CV (PDF)")],
         "research": "Research",
-        "wireless": "Wireless and LoRa",
         "publications": "Publications",
         "timeline": "Education and experience",
         "teaching": "Teaching and awards",
-        "nav": [("research", "Research"), ("wireless", "Wireless"),
-                ("publications", "Publications"), ("timeline", "Experience")],
+        "nav": [("research", "Research"), ("publications", "Publications"), ("timeline", "Experience")],
         "nav_label": "Sections",
         "works_on": "Works on",
         "more": "More",
@@ -48,12 +46,10 @@ I18N = {
                  ("cv_zh_2page.pdf", "研究方向简历（PDF），2 页"),
                  ("cv_zh.pdf", "完整简历（PDF）")],
         "research": "研究",
-        "wireless": "无线通信与 LoRa",
         "publications": "论文",
         "timeline": "教育与经历",
         "teaching": "教学与奖项",
-        "nav": [("research", "研究"), ("wireless", "无线"),
-                ("publications", "论文"), ("timeline", "经历")],
+        "nav": [("research", "研究"), ("publications", "论文"), ("timeline", "经历")],
         "nav_label": "栏目",
         "works_on": "研究方向",
         "more": "详细",
@@ -228,6 +224,8 @@ def build_timeline(items: list, lang: str) -> str:
 
 def build_page(data: dict, lang: str) -> str:
     profile = data["profile"][lang]
+    # "Other software", the last research item, comes after the wireless projects.
+    projects = data["research"][:-1] + data["wireless"] + data["research"][-1:]
     teaching = "\n".join(f'<li class="row"><p class="body">{prose(pick(x, lang), lang)}</p></li>' for x in data["teaching"] + data["honors_awards"][:3])
     return "\n\n".join([
         f'<main id="{lang}" lang="{I18N[lang]["lang"]}">',
@@ -236,8 +234,7 @@ def build_page(data: dict, lang: str) -> str:
         build_nav(lang),
         '<div class="content">',
         '<div class="row intro">\n<div class="body">\n' + "\n".join(f"<p>{prose(x, lang)}</p>" for x in profile["intro"]) + "\n</div>\n</div>",
-        section("research", lang, build_projects(data["research"], lang)),
-        section("wireless", lang, build_projects(data["wireless"], lang)
+        section("research", lang, build_projects(projects, lang)
                 + f'\n<div class="row"><p class="body">{prose(data["wireless_note"][lang], lang)}</p></div>'),
         section("publications", lang, build_publications(data["publications"], lang)),
         section("timeline", lang, build_timeline(data["timeline"], lang)),
