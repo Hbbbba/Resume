@@ -37,7 +37,11 @@ profile:
     # The first paragraph is also the meta description; the second opens the Chinese short resumes.
     intro:
       - "我是南加州大学博士生，导师是钱风教授。我研究卫星网络和蜂窝网络，以及怎样让传输协议和视频通话在这些网络上更好地工作。此前我研究无线通信，主要是 LoRa。"
-    resume_opening: "研究卫星网络和蜂窝网络：测量、拥塞控制和实时视频。此前研究无线通信，主要是 LoRa。"
+    resume_opening:
+      - label: "卫星与蜂窝网络"
+        items: "测量、链路预测、拥塞控制、多路径传输、实时视频"
+      - label: "无线通信"
+        items: "信号冲突、远距离通信（LoRa）、跨技术通信"
     position: "南加州大学博士生"
     city: "洛杉矶"
     seeking: "寻找 2027 年暑期实习，5 月至 8 月。预计 2028 年 5 月毕业。"

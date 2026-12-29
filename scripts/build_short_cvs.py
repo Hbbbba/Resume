@@ -136,7 +136,8 @@ def build(pages):
     p('南加州大学博士生，现居洛杉矶，预计 2028 年 5 月毕业。')
     if not one:
         sec('研究方向')
-    p(text(profile['resume_opening']))
+    for line in profile['resume_opening']:
+        p(f"<b>{text(line['label'])}：</b>{text(line['items'])}")
     sec('教育经历')
     for index in [0, 2, 4]:
         e = DATA['education'][index]
@@ -178,7 +179,7 @@ def build(pages):
         p('；'.join(text(x) for x in DATA['teaching'] + DATA['honors_awards'][:3]) + '。')
     out = ROOT / 'site' / f'cv_zh_{pages}page.pdf'
     doc = SimpleDocTemplate(str(out), pagesize=letter, rightMargin=44, leftMargin=44,
-                            topMargin=32 if one else 46, bottomMargin=30 if one else 44, title=f'{profile["name"]} - {pages}-page resume',
+                            topMargin=32 if one else 46, bottomMargin=30 if one else 32, title=f'{profile["name"]} - {pages}-page resume',
                             author='Bin Hu')
     doc.build(story)
     actual = len(PdfReader(out).pages)
