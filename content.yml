@@ -1,43 +1,118 @@
 profile:
   en:
     name: Bin Hu
+    tagline: "Networked systems Ph.D. student at USC"
     location: Los Angeles, CA, USA
     photo: "assets/profile.jpg"
+    seeking: "Seeking a Summer 2027 internship (May to August) in software engineering or research."
     bio:
-      - "I am a Ph.D. student in Electrical and Computer Engineering at the University of Southern California, advised by Professor Feng Qian, with expected graduation in May 2028. My research focuses on satellite and cellular/5G networking, networked systems, and self-supervised world models for network control. I combine network measurement, predictive modeling, and systems development to improve application performance under dynamic network conditions. My recent projects explore satellite-link prediction, real-time video communication, and reusable network representations for adaptive streaming and congestion control."
-      - "I am seeking Summer 2027 research internships in networking and systems and am also interested in systems software engineering opportunities."
+      - "I build and measure networked systems whose links change quickly, mainly Starlink and 4G/5G. My work predicts link performance from real measurements and uses those predictions in congestion control and real-time video. My advisor is Prof. Feng Qian, and I expect to graduate in May 2028."
+    page_title: "Bin Hu | Networked Systems Ph.D. Student at USC"
+    description: "Networked systems Ph.D. student at USC working on Starlink and 4G/5G performance prediction, congestion control and real-time video. Seeking a Summer 2027 internship (May to August)."
 
     email:
       - hubin@usc.edu
-      - 292419703@qq.com
 
+    # Used in the PDFs only; the page shows no phone number.
     phone:
       - "+1 6124563527"
-      - "+86 15366075527"
 
     links:
       website: "https://Hbbbba.github.io/Resume/"
-      pdf: "https://Hbbbba.github.io/Resume/cv_en.pdf"
+      linkedin: "https://www.linkedin.com/in/bin-hu-2574b33a0"
 
   zh:
     name: 胡斌
+    tagline: "南加州大学博士生，研究网络系统"
     location: 美国加州洛杉矶
     photo: "assets/profile.jpg"
+    seeking: "正在寻找 2027 年暑期实习（5 月至 8 月），软件工程或研究方向均可。"
     bio:
-      - "我是南加州大学电子与计算机工程博士研究生，导师为钱风教授，预计于 2028 年 5 月毕业。我的研究聚焦于卫星与蜂窝/5G 网络、网络系统以及用于网络控制的自监督世界模型。我结合网络测量、预测建模和系统开发，改善动态网络条件下的应用性能。近期项目涉及卫星链路预测、实时视频通信，以及用于自适应流媒体与拥塞控制的可复用网络表征。"
-      - "我正在寻找 2027 年夏季网络与系统方向的研究实习，也对系统软件工程机会感兴趣。"
+      - "我的工作是搭建和测量链路变化很快的网络系统，主要面向星链（Starlink）和 4G/5G：先用真实测量数据预测链路性能，再把预测用到拥塞控制和实时视频中。导师为钱风教授，预计 2028 年 5 月毕业。"
+    page_title: "胡斌 | 南加州大学网络系统方向博士生"
+    description: "南加州大学博士生，研究星链与 4G/5G 链路性能预测、拥塞控制和实时视频。正在寻找 2027 年暑期实习（5 月至 8 月）。"
 
     email:
       - hubin@usc.edu
-      - 292419703@qq.com
 
     phone:
       - "+1 6124563527"
-      - "+86 15366075527"
 
     links:
       website: "https://Hbbbba.github.io/Resume/"
-      pdf: "https://Hbbbba.github.io/Resume/cv_zh.pdf"
+      linkedin: "https://www.linkedin.com/in/bin-hu-2574b33a0"
+
+# Text between ** marks is shown in bold.
+projects:
+  - title:
+      en: Starlink performance prediction
+      zh: 星链性能预测
+    role:
+      en: First author
+      zh: 第一作者
+    paper: "ACM HotMobile 2026"
+    url: "https://doi.org/10.1145/3789514.3792058"
+    details:
+      - en: "Cut throughput prediction error by **72%** (29.5 to 8.4 Mbps) and latency error by **46%** (26.3 to 14.3 ms) against a published LSTM-based model on real Starlink measurements."
+        zh: "在真实星链测量数据上，与已发表的 LSTM 模型相比，吞吐量预测误差降低 **72%**（29.5 降至 8.4 Mbps），时延预测误差降低 **46%**（26.3 降至 14.3 毫秒）。"
+      - en: "Reimplemented three satellite transport designs (SaTCP, SatPipe, LeoCC) on a Starlink testbed and added the predictions to their CUBIC- and BBR-based rate control, raising throughput by **up to 20%**."
+        zh: "在星链测试平台上复现 SaTCP、SatPipe、LeoCC 三种卫星传输方案，并把预测结果加入其基于 CUBIC 和 BBR 的速率控制，吞吐量**最多提高 20%**。"
+      - en: "Built a PyTorch pipeline that joins Starlink dish telemetry with satellite orbit data to predict the next satellite connection and per-second throughput and latency."
+        zh: "用 PyTorch 搭建预测流程，结合星链终端遥测与卫星轨道数据，预测下一次卫星连接以及逐秒的吞吐量和时延。"
+
+  - title:
+      en: Prediction-driven video calls over satellite
+      zh: 预测驱动的卫星视频通话
+    role:
+      en: First author
+      zh: 第一作者
+    paper:
+      en: IEEE INFOCOM 2026 poster
+      zh: IEEE INFOCOM 2026 海报
+    url: "https://doi.org/10.1109/INFOCOM59046.2026.11571440"
+    details:
+      - en: "Developed a Docker-based WebRTC system that records video-call quality over Starlink for repeatable experiments."
+        zh: "开发基于 Docker 的 WebRTC 测量系统，记录星链上的视频通话质量，实验可重复进行。"
+      - en: "Co-designed a video pipeline that sends essential data before a predicted link drop and reconstructs the missing content."
+        zh: "合作设计视频传输方案：在预测到链路变差之前先发送关键数据，之后重建缺失的画面。"
+
+  - title:
+      en: Starlink and 4G/5G measurement study
+      zh: 星链与 4G/5G 移动测量
+    role:
+      en: Co-first author
+      zh: 共同第一作者
+    paper: "ACM CoNEXT Companion 2023"
+    url: "https://doi.org/10.1145/3624354.3630588"
+    details:
+      - en: "Showed in trace-driven emulation that MPTCP with tuned buffers delivers **30–66%** more throughput than the better single network."
+        zh: "基于实测轨迹的仿真表明，调整缓冲区后，MPTCP 的吞吐量比两者中较好的单一网络高 **30%–66%**。"
+      - en: "Compared two Starlink setups with three cellular carriers over **3,800 km** of driving in five U.S. states (1,239 tests, 9,083 minutes of traces)."
+        zh: "驾车行驶 **3,800 公里**，途经美国五个州，对比两种星链配置与三家蜂窝运营商（1,239 次测试，9,083 分钟轨迹数据）。"
+
+  - title:
+      en: Self-supervised model for network control
+      zh: 面向网络控制的自监督模型
+    role:
+      en: Ongoing
+      zh: 进行中
+    details:
+      - en: "Develop a 4M-parameter world model pretrained on network telemetry from **450,000+** Puffer video streams (225,000+ viewer sessions)."
+        zh: "开发一个 400 万参数的世界模型，用 Puffer 平台 **45 万余条**视频流（22.5 万余个观看会话）的网络遥测数据进行预训练。"
+      - en: "Evaluated its transfer from adaptive streaming to congestion control, with the model frozen and only a linear readout fitted on 20 traces. Capacity forecast error (MSLE) was **0.84 versus 1.93** without pretraining, in open-loop emulation."
+        zh: "评估模型从自适应码率流媒体到拥塞控制的迁移效果：冻结模型，只用 20 条轨迹拟合线性读出层。在开环仿真中，容量预测误差（MSLE）为 **0.84，未经预训练时为 1.93**。"
+
+  - title:
+      en: Multipath transport and mobile systems
+      zh: 多路径传输与移动端系统
+    role:
+      en: Python, C++, Java
+      zh: Python、C++、Java
+    details:
+      - en: "Built client, server and Raspberry Pi relay software that sends numbered UDP packets over two Starlink links and removes duplicates on arrival."
+        zh: "编写客户端、服务端和树莓派中继程序，通过两条星链链路发送带编号的 UDP 数据包，并在接收端去重。"
+      - en: "Contributed to an Android client that measures latency and packet loss, and to rebuilding NIER, a neural low-bitrate video-conferencing model, for Android phones."
+        zh: "参与开发测量时延和丢包率的 Android 客户端，并参与重建低码率神经视频会议模型 NIER，使其能在 Android 手机上运行。"
 
 education:
   - institution:
@@ -145,6 +220,17 @@ education:
       zh: 2015年9月 – 2019年6月
 
 publications:
+  - title: "Predicting Connectivity and Link Performance in Dynamic LEO Satellite Networks"
+    authors:
+      - Bin Hu
+      - Feng Qian
+      - Ahmad Hassan
+      - Z. Morley Mao
+      - Zhi-Li Zhang
+    venue: "International Workshop on Mobile Computing Systems and Applications (HotMobile)"
+    year: 2026
+    doi: "10.1145/3789514.3792058"
+
   - title: "Prediction-Driven QoE Optimization for Video Calls over LEO Satellite Networks"
     authors:
       - Bin Hu
@@ -157,19 +243,6 @@ publications:
       zh: 海报论文
     doi: "10.1109/INFOCOM59046.2026.11571440"
     year: 2026
-    
-
-
-  - title: "Predicting Connectivity and Link Performance in Dynamic LEO Satellite Networks"
-    authors:
-      - Bin Hu
-      - Feng Qian
-      - Ahmad Hassan
-      - Z. Morley Mao
-      - Zhi-Li Zhang
-    venue: "ACM Workshop on Hot Topics in Mobile Computing (HotMobile)"
-    year: 2026
-
 
   - title: "Joint Multidimensional Features for LoRa Reception in Burst Traffic"
     authors:
@@ -196,6 +269,7 @@ publications:
       - Shuai Wang
     venue: "USENIX Symposium on Networked Systems Design and Implementation (NSDI)"
     year: 2024
+    url: "https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao"
 
   - title: "LEO Satellite vs. Cellular Networks: Exploring the Potential for Synergistic Integration"
     authors:
@@ -211,6 +285,7 @@ publications:
       en: "Co-first author (equal contribution)"
       zh: "共同第一作者（同等贡献）"
     year: 2023
+    doi: "10.1145/3624354.3630588"
 
   - title: "Leveraging Fine-Grained Self-Correlation in Detecting Collided LoRa Transmissions"
     authors:
@@ -220,6 +295,7 @@ publications:
       - Shuai Wang
     venue: "International Conference on Wireless Algorithms, Systems, and Applications (WASA)"
     year: 2021
+    doi: "10.1007/978-3-030-86137-7_53"
 
   - title: "SCLoRa: Leveraging Multi-Dimensionality in Decoding Collided LoRa Transmissions"
     authors:
@@ -230,42 +306,22 @@ publications:
       - Tian He
     venue: "IEEE International Conference on Network Protocols (ICNP)"
     year: 2020
+    doi: "10.1109/ICNP49622.2020.9259397"
 
+# The projects above belong to the first entry; the PDFs list them there.
 experience:
   - organization:
       en: University of Southern California / University of Minnesota
       zh: 南加州大学 / 明尼苏达大学双城分校
     role:
-      en: Ph.D. Student
+      en: Ph.D. Researcher
       zh: 博士研究生
     period:
       en: Aug. 2022 – Present
       zh: 2022年8月 – 至今
     details:
-      - en: "Satellite network measurement, prediction, and optimization (HotMobile 2026): Contributed to a hierarchical prediction framework combining satellite geometry and network telemetry to predict upcoming connections, connection-window performance, and per-second link dynamics for proactive satellite-aware optimization."
-        zh: "卫星网络测量、预测与优化（HotMobile 2026）：合作提出融合卫星几何信息与网络遥测的分层框架，预测下一次连接、连接窗口性能及逐秒链路变化，支持主动式卫星网络优化。"
-      - en: "Collected and synchronized network measurements and satellite information, preprocessed training data, and built PyTorch models for network and satellite prediction."
-        zh: "采集并同步网络测量数据与卫星信息，预处理训练数据，使用 PyTorch 构建网络与卫星预测模型。"
-      - en: "Contributed to Android client development for network experiments measuring latency and packet loss; used Python, C++, and Java across these systems projects."
-        zh: "参与测量时延与丢包率的 Android 实验客户端开发；在上述系统项目中使用 Python、C++ 与 Java。"
-      - en: "Real-system evaluation on Starlink achieved throughput and latency prediction mean absolute errors of 8.37 Mbps and 14.25 ms, respectively, versus 29.54 Mbps and 26.31 ms for a self-similar baseline."
-        zh: "在真实 Starlink 系统上的评估中，吞吐量与时延预测的平均绝对误差分别为 8.37 Mbps 和 14.25 ms，自相似基线分别为 29.54 Mbps 和 26.31 ms。"
-      - en: "Satellite-cellular integration (CoNEXT Companion 2023, co-first author): Compared two Starlink configurations and three 4G/5G cellular carriers over 3,800+ km (1,239 tests). The study's buffer-tuned MPTCP emulation achieved 30-66% higher throughput than the better single path."
-        zh: "卫星与蜂窝网络测量及融合（CoNEXT Companion 2023，共同第一作者）：合作开展两种 Starlink 配置与三家 4G/5G 蜂窝运营商的对比研究，涵盖美国五州、逾 3,800 公里及 1,239 次测试；基于实测轨迹的 MPTCP 仿真在调整系统缓冲区后，相比更优单路径吞吐量提高 30%-66%。"
-      - en: "Multipath networking: Built client, server, and proxy components using Raspberry Pi relay nodes; increased throughput by 50-80% and reduced packet-loss rate to about one-tenth of the single-satellite baseline."
-        zh: "多路径网络：使用 Raspberry Pi 中继节点构建客户端、服务端与代理组件；相比单条卫星连接，吞吐量提高 50%-80%，丢包率降至约十分之一。"
-      - en: "Proposed a multi-satellite extension that prioritizes essential video information on higher-quality paths; preliminary measurements showed higher aggregate throughput and lower packet loss than single-dish configurations."
-        zh: "提出多卫星扩展设计，优先通过高质量路径传输关键视频信息；初步测量显示，相比单终端配置可提高总吞吐量并降低丢包率。"
-      - en: "WebRTC video-call optimization (INFOCOM 2026 Poster): Developed a WebRTC-based measurement system for satellite video calls using Docker. Contributed to a prediction-driven design that adapts video transmission and reconstruction to anticipated link degradation."
-        zh: "WebRTC 视频通话优化（INFOCOM 2026 海报）：开发基于 WebRTC 的卫星视频通话质量测量系统，在项目中使用 Docker，支持海报论文研究；合作提出预测驱动的传输与重建设计，提前适应卫星链路性能下降。"
-      - en: "NIER - neural-enhanced low-bitrate video conferencing: Contributed to rebuilding the neural model for Android phones; NIER reconstructs video from sparse keypoints and reference images."
-        zh: "NIER - 神经增强低码率视频会议：参与面向 Android 手机的神经模型重建；NIER 利用稀疏关键点与参考图像重建视频。"
-      - en: "Net-JEPA: Contribute to research on a 4M-parameter self-supervised world model that learns reusable network dynamics from telemetry for adaptive bitrate streaming (ABR) and congestion control (CC)."
-        zh: "Net-JEPA：参与约 400 万参数的自监督世界模型研究，从网络遥测学习可复用的网络动态表征，支持自适应码率流媒体（ABR）与拥塞控制（CC）。"
-      - en: "The framework combines latent dynamics prediction with lightweight linear readouts and model predictive control; ABR pretraining uses over 450,000 Puffer streams spanning more than 225,000 viewer sessions."
-        zh: "该框架结合潜在动态预测、轻量线性读出与模型预测控制；ABR 预训练使用超过 45 万条 Puffer 流记录，覆盖逾 22.5 万个观看会话。"
-      - en: "In trace-driven evaluation, the frozen ABR-pretrained model transfers to CC by fitting only the readout on 20 traces, achieving capacity forecast MSLE of 0.84 versus 1.93 for random initialization in an open-loop fluid-queue emulator."
-        zh: "在轨迹驱动评估中，冻结 ABR 预训练模型，仅用 20 条轨迹拟合读出即可迁移至 CC；在开环流体队列仿真器中，容量预测 MSLE 为 0.84，随机初始化基线为 1.93。"
+      - en: "Collect and synchronize network measurements and satellite data, and build PyTorch models for network and satellite prediction."
+        zh: "采集并同步网络测量数据与卫星信息，用 PyTorch 构建网络与卫星预测模型。"
 
   - organization:
       en: Singapore University of Technology and Design (SUTD)
@@ -277,59 +333,25 @@ experience:
       en: May 2021 – Apr. 2022
       zh: 2021年5月 – 2022年4月
     details:
-      - en: "Researched explainable AI (XAI) for automatic modulation classification"
-        zh: "开展面向自动调制识别（AMC）的可解释人工智能（XAI）研究"
-      - en: "Combined XAI techniques with wireless communication systems"
-        zh: "将可解释人工智能方法与无线通信系统结合"
-      - en: "Designed interpretable ML models for signal classification"
-        zh: "设计用于信号分类的可解释机器学习模型"
-
-  - organization:
-      en: Singapore University of Technology and Design (SUTD)
-      zh: 新加坡科技设计大学（SUTD）
-    role:
-      en: Research Assistant
-      zh: 研究助理
-    period:
-      en: Jul. 2021
-      zh: 2021年7月
-    details:
-      - en: "Designed and implemented an AI-based software modulator"
-        zh: "设计并实现基于人工智能的软件调制器"
+      - en: "Implemented a neural-network software modulator for IoT gateways (co-author, USENIX NSDI 2024)."
+        zh: "实现面向物联网网关的神经网络软件调制器（USENIX NSDI 2024，合作者）。"
+      - en: "Designed interpretable machine-learning models that classify radio signal modulation."
+        zh: "设计可解释的机器学习模型，识别无线信号的调制方式。"
 
   - organization:
       en: Southeast University (SEU)
       zh: 东南大学（SEU）
     role:
-      en: Graduate Student Researcher
-      zh: 研究生科研人员
+      en: Graduate Researcher
+      zh: 硕士研究生
     period:
-      en: Sept. 2019 – Oct. 2020
-      zh: 2019年9月 – 2020年10月
+      en: Sept. 2019 – Oct. 2020; Jun. 2021
+      zh: 2019年9月 – 2020年10月；2021年6月
     details:
-      - en: "Studied concurrent communication in LoRa networks"
-        zh: "研究 LoRa 网络中的并发通信问题"
-      - en: "Designed and evaluated a multi-dimensional demodulator"
-        zh: "设计并评估多维解调器"
-      - en: "Published ICNP 2020 paper on collided LoRa transmission decoding"
-        zh: "发表关于冲突 LoRa 传输解码的 ICNP 2020 论文"
-
-  - organization:
-      en: Southeast University (SEU)
-      zh: 东南大学（SEU）
-    role:
-      en: Graduate Student Researcher
-      zh: 研究生科研人员
-    period:
-      en: Jun. 2021
-      zh: 2021年6月
-    details:
-      - en: "Focused on collision detection in wireless transmission"
-        zh: "聚焦无线传输中的冲突检测问题"
-      - en: "Implemented fine-grained self-correlation detector"
-        zh: "实现细粒度自相关检测器"
-      - en: "Published WASA 2021 paper"
-        zh: "发表 WASA 2021 论文"
+      - en: "Designed and evaluated SCLoRa, a demodulator that separates collided LoRa transmissions using several signal features (first author, IEEE ICNP 2020)."
+        zh: "设计并评估 SCLoRa 解调器，利用多种信号特征分离发生冲突的 LoRa 传输（IEEE ICNP 2020，第一作者）。"
+      - en: "Implemented a self-correlation detector for collided LoRa packets (WASA 2021)."
+        zh: "实现基于自相关的 LoRa 冲突数据包检测器（WASA 2021）。"
 
 funded_projects:
   - sponsor:
@@ -355,16 +377,18 @@ industry_experience:
       en: Guangzhou Desheng Artificial Intelligence Technology Co. Ltd.
       zh: 广州德晟人工智能科技有限公司
     role:
-      en: Algorithm Engineer (Intern)
+      en: Algorithm Engineer Intern
       zh: 算法工程师（实习）
     period:
       en: Aug. 2018
       zh: 2018年8月
     details:
-      - en: "Developed camera-based assisted driving systems"
-        zh: "开发基于摄像头的辅助驾驶系统"
-      - en: "Implemented driver behavior detection and warning algorithms"
-        zh: "实现驾驶员行为检测与预警算法"
+      - en: "Implemented driver-behavior detection and warning algorithms for a camera-based driver-assistance system."
+        zh: "为基于摄像头的辅助驾驶系统实现驾驶员行为检测与预警算法。"
+
+teaching:
+  - en: "Teaching Assistant, EE 250 Distributed Systems and the Internet of Things, USC, Spring 2024"
+    zh: "助教，EE 250 分布式系统与物联网，南加州大学，2024 年春季学期"
 
 honors_awards:
   - en: "Student Travel Grant, ACM HotMobile 2026"
@@ -381,114 +405,27 @@ honors_awards:
     zh: "东南大学计算机科学与工程学院优秀学生（2016）"
 
 skills:
-  research:
-    - en: Self-Supervised Learning and Network World Models
-      zh: 自监督学习与网络世界模型
-    - en: Model Predictive Control for Networked Systems
-      zh: 面向网络系统的模型预测控制
-    - en: Satellite and Cellular/5G Network Measurement
-      zh: 卫星与蜂窝/5G 网络测量
-    - en: Network Measurement and Performance Prediction
-      zh: 网络测量与性能预测
-    - en: Real-Time Video Systems
-      zh: 实时视频系统
-    - en: Signal Processing and Digital Communication
-      zh: 信号处理与数字通信
-    - en: Wireless Communication Systems
-      zh: 无线通信系统
-    - en: Explainable Artificial Intelligence (XAI)
-      zh: 可解释人工智能（XAI）
-
-  tools_platforms:
-    - en: Git
-      zh: Git
-    - en: Docker
-      zh: Docker
-    - en: Wireshark / tcpdump
-      zh: Wireshark / tcpdump
-    - en: TCP/UDP Socket Programming
-      zh: TCP/UDP 套接字编程
-    - en: Raspberry Pi
-      zh: Raspberry Pi
-    - en: Android App Development for Network Measurement
-      zh: 面向网络测量的 Android 应用开发
-    - en: PyTorch
-      zh: PyTorch
-    - en: Linux
-      zh: Linux
-    - en: WebRTC
-      zh: WebRTC
-    - en: Packet Capture and Analysis
-      zh: 数据包捕获与分析
-    - en: GNU Radio
-      zh: GNU Radio
-    - en: MATLAB Toolboxes
-      zh: MATLAB 工具箱
-    - en: Software-Defined Radio (SDR)
-      zh: 软件定义无线电（SDR）
-
-  programming:
-    - en: Python
-      zh: Python
-    - en: C/C++
-      zh: C/C++
-    - en: Java
-      zh: Java
-    - en: MATLAB
-      zh: MATLAB
-
-references:
-  - name:
-      en: Feng Qian
-      zh: 钱风
-    title:
-      en: Associate Professor
-      zh: 副教授
-    affiliation:
-      en: University of Southern California
-      zh: 南加州大学
-    email: fengqian@usc.edu
-
-  - name:
-      en: Tian He
-      zh: 何田
-    title:
-      en: Professor, ACM/IEEE Fellow
-      zh: 教授，ACM/IEEE Fellow
-    affiliation:
-      en: Southeast University
-      zh: 东南大学
-    email: tianhe@seu.edu.cn
-
-  - name:
-      en: Shuai Wang
-      zh: 王帅
-    title:
-      en: Professor
-      zh: 教授
-    affiliation:
-      en: Southeast University
-      zh: 东南大学
-    email: shuaiwang@seu.edu.cn
-
-  - name:
-      en: Zhimeng Yin
-      zh: 尹知萌
-    title:
-      en: Associate Professor
-      zh: 副教授
-    affiliation:
-      en: City University of Hong Kong
-      zh: 香港城市大学
-    email: zhimeyin@cityu.edu.hk
-
-  - name:
-      en: Wenchao Jiang
-      zh: 蒋文超
-    title:
-      en: Assistant Professor
-      zh: 助理教授
-    affiliation:
-      en: Singapore University of Technology and Design
-      zh: 新加坡科技设计大学
-    email: wenchao_jiang@sutd.edu.sg
+  - label:
+      en: Languages
+      zh: 编程语言
+    items:
+      en: "Python, C/C++, Java, SQL, MATLAB"
+      zh: "Python、C/C++、Java、SQL、MATLAB"
+  - label:
+      en: Networking
+      zh: 网络
+    items:
+      en: "TCP congestion control (CUBIC, BBR), MPTCP, UDP sockets, WebRTC, Wireshark/tcpdump, network measurement"
+      zh: "TCP 拥塞控制（CUBIC、BBR）、MPTCP、UDP 套接字、WebRTC、Wireshark/tcpdump、网络测量"
+  - label:
+      en: Machine learning
+      zh: 机器学习
+    items:
+      en: "PyTorch, time-series forecasting, LSTM, self-supervised learning"
+      zh: "PyTorch、时间序列预测、LSTM、自监督学习"
+  - label:
+      en: Systems and tools
+      zh: 系统与工具
+    items:
+      en: "Linux, Docker, Android, Raspberry Pi, gRPC, Git, GNU Radio/SDR"
+      zh: "Linux、Docker、Android、树莓派、gRPC、Git、GNU Radio/SDR"

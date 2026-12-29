@@ -70,8 +70,12 @@ jobs:
           test -f site/cv_zh.pdf
           echo "Generated site/cv_en.pdf and site/cv_zh.pdf"
 
-      - name: Build one-page and two-page resumes (English and Chinese)
-        run: python scripts/build_short_cvs.py
+      # The English one-page and two-page resumes are finished PDFs kept in site/.
+      - name: Build one-page and two-page resumes (Chinese)
+        run: |
+          python scripts/build_short_cvs.py
+          test -f site/cv_en_1page.pdf
+          test -f site/cv_en_2page.pdf
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

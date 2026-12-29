@@ -50,6 +50,13 @@ def bold_my_name(author: str, my_name: str = "Bin Hu") -> str:
 def section(title: str) -> str:
     return r"\section*{" + latex_escape(title).upper() + "}\n" + r"\vspace{-2pt}\hrule\vspace{8pt}" + "\n"
 
+def rich(s: str) -> str:
+    """Escape text and turn **marked** parts into bold."""
+    return re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", latex_escape(s))
+
+def plain_items(lines: list[str]) -> str:
+    return "\n".join([r"\begin{itemize}", *(r"\item " + rich(x) for x in lines), r"\end{itemize}"]) + "\n"
+
 def itemize(lines: list[str]) -> str:
     if not lines:
         return ""
@@ -82,7 +89,7 @@ def latex_doc(data: dict, lang: str) -> str:
             "funded_projects": "Funded Projects",
             "industry_experience": "Industry Experience",
             "honors_awards": "Honors & Awards",
-            "references": "References",
+            "teaching": "Teaching",
             "research_area": "Research Area",
             "advisor": "Advisor",
         },
@@ -98,7 +105,7 @@ def latex_doc(data: dict, lang: str) -> str:
             "funded_projects": "科研项目",
             "industry_experience": "工业界经历",
             "honors_awards": "荣誉奖项",
-            "references": "推荐人",
+            "teaching": "教学经历",
             "research_area": "研究方向",
             "advisor": "导师",
         },
@@ -122,6 +129,9 @@ def latex_doc(data: dict, lang: str) -> str:
     if website:
         show = re.sub(r"^https?://", "", website)
         link_parts.append(labels["website"] + ": " + href(website, show))
+    linkedin = links.get("linkedin", "")
+    if linkedin:
+        link_parts.append("LinkedIn: " + href(linkedin, re.sub(r"^https?://(www\.)?", "", linkedin)))
     link_line = " \\quad ".join(link_parts)
 
     header_lines = []
@@ -165,16 +175,23 @@ def latex_doc(data: dict, lang: str) -> str:
     exp = data.get("experience", []) or []
     if exp:
         parts.append(section(labels["experience"]))
-        for e in [exp[i] for i in [0, 1, 2, 4, 3]]:
+        for i, e in enumerate(exp):
             org = latex_escape(pick_lang_value(e.get("organization", ""), lang))
             role = latex_escape(pick_lang_value(e.get("role", ""), lang))
             period = latex_escape(pick_lang_value(e.get("period", ""), lang))
             details = e.get("details", []) or []
             parts.append(r"\textbf{" + org + r"}" + (r"\hfill " + period if period else "") + r"\\")
             if role:
-                parts.append(r"\textbf{" + role + r"}\\")
+                parts.append(r"\textbf{" + role + r"}")
             if details:
-                parts.append(itemize([pick_lang_value(x, lang) for x in details]))
+                parts.append(plain_items([pick_lang_value(x, lang) for x in details]))
+            if i == 0:  # the projects belong to the Ph.D. entry
+                for p in data["projects"]:
+                    side = latex_escape(pick_lang_value(p.get("role", ""), lang))
+                    if p.get("url"):
+                        side += ("，" if lang == "zh" else ", ") + href(p["url"], pick_lang_value(p["paper"], lang))
+                    parts.append(r"\textbf{" + latex_escape(pick_lang_value(p["title"], lang)) + r"}\hfill " + side)
+                    parts.append(plain_items([pick_lang_value(x, lang) for x in p["details"]]))
             parts.append(r"\vspace{4pt}")
 
     pubs = data.get("publications", []) or []
@@ -190,7 +207,7 @@ def latex_doc(data: dict, lang: str) -> str:
             note = latex_escape(pick_lang_value(p.get("note", ""), lang)) if p.get("note") else ""
             volume = latex_escape(str(p.get("volume", ""))) if p.get("volume") else ""
             pages = latex_escape(str(p.get("pages", ""))) if p.get("pages") else ""
-            doi = latex_escape(str(p.get("doi", ""))) if p.get("doi") else ""
+            doi = str(p.get("doi") or "")
 
             author_str = ", ".join([
                 bold_my_name(pick_lang_value(a, lang), "Bin Hu") for a in authors
@@ -217,19 +234,17 @@ def latex_doc(data: dict, lang: str) -> str:
                 parts.append(r"\textbf{" + meta + r"}\\")
             if doi:
                 parts.append(r"DOI: " + href("https://doi.org/" + doi, doi) + r"\\")
+            elif p.get("url"):
+                parts.append(href(p["url"], re.sub(r"^https?://(www\.)?", "", p["url"])) + r"\\")
             parts.append(r"\vspace{2pt}\end{minipage}")
         parts.append(r"\end{enumerate}")
 
-    skills = data.get("skills", {}) or {}
+    skills = data.get("skills", []) or []
     if skills:
         parts.append(section("Technical Skills" if lang == "en" else "技术技能"))
-        categories = {
-            "en": {"programming": "Programming", "research": "Research", "tools_platforms": "Tools & Platforms"},
-            "zh": {"programming": "编程语言", "research": "研究领域", "tools_platforms": "工具与平台"},
-        }[lang]
+        colon = "：" if lang == "zh" else ": "
         parts.append(itemize([
-            label + ": " + ", ".join(pick_lang_value(x, lang) for x in skills.get(key, []))
-            for key, label in categories.items() if skills.get(key)
+            pick_lang_value(s["label"], lang) + colon + pick_lang_value(s["items"], lang) for s in skills
         ]))
 
     funded = data.get("funded_projects", []) or []
@@ -259,36 +274,21 @@ def latex_doc(data: dict, lang: str) -> str:
             details = e.get("details", []) or []
             parts.append(r"\textbf{" + org + r"}" + (r"\hfill " + period if period else "") + r"\\")
             if role:
-                parts.append(r"\textbf{" + role + r"}\\")
+                parts.append(r"\textbf{" + role + r"}")
             if details:
                 parts.append(itemize([pick_lang_value(x, lang) for x in details]))
             parts.append(r"\vspace{4pt}")
+
+    teaching = data.get("teaching", []) or []
+    if teaching:
+        parts.append(section(labels["teaching"]))
+        parts.append(plain_items([pick_lang_value(x, lang) for x in teaching]))
 
     honors = data.get("honors_awards", []) or []
     if honors:
         parts.append(section(labels["honors_awards"]))
         parts.append(itemize([pick_lang_value(x, lang) for x in honors]))
 
-    refs = data.get("references", []) or []
-    if refs:
-        parts.append(section(labels["references"]))
-        for r in refs:
-            nm = latex_escape(pick_lang_value(r.get("name", ""), lang))
-            tt = latex_escape(pick_lang_value(r.get("title", ""), lang))
-            aff = latex_escape(pick_lang_value(r.get("affiliation", ""), lang))
-            em = r.get("email", "")
-
-            parts.append(r"\noindent\textbf{" + nm + r"}\par")
-            if tt:
-                parts.append(r"\noindent " + tt + r"\par")
-            if aff:
-                parts.append(r"\noindent " + aff + r"\par")
-            if em:
-                parts.append(
-                    r"\noindent " + latex_escape(labels["email"]) + ": " + href("mailto:" + em, em) + r"\par"
-                )
-
-            parts.append(r"\addvspace{8pt}")
     body = "\n".join(parts)
 
     if lang == "zh":
@@ -325,6 +325,7 @@ __EXTRA_FONT__
 \renewcommand\thesection{}
 \renewcommand\section{\@startsection{section}{1}{0pt}%
   {-0.8ex}{0.6ex}{\normalfont\bfseries\MakeUppercase}}
+\@beginparpenalty=10000 % keep a heading with its bullets
 \makeatother
 
 \usepackage{enumitem}
