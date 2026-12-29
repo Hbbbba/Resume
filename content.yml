@@ -608,8 +608,8 @@ skills:
       en: "Systems"
       zh: "系统"
     items:
-      en: "Linux, Docker, AWS, gRPC, Android, Raspberry Pi, GNU Radio and USRP, Git"
-      zh: "Linux、Docker、AWS、gRPC、Android、树莓派、GNU Radio 和 USRP、Git"
+      en: "Linux, Docker, AWS, gRPC, Android, Raspberry Pi, Git"
+      zh: "Linux、Docker、AWS、gRPC、Android、树莓派、Git"
   - label:
       en: "Machine learning"
       zh: "机器学习"

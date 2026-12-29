@@ -50,8 +50,20 @@ def bold_my_name(author: str, my_name: str = "Bin Hu") -> str:
 def section(title: str) -> str:
     return r"\section*{" + latex_escape(title).upper() + "}\n" + r"\nobreak\vspace{-2pt}\hrule\nobreak\vspace{8pt}\nobreak" + "\n"
 
+def bullet_text(s: str) -> str:
+    """Escaped text; the last characters of a Chinese bullet stay together, so none ends in a line of one or two."""
+    if not re.search(r"[\u4e00-\u9fff]", s) or len(s) < 30:
+        return latex_escape(s)
+    start = len(s) - 6
+    while re.match(r"[!-~]{2}", s[start - 1:start + 1]) or s[start] in "，。；：、） ":
+        start -= 1
+    # The glue fills the line if it breaks here and cancels out if it does not.
+    gap = r"\nobreak\hskip 0pt plus 6em\penalty0\hskip 0pt plus -6em\relax "
+    space = " " if s[start - 1] == " " else ""
+    return latex_escape(s[:start].rstrip()) + (r"\ " if space else "") + gap + r"\mbox{" + latex_escape(s[start:]) + "}"
+
 def plain_items(lines: list[str]) -> str:
-    return "\n".join([r"\begin{itemize}", *(r"\item " + latex_escape(x) for x in lines), r"\end{itemize}"]) + "\n"
+    return "\n".join([r"\begin{itemize}", *(r"\item " + bullet_text(x) for x in lines), r"\end{itemize}"]) + "\n"
 
 def itemize(lines: list[str]) -> str:
     if not lines:
@@ -60,9 +72,9 @@ def itemize(lines: list[str]) -> str:
     for x in lines:
         segments = re.split(r"(: |：)", x, maxsplit=1)
         if len(segments) == 3:
-            out.append(r"\item \textbf{" + latex_escape(segments[0] + segments[1]) + "}" + latex_escape(segments[2]))
+            out.append(r"\item \textbf{" + latex_escape(segments[0] + segments[1]) + "}" + bullet_text(segments[2]))
         else:
-            out.append(r"\item " + latex_escape(x))
+            out.append(r"\item " + bullet_text(x))
     out.append(r"\end{itemize}")
     return "\n".join(out) + "\n"
 
