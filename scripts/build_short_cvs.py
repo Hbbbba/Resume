@@ -68,9 +68,9 @@ def build(pages):
     p('工程与科研经历' if pages == 1 else '科研与工程经历', section)
     job(DATA['experience'][0], with_details=pages == 2)
     for project in DATA['projects']:
-        side = text(project['role'])
+        side = text(project.get('role', ''))
         if project.get('url'):
-            side += f"，<link href=\"{project['url']}\">{text(project['paper'])}</link>"
+            side += f"{'，' if side else ''}<link href=\"{project['url']}\">{text(project['paper'])}</link>"
         p(f"{text(project['title'])} | {side}", heading)
         bullets(project['details'][:2] if pages == 1 else project['details'])
     for e in DATA['experience'][1:] + DATA['industry_experience']:

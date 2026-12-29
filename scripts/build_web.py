@@ -112,7 +112,7 @@ def build_projects(items: list, lang: str) -> str:
     for p in items:
         right = h(pick(p.get("role"), lang))
         if p.get("url"):
-            right += h(I18N[lang]["list_sep"]) + link(p["url"], pick(p["paper"], lang))
+            right += (h(I18N[lang]["list_sep"]) if right else "") + link(p["url"], pick(p["paper"], lang))
         out.append(item(h(pick(p["title"], lang)), right, bullets(p["details"], lang)))
     return section("projects", lang, "\n".join(out))
 

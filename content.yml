@@ -79,9 +79,6 @@ projects:
   - title:
       en: Starlink and 4G/5G measurement study
       zh: 星链与 4G/5G 移动测量
-    role:
-      en: Co-first author
-      zh: 共同第一作者
     paper: "ACM CoNEXT Companion 2023"
     url: "https://doi.org/10.1145/3624354.3630588"
     details:
@@ -281,9 +278,6 @@ publications:
       - Feng Qian
       - Zhi-Li Zhang
     venue: "ACM CoNEXT Companion"
-    note:
-      en: "Co-first author (equal contribution)"
-      zh: "共同第一作者（同等贡献）"
     year: 2023
     doi: "10.1145/3624354.3630588"
 

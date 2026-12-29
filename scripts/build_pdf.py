@@ -189,7 +189,7 @@ def latex_doc(data: dict, lang: str) -> str:
                 for p in data["projects"]:
                     side = latex_escape(pick_lang_value(p.get("role", ""), lang))
                     if p.get("url"):
-                        side += ("，" if lang == "zh" else ", ") + href(p["url"], pick_lang_value(p["paper"], lang))
+                        side += (("，" if lang == "zh" else ", ") if side else "") + href(p["url"], pick_lang_value(p["paper"], lang))
                     parts.append(r"\textbf{" + latex_escape(pick_lang_value(p["title"], lang)) + r"}\hfill " + side)
                     parts.append(plain_items([pick_lang_value(x, lang) for x in p["details"]]))
             parts.append(r"\vspace{4pt}")
