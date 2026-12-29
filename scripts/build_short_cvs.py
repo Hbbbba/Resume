@@ -133,7 +133,7 @@ def build(pages):
     p(' | '.join([link('mailto:' + email, email), '+1 (612) 456-3527',
                   link(profile['links']['website'], 'hbbbba.github.io/Resume'),
                   link(linkedin, linkedin.split('www.')[-1])]))
-    p('南加州大学博士生，现居洛杉矶，预计 2028 年 5 月毕业。可在 2027 年 5 月至 8 月实习。')
+    p('南加州大学博士生，现居洛杉矶，预计 2028 年 5 月毕业。')
     if not one:
         sec('研究方向')
     p(text(profile['resume_opening']))
