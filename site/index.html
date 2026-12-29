@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bin Hu, Ph.D. student at USC: Starlink and 5G networking</title>
-<meta name="description" content="I am a Ph.D. student at the University of Southern California, advised by Feng Qian. I study how Starlink and 5G links behave, and how transport protocols and video calls can keep up with them.">
+<meta name="description" content="I am a Ph.D. student at the University of Southern California, advised by Feng Qian. My research is on satellite and cellular networks, and on making transport protocols and video calls work well over them. Before that I worked on wireless communication, mainly LoRa.">
 <link rel="canonical" href="https://Hbbbba.github.io/Resume/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Bin Hu, Ph.D. student at USC: Starlink and 5G networking">
-<meta property="og:description" content="I am a Ph.D. student at the University of Southern California, advised by Feng Qian. I study how Starlink and 5G links behave, and how transport protocols and video calls can keep up with them.">
+<meta property="og:description" content="I am a Ph.D. student at the University of Southern California, advised by Feng Qian. My research is on satellite and cellular networks, and on making transport protocols and video calls work well over them. Before that I worked on wireless communication, mainly LoRa.">
 <meta property="og:url" content="https://Hbbbba.github.io/Resume/">
 <meta property="og:image" content="https://Hbbbba.github.io/Resume/assets/profile.jpg">
 <style>
@@ -256,8 +256,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 
 <div class="row intro">
 <div class="body">
-<p>I am a <span class="keep">Ph.D. student</span> at the University of Southern California, advised by <span class="keep">Feng Qian</span>. I study how Starlink and 5G links behave, and how transport protocols and video calls can <span class="keep">keep up with them.</span></p>
-<p>Starlink reassigns each dish to a satellite about every <span class="keep">15 seconds</span>, and the bandwidth can change sharply when it does. TCP and video calls notice too late. I measure this on real dishes and phones, predict the next switch, and use the prediction in congestion control and video. Before Starlink I worked on the wireless physical layer: LoRa receivers <span class="keep">and software radio.</span></p>
+<p>I am a <span class="keep">Ph.D. student</span> at the University of Southern California, advised by <span class="keep">Feng Qian</span>. My research is on satellite and cellular networks, and on making transport protocols and video calls work well over them. Before that I worked on wireless <span class="keep">communication, mainly LoRa.</span></p>
 </div>
 </div>
 
@@ -272,12 +271,12 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="small used">Python, PyTorch, gRPC, CUBIC, BBR</p>
 <details class="more">
 <summary aria-label="More: Predicting Starlink links">More</summary>
-<p>The dish does not report which satellite it is using. It does expose a small sky map, so I match the track in that map against satellite positions computed from public orbit data, corrected for how the dish is pointed. Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second. The throughput error was <span class="keep">41.1 Mbps</span> for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. I then put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed, and throughput <span class="keep">rose by up to 20%.</span></p>
+<p>Starlink reassigns each dish to a satellite about every <span class="keep">15 seconds</span>, and the bandwidth can change sharply when it does. The dish does not report which satellite it is using. It does expose a small sky map, so I match the track in that map against satellite positions computed from public orbit data, corrected for how the dish is pointed. Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second. The throughput error was <span class="keep">41.1 Mbps</span> for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. I then put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed, and throughput <span class="keep">rose by up to 20%.</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span><span class="sep"> · </span><span class="part">first author</span></p>
 <div class="body">
 <h3>Starlink against <span class="keep">4G/5G on the road</span></h3>
 <p>Drive tests over <span class="keep">3,800 km</span> in five states, with two Starlink dishes and phones <span class="keep">on three carriers.</span></p>
@@ -464,8 +463,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 
 <div class="row intro">
 <div class="body">
-<p>我是<span class="keep">南加州大学</span>博士生，导师是钱风教授。我研究星链和 <span class="keep">5G</span> <span class="keep">链路</span>的特性，以及传输协议和<span class="keep">视频通话</span>怎样才能<span class="keep">跟上链路的变化。</span></p>
-<p>星链大约每 <span class="keep">15 秒</span>给终端重新分配一次卫星，带宽常常随之突变，而 TCP 和<span class="keep">视频通话</span>反应得太晚。我用真实的终端和手机做测量，预测下一次切换，再把预测用到<span class="keep">拥塞控制</span>和视频传输里。做星链之前，我研究无线物理层：LoRa <span class="keep">接收机和软件无线电。</span></p>
+<p>我是<span class="keep">南加州大学</span>博士生，导师是钱风教授。我研究卫星网络和蜂窝网络，以及怎样让传输协议和<span class="keep">视频通话</span>在这些网络上更好地工作。此前我<span class="keep">研究无线通信，主要是 LoRa。</span></p>
 </div>
 </div>
 
@@ -480,12 +478,12 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="small used">Python、PyTorch、gRPC、CUBIC、BBR</p>
 <details class="more">
 <summary aria-label="详细: 预测星链链路">详细</summary>
-<p>终端不会告诉你它连的是哪颗卫星，只给出一张很小的天空图。我把图中的轨迹与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正。知道了当前卫星，就能以 <span class="keep">83%</span> 的准确率预测下一颗，进而预测每一秒的<span class="keep">吞吐量</span>和时延。只用网络数据的 LSTM，<span class="keep">吞吐量</span>误差为 <span class="keep">41.1 Mbps</span>；加入卫星几何信息后为 27.5；先预测下一次连接，再预测性能，误差降到 8.4。已发表的 LSTM 模型为 29.5。我把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
+<p>星链大约每 <span class="keep">15 秒</span>给终端重新分配一次卫星，带宽常常随之突变。终端不会告诉你它连的是哪颗卫星，只给出一张很小的天空图。我把图中的轨迹与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正。知道了当前卫星，就能以 <span class="keep">83%</span> 的准确率预测下一颗，进而预测每一秒的<span class="keep">吞吐量</span>和时延。只用网络数据的 LSTM，<span class="keep">吞吐量</span>误差为 <span class="keep">41.1 Mbps</span>；加入卫星几何信息后为 27.5；先预测下一次连接，再预测性能，误差降到 8.4。已发表的 LSTM 模型为 29.5。我把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span><span class="sep"> · </span><span class="part">第一作者</span></p>
 <div class="body">
 <h3>星链<span class="keep">与 4G/5G 路测</span></h3>
 <p>带着两台星链终端和三家运营商的手机，在五个州行<span class="keep">驶 3,800 公里做测量。</span></p>

@@ -134,11 +134,9 @@ def build(pages):
                   link(profile['links']['website'], 'hbbbba.github.io/Resume'),
                   link(linkedin, linkedin.split('www.')[-1])]))
     p('南加州大学博士生，现居洛杉矶，预计 2028 年 5 月毕业。可在 2027 年 5 月至 8 月实习。')
-    if one:
-        p(text(profile['intro'][1]))
-    else:
+    if not one:
         sec('研究方向')
-        p(text(profile['intro'][1]))
+    p(text(profile['resume_opening']))
     sec('教育经历')
     for index in [0, 2, 4]:
         e = DATA['education'][index]
@@ -171,8 +169,8 @@ def build(pages):
         p(f"<b>{text(s['label'])}：</b>{text(s['items'])}")
     if one:
         sec('论文、教学与奖项')
-        p('共七篇。HotMobile 2026、INFOCOM 2026（海报）和 ICNP 2020 为第一作者，NSDI 2024 为合作者。完整列表见'
-          + link(profile['links']['website'], '个人主页') + '。')
+        p('共七篇，完整列表见' + link(profile['links']['website'], '个人主页')
+          + '。HotMobile 2026、INFOCOM 2026（海报）、CoNEXT Companion 2023 和 ICNP 2020 为第一作者，NSDI 2024 为合作者。')
         p('；'.join(text(x) for x in DATA['teaching'] + [DATA['honors_awards'][i] for i in (0, 2)]) + '。')
     else:
         sec('实习、教学与奖项')

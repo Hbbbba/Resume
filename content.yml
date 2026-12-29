@@ -6,8 +6,7 @@ profile:
     page_title: "Bin Hu, Ph.D. student at USC: Starlink and 5G networking"
     # The first paragraph is also the meta description; the second opens the Chinese short resumes.
     intro:
-      - "I am a Ph.D. student at the University of Southern California, advised by Feng Qian. I study how Starlink and 5G links behave, and how transport protocols and video calls can keep up with them."
-      - "Starlink reassigns each dish to a satellite about every 15 seconds, and the bandwidth can change sharply when it does. TCP and video calls notice too late. I measure this on real dishes and phones, predict the next switch, and use the prediction in congestion control and video. Before Starlink I worked on the wireless physical layer: LoRa receivers and software radio."
+      - "I am a Ph.D. student at the University of Southern California, advised by Feng Qian. My research is on satellite and cellular networks, and on making transport protocols and video calls work well over them. Before that I worked on wireless communication, mainly LoRa."
     position: "Ph.D. student, University of Southern California"
     city: "Los Angeles"
     seeking: "Looking for a Summer 2027 internship, May to August. Graduating May 2028."
@@ -37,8 +36,8 @@ profile:
     page_title: "胡斌，南加州大学博士生：星链与 5G 网络"
     # The first paragraph is also the meta description; the second opens the Chinese short resumes.
     intro:
-      - "我是南加州大学博士生，导师是钱风教授。我研究星链和 5G 链路的特性，以及传输协议和视频通话怎样才能跟上链路的变化。"
-      - "星链大约每 15 秒给终端重新分配一次卫星，带宽常常随之突变，而 TCP 和视频通话反应得太晚。我用真实的终端和手机做测量，预测下一次切换，再把预测用到拥塞控制和视频传输里。做星链之前，我研究无线物理层：LoRa 接收机和软件无线电。"
+      - "我是南加州大学博士生，导师是钱风教授。我研究卫星网络和蜂窝网络，以及怎样让传输协议和视频通话在这些网络上更好地工作。此前我研究无线通信，主要是 LoRa。"
+    resume_opening: "研究卫星网络和蜂窝网络：测量、拥塞控制和实时视频。此前研究无线通信，主要是 LoRa。"
     position: "南加州大学博士生"
     city: "洛杉矶"
     seeking: "寻找 2027 年暑期实习，5 月至 8 月。预计 2028 年 5 月毕业。"
@@ -88,11 +87,11 @@ research:
       zh: "吞吐量误差 8.4 Mbps，已发表的模型为 29.5。用于拥塞控制时，吞吐量最多提高 20%。"
     tools: ["Python", "PyTorch", "gRPC", "CUBIC", "BBR"]
     text:
-      en: "The dish does not report which satellite it is using. It does expose a small sky map, so I match the track in that map against satellite positions computed from public orbit data, corrected for how the dish is pointed. Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second. The throughput error was 41.1 Mbps for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. I then put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed, and throughput rose by up to 20%."
-      zh: "终端不会告诉你它连的是哪颗卫星，只给出一张很小的天空图。我把图中的轨迹与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正。知道了当前卫星，就能以 83% 的准确率预测下一颗，进而预测每一秒的吞吐量和时延。只用网络数据的 LSTM，吞吐量误差为 41.1 Mbps；加入卫星几何信息后为 27.5；先预测下一次连接，再预测性能，误差降到 8.4。已发表的 LSTM 模型为 29.5。我把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，吞吐量最多提高 20%。"
+      en: "Starlink reassigns each dish to a satellite about every 15 seconds, and the bandwidth can change sharply when it does. The dish does not report which satellite it is using. It does expose a small sky map, so I match the track in that map against satellite positions computed from public orbit data, corrected for how the dish is pointed. Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second. The throughput error was 41.1 Mbps for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. I then put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed, and throughput rose by up to 20%."
+      zh: "星链大约每 15 秒给终端重新分配一次卫星，带宽常常随之突变。终端不会告诉你它连的是哪颗卫星，只给出一张很小的天空图。我把图中的轨迹与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正。知道了当前卫星，就能以 83% 的准确率预测下一颗，进而预测每一秒的吞吐量和时延。只用网络数据的 LSTM，吞吐量误差为 41.1 Mbps；加入卫星几何信息后为 27.5；先预测下一次连接，再预测性能，误差降到 8.4。已发表的 LSTM 模型为 29.5。我把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，吞吐量最多提高 20%。"
     details:
-      - en: "The dish does not say which satellite it is using. I recover it by matching the sky map it exposes against satellite positions computed from public orbit data, corrected for how the dish is pointed."
-        zh: "终端不会告诉你它连的是哪颗卫星。我把它给出的天空图与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正，推算出当前卫星。"
+      - en: "Starlink reassigns each dish to a satellite about every 15 seconds, and the bandwidth can change sharply when it does. The dish does not say which satellite it is using. I recover it by matching the sky map it exposes against satellite positions computed from public orbit data, corrected for how the dish is pointed."
+        zh: "星链大约每 15 秒给终端重新分配一次卫星，带宽常常随之突变。终端不会告诉你它连的是哪颗卫星。我把它给出的天空图与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正，推算出当前卫星。"
       - en: "Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second."
         zh: "知道了当前卫星，就能以 83% 的准确率预测下一颗，进而预测每一秒的吞吐量和时延。"
       - en: "Throughput error (MAE) was 41.1 Mbps for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. Latency error was 14.3 ms, against 26.3 ms."
@@ -103,11 +102,17 @@ research:
   - title:
       en: "Starlink against 4G/5G on the road"
       zh: "星链与 4G/5G 路测"
+    role:
+      en: "First author"
+      zh: "第一作者"
     papers:
       - label:
           en: "CoNEXT Companion 2023"
           zh: "CoNEXT Companion 2023"
         url: "https://doi.org/10.1145/3624354.3630588"
+        role:
+          en: "first author"
+          zh: "第一作者"
     summary:
       en: "Drive tests over 3,800 km in five states, with two Starlink dishes and phones on three carriers."
       zh: "带着两台星链终端和三家运营商的手机，在五个州行驶 3,800 公里做测量。"
