@@ -1,14 +1,23 @@
 profile:
   en:
     name: Bin Hu
-    tagline: "Networked systems Ph.D. student at USC"
     location: Los Angeles, CA, USA
     photo: "assets/profile.jpg"
-    seeking: "Seeking a Summer 2027 internship (May to August) in software engineering or research."
-    bio:
-      - "I build and measure networked systems whose links change quickly, mainly Starlink and 4G/5G. My work predicts link performance from real measurements and uses those predictions in congestion control and real-time video. My advisor is Prof. Feng Qian, and I expect to graduate in May 2028."
-    page_title: "Bin Hu | Networked Systems Ph.D. Student at USC"
-    description: "Networked systems Ph.D. student at USC working on Starlink and 4G/5G performance prediction, congestion control and real-time video. Seeking a Summer 2027 internship (May to August)."
+    page_title: "Bin Hu, Ph.D. student at USC: Starlink and 5G networking"
+    # The first paragraph is also the meta description; the second opens the Chinese short resumes.
+    intro:
+      - "I am a Ph.D. student at the University of Southern California, advised by Feng Qian. I study how Starlink and 5G links behave, and how transport protocols and video calls can keep up with them."
+      - "Starlink reassigns each dish to a satellite about every 15 seconds, and the bandwidth can change sharply when it does. TCP and video calls notice too late. I measure this on real dishes and phones, predict the next switch, and use the prediction in congestion control and video. Before Starlink I worked on the wireless physical layer: LoRa receivers and software radio."
+    position: "Ph.D. student, University of Southern California"
+    city: "Los Angeles"
+    seeking: "Looking for a Summer 2027 internship, May to August. Graduating May 2028."
+    works_on:
+      - "Starlink and LEO satellites"
+      - "4G/5G"
+      - "Congestion control and multipath"
+      - "Real-time video"
+      - "LoRa and wireless PHY"
+      - "Machine learning for networks"
 
     email:
       - hubin@usc.edu
@@ -23,18 +32,28 @@ profile:
 
   zh:
     name: 胡斌
-    tagline: "南加州大学博士生，研究网络系统"
     location: 美国加州洛杉矶
     photo: "assets/profile.jpg"
-    seeking: "正在寻找 2027 年暑期实习（5 月至 8 月），软件工程或研究方向均可。"
-    bio:
-      - "我的工作是搭建和测量链路变化很快的网络系统，主要面向星链（Starlink）和 4G/5G：先用真实测量数据预测链路性能，再把预测用到拥塞控制和实时视频中。导师为钱风教授，预计 2028 年 5 月毕业。"
-    page_title: "胡斌 | 南加州大学网络系统方向博士生"
-    description: "南加州大学博士生，研究星链与 4G/5G 链路性能预测、拥塞控制和实时视频。正在寻找 2027 年暑期实习（5 月至 8 月）。"
+    page_title: "胡斌，南加州大学博士生：星链与 5G 网络"
+    # The first paragraph is also the meta description; the second opens the Chinese short resumes.
+    intro:
+      - "我是南加州大学博士生，导师是钱风教授。我研究星链和 5G 链路的特性，以及传输协议和视频通话怎样才能跟上链路的变化。"
+      - "星链大约每 15 秒给终端重新分配一次卫星，带宽常常随之突变，而 TCP 和视频通话反应得太晚。我用真实的终端和手机做测量，预测下一次切换，再把预测用到拥塞控制和视频传输里。做星链之前，我研究无线物理层：LoRa 接收机和软件无线电。"
+    position: "南加州大学博士生"
+    city: "洛杉矶"
+    seeking: "寻找 2027 年暑期实习，5 月至 8 月。预计 2028 年 5 月毕业。"
+    works_on:
+      - "星链与低轨卫星"
+      - "4G/5G"
+      - "拥塞控制与多路径传输"
+      - "实时视频"
+      - "LoRa 与无线物理层"
+      - "面向网络的机器学习"
 
     email:
       - hubin@usc.edu
 
+    # Used in the PDFs only; the page shows no phone number.
     phone:
       - "+1 6124563527"
 
@@ -42,74 +61,218 @@ profile:
       website: "https://Hbbbba.github.io/Resume/"
       linkedin: "https://www.linkedin.com/in/bin-hu-2574b33a0"
 
-# Text between ** marks is shown in bold.
-projects:
+# text: a paragraph on the page. details: bullets in the PDFs. The PDFs describe the wireless work
+# under the matching jobs, so those items have no details.
+# On the page: summary, result and tools are always shown; text opens with "More".
+# The PDFs use details instead.
+research:
   - title:
-      en: Starlink performance prediction
-      zh: 星链性能预测
+      en: "Predicting Starlink links"
+      zh: "预测星链链路"
     role:
-      en: First author
-      zh: 第一作者
-    paper: "ACM HotMobile 2026"
-    url: "https://doi.org/10.1145/3789514.3792058"
+      en: "First author"
+      zh: "第一作者"
+    papers:
+      - label:
+          en: "HotMobile 2026"
+          zh: "HotMobile 2026"
+        url: "https://doi.org/10.1145/3789514.3792058"
+        role:
+          en: "first author"
+          zh: "第一作者"
+    summary:
+      en: "Works out which satellite a dish is using, predicts the next one, then the throughput and latency of each second."
+      zh: "推算终端正在使用哪颗卫星，预测下一颗，再预测每一秒的吞吐量和时延。"
+    result:
+      en: "Throughput error of 8.4 Mbps, against 29.5 for a published model. In congestion control, up to 20% more throughput."
+      zh: "吞吐量误差 8.4 Mbps，已发表的模型为 29.5。用于拥塞控制时，吞吐量最多提高 20%。"
+    tools: ["Python", "PyTorch", "gRPC", "CUBIC", "BBR"]
+    text:
+      en: "The dish does not report which satellite it is using. It does expose a small sky map, so I match the track in that map against satellite positions computed from public orbit data, corrected for how the dish is pointed. Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second. The throughput error was 41.1 Mbps for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. I then put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed, and throughput rose by up to 20%."
+      zh: "终端不会告诉你它连的是哪颗卫星，只给出一张很小的天空图。我把图中的轨迹与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正。知道了当前卫星，就能以 83% 的准确率预测下一颗，进而预测每一秒的吞吐量和时延。只用网络数据的 LSTM，吞吐量误差为 41.1 Mbps；加入卫星几何信息后为 27.5；先预测下一次连接，再预测性能，误差降到 8.4。已发表的 LSTM 模型为 29.5。我把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，吞吐量最多提高 20%。"
     details:
-      - en: "Cut throughput prediction error by **72%** (29.5 to 8.4 Mbps) and latency error by **46%** (26.3 to 14.3 ms) against a published LSTM-based model on real Starlink measurements."
-        zh: "在真实星链测量数据上，与已发表的 LSTM 模型相比，吞吐量预测误差降低 **72%**（29.5 降至 8.4 Mbps），时延预测误差降低 **46%**（26.3 降至 14.3 毫秒）。"
-      - en: "Reimplemented three satellite transport designs (SaTCP, SatPipe, LeoCC) on a Starlink testbed and added the predictions to their CUBIC- and BBR-based rate control, raising throughput by **up to 20%**."
-        zh: "在星链测试平台上复现 SaTCP、SatPipe、LeoCC 三种卫星传输方案，并把预测结果加入其基于 CUBIC 和 BBR 的速率控制，吞吐量**最多提高 20%**。"
-      - en: "Built a PyTorch pipeline that joins Starlink dish telemetry with satellite orbit data to predict the next satellite connection and per-second throughput and latency."
-        zh: "用 PyTorch 搭建预测流程，结合星链终端遥测与卫星轨道数据，预测下一次卫星连接以及逐秒的吞吐量和时延。"
+      - en: "The dish does not say which satellite it is using. I recover it by matching the sky map it exposes against satellite positions computed from public orbit data, corrected for how the dish is pointed."
+        zh: "终端不会告诉你它连的是哪颗卫星。我把它给出的天空图与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正，推算出当前卫星。"
+      - en: "Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second."
+        zh: "知道了当前卫星，就能以 83% 的准确率预测下一颗，进而预测每一秒的吞吐量和时延。"
+      - en: "Throughput error (MAE) was 41.1 Mbps for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. Latency error was 14.3 ms, against 26.3 ms."
+        zh: "只用网络数据的 LSTM，吞吐量误差（MAE）为 41.1 Mbps；加入卫星几何信息后为 27.5；先预测下一次连接，误差降到 8.4。已发表的 LSTM 模型为 29.5。时延误差为 14.3 毫秒，已发表的模型为 26.3 毫秒。"
+      - en: "Put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed. Throughput rose by up to 20%."
+        zh: "把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，吞吐量最多提高 20%。"
 
   - title:
-      en: Prediction-driven video calls over satellite
-      zh: 预测驱动的卫星视频通话
-    role:
-      en: First author
-      zh: 第一作者
-    paper:
-      en: IEEE INFOCOM 2026 poster
-      zh: IEEE INFOCOM 2026 海报
-    url: "https://doi.org/10.1109/INFOCOM59046.2026.11571440"
+      en: "Starlink against 4G/5G on the road"
+      zh: "星链与 4G/5G 路测"
+    papers:
+      - label:
+          en: "CoNEXT Companion 2023"
+          zh: "CoNEXT Companion 2023"
+        url: "https://doi.org/10.1145/3624354.3630588"
+    summary:
+      en: "Drive tests over 3,800 km in five states, with two Starlink dishes and phones on three carriers."
+      zh: "带着两台星链终端和三家运营商的手机，在五个州行驶 3,800 公里做测量。"
+    result:
+      en: "On Starlink, TCP got 29 Mbps where UDP got 128. MPTCP with larger buffers beat the better single link by 30% to 66% in emulation."
+      zh: "星链上 TCP 只有 29 Mbps，UDP 有 128 Mbps。加大缓冲区后，MPTCP 在仿真中比较好的单条链路高出 30% 到 66%。"
+    tools: ["MPTCP", "iPerf", "tcpdump", "Android", "AWS"]
+    text:
+      en: "We drove 3,800 km through five states with two Starlink dishes and phones on AT&T, T-Mobile and Verizon, and came back with 1,239 tests and 9,083 minutes of traces. On Starlink, TCP averaged 29 Mbps where UDP reached 128, because of packet loss. Driving speed made little difference. Cellular was better in cities, Starlink in suburbs and rural areas. MPTCP over both networks gained almost nothing until we enlarged the OS buffers. After that it beat the better single link by 30% (AT&T) and 66% (Verizon) in trace-driven emulation."
+      zh: "我们带着两台星链终端，以及使用 AT&T、T-Mobile 和 Verizon 网络的手机，在五个州行驶 3,800 公里，得到 1,239 次测试和 9,083 分钟的轨迹数据。由于丢包，星链上 TCP 平均只有 29 Mbps，而 UDP 有 128 Mbps。车速的影响很小。城市里蜂窝网络更好，郊区和乡村星链更好。同时使用两种网络的 MPTCP 在默认系统缓冲区下几乎没有提升；加大缓冲区之后，在基于实测轨迹的仿真中，比较好的单条链路分别高出 30%（AT&T）和 66%（Verizon）。"
     details:
-      - en: "Developed a Docker-based WebRTC system that records video-call quality over Starlink for repeatable experiments."
-        zh: "开发基于 Docker 的 WebRTC 测量系统，记录星链上的视频通话质量，实验可重复进行。"
-      - en: "Co-designed a video pipeline that sends essential data before a predicted link drop and reconstructs the missing content."
-        zh: "合作设计视频传输方案：在预测到链路变差之前先发送关键数据，之后重建缺失的画面。"
+      - en: "Drive tests over 3,800 km in five states, with two Starlink dishes on the car roof, phones on AT&T, T-Mobile and Verizon, and test servers on AWS: 1,239 tests, 9,083 minutes of traces."
+        zh: "车顶装两台星链终端，加上使用 AT&T、T-Mobile 和 Verizon 网络的手机，在五个州行驶 3,800 公里，得到 1,239 次测试和 9,083 分钟的轨迹数据；测试服务器部署在 AWS 上。"
+      - en: "On Starlink, TCP averaged 29 Mbps where UDP reached 128, because of packet loss. Driving speed made little difference."
+        zh: "由于丢包，星链上 TCP 平均只有 29 Mbps，而 UDP 有 128 Mbps。车速的影响很小。"
+      - en: "Cellular was better in cities, Starlink in suburbs and rural areas."
+        zh: "城市里蜂窝网络更好，郊区和乡村星链更好。"
+        two_page_only: true  # left out of the one-page Chinese resume
+      - en: "MPTCP over both networks gained almost nothing with default OS buffers. With larger buffers it beat the better single link by 30% (AT&T) and 66% (Verizon) in trace-driven emulation."
+        zh: "同时使用两种网络的 MPTCP 在默认系统缓冲区下几乎没有提升；加大缓冲区之后，在基于实测轨迹的仿真中，比较好的单条链路分别高出 30%（AT&T）和 66%（Verizon）。"
 
   - title:
-      en: Starlink and 4G/5G measurement study
-      zh: 星链与 4G/5G 移动测量
-    paper: "ACM CoNEXT Companion 2023"
-    url: "https://doi.org/10.1145/3624354.3630588"
+      en: "Video calls over Starlink"
+      zh: "星链上的视频通话"
+    role:
+      en: "First author"
+      zh: "第一作者"
+    papers:
+      - label:
+          en: "INFOCOM 2026 poster"
+          zh: "INFOCOM 2026 海报"
+        url: "https://doi.org/10.1109/INFOCOM59046.2026.11571440"
+        role:
+          en: "first author"
+          zh: "第一作者"
+    summary:
+      en: "A WebRTC test system over live Starlink links, and a codec that prepares for a bad period before it comes."
+      zh: "在真实星链链路上测试 WebRTC 视频通话，并设计能提前应对链路变差的编码方案。"
+    result:
+      en: "Extra reference data goes out while the link is good, and the receiver rebuilds what is missing later."
+      zh: "链路好的时候多发参考数据，之后由接收端重建缺失的画面。"
+    tools: ["WebRTC", "Docker"]
+    text:
+      en: "I built a WebRTC test system in Docker that places calls over a live Starlink link and logs their quality, so that runs can be repeated and compared. With co-authors I designed a codec that sends extra reference data while the link is good and only compact frames once a bad period is predicted. The receiver rebuilds what is missing."
+      zh: "我用 Docker 搭建了一套 WebRTC 测试系统，在真实星链链路上拨打视频通话并记录质量，实验可以重复和对比。我与合作者设计了一种编码方案：链路好的时候多发参考数据，预测到链路变差时只发精简帧，缺失的画面由接收端重建。"
     details:
-      - en: "Showed in trace-driven emulation that MPTCP with tuned buffers delivers **30–66%** more throughput than the better single network."
-        zh: "基于实测轨迹的仿真表明，调整缓冲区后，MPTCP 的吞吐量比两者中较好的单一网络高 **30%–66%**。"
-      - en: "Compared two Starlink setups with three cellular carriers over **3,800 km** of driving in five U.S. states (1,239 tests, 9,083 minutes of traces)."
-        zh: "驾车行驶 **3,800 公里**，途经美国五个州，对比两种星链配置与三家蜂窝运营商（1,239 次测试，9,083 分钟轨迹数据）。"
+      - en: "Built a WebRTC test system in Docker that places calls over a live Starlink link and logs their quality, so that runs can be repeated and compared."
+        zh: "用 Docker 搭建了一套 WebRTC 测试系统，在真实星链链路上拨打视频通话并记录质量，实验可以重复和对比。"
+      - en: "Designed, with co-authors, a codec that sends extra reference data while the link is good and only compact frames once a bad period is predicted. The receiver rebuilds what is missing."
+        zh: "与合作者设计了一种编码方案：链路好的时候多发参考数据，预测到链路变差时只发精简帧，缺失的画面由接收端重建。"
 
   - title:
-      en: Self-supervised model for network control
-      zh: 面向网络控制的自监督模型
-    role:
-      en: Ongoing
-      zh: 进行中
+      en: "One model for several network tasks"
+      zh: "一个模型用于多种网络任务"
+    note:
+      en: "ongoing"
+      zh: "进行中"
+    summary:
+      en: "A 4M-parameter model trained without labels on 450,000+ video streams, then tested on congestion control."
+      zh: "用 45 万多条视频流训练一个 400 万参数的模型，不使用标注，再用于拥塞控制。"
+    result:
+      en: "Forecast error (MSLE) of 0.84, against 1.93 with random weights."
+      zh: "预测误差（MSLE）为 0.84，随机权重时为 1.93。"
+    tools: ["Python", "PyTorch"]
+    text:
+      en: "I train a 4M-parameter model without labels on 450,000+ video streams from the public Puffer dataset, then check whether what it learned carries over to congestion control. With the model frozen and one linear layer fitted on 20 traces, its forecast error (MSLE) is 0.84, against 1.93 with random weights."
+      zh: "我用公开的 Puffer 数据集中 45 万多条视频流训练一个 400 万参数的模型，不使用标注，再检验它学到的东西能否用于拥塞控制。冻结模型、只用 20 条轨迹拟合一个线性层，预测误差（MSLE）为 0.84，随机权重时为 1.93。"
     details:
-      - en: "Develop a 4M-parameter world model pretrained on network telemetry from **450,000+** Puffer video streams (225,000+ viewer sessions)."
-        zh: "开发一个 400 万参数的世界模型，用 Puffer 平台 **45 万余条**视频流（22.5 万余个观看会话）的网络遥测数据进行预训练。"
-      - en: "Evaluated its transfer from adaptive streaming to congestion control, with the model frozen and only a linear readout fitted on 20 traces. Capacity forecast error (MSLE) was **0.84 versus 1.93** without pretraining, in open-loop emulation."
-        zh: "评估模型从自适应码率流媒体到拥塞控制的迁移效果：冻结模型，只用 20 条轨迹拟合线性读出层。在开环仿真中，容量预测误差（MSLE）为 **0.84，未经预训练时为 1.93**。"
+      - en: "A 4M-parameter self-supervised model trained without labels on 450,000+ video streams from the public Puffer dataset."
+        zh: "用公开的 Puffer 数据集中 45 万多条视频流训练一个 400 万参数的自监督模型，不使用标注。"
+      - en: "To see whether it carries over to congestion control, I froze it and fitted one linear layer on 20 traces. Forecast error (MSLE) was 0.84, against 1.93 with random weights."
+        zh: "检验它学到的东西能否用于拥塞控制：冻结模型、只用 20 条轨迹拟合一个线性层，预测误差（MSLE）为 0.84，随机权重时为 1.93。"
 
   - title:
-      en: Multipath transport and mobile systems
-      zh: 多路径传输与移动端系统
+      en: "Other software"
+      zh: "其他软件"
     role:
-      en: Python, C++, Java
-      zh: Python、C++、Java
+      en: "Python, Android"
+      zh: "Python、Android"
+    text:
+      en: "A multipath UDP client, server and Raspberry Pi relay that number packets, send them over two links and drop duplicates on arrival. With co-authors: an Android app that measures latency and loss, and NIER, a neural video-call model for very low bitrates, rebuilt to run on Android phones."
+      zh: "多路径 UDP 客户端、服务端和树莓派中继：给数据包编号，经两条链路发送，接收端去重。与合作者一起完成：测量时延和丢包的 Android 应用；能在 Android 手机上运行的低码率神经视频通话模型 NIER。"
     details:
-      - en: "Built client, server and Raspberry Pi relay software that sends numbered UDP packets over two Starlink links and removes duplicates on arrival."
-        zh: "编写客户端、服务端和树莓派中继程序，通过两条星链链路发送带编号的 UDP 数据包，并在接收端去重。"
-      - en: "Contributed to an Android client that measures latency and packet loss, and to rebuilding NIER, a neural low-bitrate video-conferencing model, for Android phones."
-        zh: "参与开发测量时延和丢包率的 Android 客户端，并参与重建低码率神经视频会议模型 NIER，使其能在 Android 手机上运行。"
+      - en: "Multipath UDP: wrote the client, the server and a Raspberry Pi relay that number packets, send them over two links and drop duplicates on arrival."
+        zh: "多路径 UDP：编写客户端、服务端和树莓派中继，给数据包编号，经两条链路发送，接收端去重。"
+      - en: "Helped rebuild NIER, a neural video-call model for very low bitrates, to run on Android phones, and worked on the Android app that measures latency and loss in our tests."
+        zh: "与合作者一起完成：能在 Android 手机上运行的低码率神经视频通话模型 NIER；测量时延和丢包的 Android 应用。"
+
+wireless:
+  - title:
+      en: "SCLoRa: decoding LoRa packets that collide"
+      zh: "SCLoRa：解码发生冲突的 LoRa 数据包"
+    papers:
+      - label:
+          en: "ICNP 2020"
+          zh: "ICNP 2020"
+        url: "https://doi.org/10.1109/ICNP49622.2020.9259397"
+        role:
+          en: "first author"
+          zh: "第一作者"
+      - label:
+          en: "Computer Networks 2025"
+          zh: "Computer Networks 2025"
+        url: "https://doi.org/10.1016/j.comnet.2025.111476"
+    summary:
+      en: "Separates colliding LoRa packets at the base station by frequency and power, with no change to the devices."
+      zh: "在基站端利用频率和功率分离发生冲突的 LoRa 数据包，终端设备不需要改动。"
+    result:
+      en: "Three times the throughput of earlier decoders on USRP B210 radios."
+      zh: "在 USRP B210 上，吞吐量是此前方法的 3 倍。"
+    tools: ["MATLAB", "C++", "USRP B210"]
+    text:
+      en: "When many LoRa devices send at once, their packets overlap at the base station and are lost. SCLoRa separates them by using frequency and power together, with no change to the devices. On USRP B210 base stations and commodity LoRa nodes it tripled the throughput of earlier decoders. I wrote it in MATLAB and C++. The journal version lowers the error rate further and reuses FFT results to cut the processing at the base station."
+      zh: "大量 LoRa 设备同时发送时，数据包会在基站处重叠而丢失。SCLoRa 同时利用频率和功率信息把它们分离开，不需要改动终端设备。在 USRP B210 基站和商用 LoRa 节点上，吞吐量是此前方法的 3 倍。我用 MATLAB 和 C++ 实现。期刊版本进一步降低了误码率，并通过复用 FFT 结果减少基站的计算量。"
+
+  - title:
+      en: "FSD: finding LoRa packets inside a collision"
+      zh: "FSD：在冲突信号中检测 LoRa 数据包"
+    papers:
+      - label:
+          en: "WASA 2021"
+          zh: "WASA 2021"
+        url: "https://doi.org/10.1007/978-3-030-86137-7_53"
+    summary:
+      en: "Finds the preamble of colliding LoRa packets from the signal's own self-similarity."
+      zh: "利用 LoRa 信号自身的相似性，在冲突信号中找到前导码。"
+    result:
+      en: "Accuracy and precision up to 20% better than peak detection and cross-correlation."
+      zh: "准确率和精确率比峰值检测法和互相关法最多提高 20%。"
+    tools: ["USRP B210"]
+    text:
+      en: "Before a packet can be decoded, its preamble has to be found. FSD detects it from the fine-grained self-similarity of the LoRa signal. Accuracy and precision improved by up to 20% over peak detection and time-domain cross-correlation, measured on USRP B210 radios."
+      zh: "解码之前要先找到数据包的前导码。FSD 利用 LoRa 信号自身的细粒度相似性来检测前导码。在 USRP B210 上，准确率和精确率比峰值检测法和时域互相关法最多提高 20%。"
+
+  - title:
+      en: "NN-Defined Modulator: a radio modulator written as a neural network"
+      zh: "NN-Defined Modulator：用神经网络表示的无线调制器"
+    papers:
+      - label:
+          en: "NSDI 2024"
+          zh: "NSDI 2024"
+        url: "https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao"
+    summary:
+      en: "One modulator design that runs on both a Raspberry Pi and a Jetson Nano."
+      zh: "同一套调制器设计可以在树莓派和 Jetson Nano 上运行。"
+    result:
+      en: "Produces WiFi and ZigBee packets that off-the-shelf chips accept."
+      zh: "生成的 WiFi 和 ZigBee 数据包可以被市售芯片正常接收。"
+    text:
+      en: "IoT gateways are tied to the radio chips soldered on them. Here the modulator is a neural network, so the same design runs on a Raspberry Pi or a Jetson Nano and can use their accelerators. It produces WiFi and ZigBee packets that off-the-shelf chips accept. I worked on it at SUTD in Singapore."
+      zh: "物联网网关受限于板上焊接的无线芯片。这项工作把调制器表示成神经网络，同一套设计可以在树莓派或 Jetson Nano 上运行，并利用硬件加速。它生成的 WiFi 和 ZigBee 数据包可以被市售芯片正常接收。我在新加坡科技设计大学参与了这项工作。"
+
+  - title:
+      en: "Recognizing the modulation of a radio signal"
+      zh: "无线信号调制方式识别"
+    note:
+      en: "SUTD, 2021–2022"
+      zh: "SUTD，2021–2022"
+    text:
+      en: "I designed interpretable models for automatic modulation classification, so that the model's decisions can be explained."
+      zh: "我为自动调制识别设计了可解释的模型，让模型的判断可以被解释。"
+
+wireless_note:
+  en: "I also took part in two funded projects in China: direct communication between different IoT radios without a gateway (National Key R&D Program), and concurrent transmission in large industrial LoRa networks (NSFC)."
+  zh: "我还参与了两个国内资助项目：异构设备间无网关跨技术通信（国家重点研发计划），以及大规模工业 LoRa 网络并发传输（国家自然科学基金）。"
 
 education:
   - institution:
@@ -302,50 +465,73 @@ publications:
     year: 2020
     doi: "10.1109/ICNP49622.2020.9259397"
 
-# The projects above belong to the first entry; the PDFs list them there.
+# The PDFs list the research items above under the first entry.
 experience:
   - organization:
-      en: University of Southern California / University of Minnesota
-      zh: 南加州大学 / 明尼苏达大学双城分校
+      en: "University of Southern California / University of Minnesota"
+      zh: "南加州大学 / 明尼苏达大学双城分校"
     role:
-      en: Ph.D. Researcher
-      zh: 博士研究生
+      en: "Ph.D. Researcher"
+      zh: "博士研究生"
     period:
-      en: Aug. 2022 – Present
-      zh: 2022年8月 – 至今
-    details:
-      - en: "Collect and synchronize network measurements and satellite data, and build PyTorch models for network and satellite prediction."
-        zh: "采集并同步网络测量数据与卫星信息，用 PyTorch 构建网络与卫星预测模型。"
+      en: "Aug. 2022 – Present"
+      zh: "2022年8月 – 至今"
 
   - organization:
-      en: Singapore University of Technology and Design (SUTD)
-      zh: 新加坡科技设计大学（SUTD）
+      en: "Singapore University of Technology and Design (SUTD)"
+      zh: "新加坡科技设计大学（SUTD）"
     role:
-      en: Research Assistant
-      zh: 研究助理
+      en: "Research Assistant"
+      zh: "研究助理"
     period:
-      en: May 2021 – Apr. 2022
-      zh: 2021年5月 – 2022年4月
+      en: "May 2021 – Apr. 2022"
+      zh: "2021年5月 – 2022年4月"
     details:
-      - en: "Implemented a neural-network software modulator for IoT gateways (co-author, USENIX NSDI 2024)."
-        zh: "实现面向物联网网关的神经网络软件调制器（USENIX NSDI 2024，合作者）。"
-      - en: "Designed interpretable machine-learning models that classify radio signal modulation."
-        zh: "设计可解释的机器学习模型，识别无线信号的调制方式。"
+      - en: "Implemented a radio modulator written as a neural network. It runs on a Raspberry Pi or Jetson Nano and produces WiFi and ZigBee packets that off-the-shelf chips accept (co-author, NSDI 2024)."
+        zh: "参与实现用神经网络表示的无线调制器，可以在树莓派或 Jetson Nano 上运行，生成的 WiFi 和 ZigBee 数据包可以被市售芯片正常接收（NSDI 2024，合作者）。"
+      - en: "Designed interpretable models that recognize the modulation of a radio signal (automatic modulation classification)."
+        zh: "为自动调制识别设计了可解释的模型，让模型的判断可以被解释。"
 
   - organization:
-      en: Southeast University (SEU)
-      zh: 东南大学（SEU）
+      en: "Southeast University (SEU)"
+      zh: "东南大学（SEU）"
     role:
-      en: Graduate Researcher
-      zh: 硕士研究生
+      en: "Graduate Researcher"
+      zh: "硕士研究生"
     period:
-      en: Sept. 2019 – Oct. 2020; Jun. 2021
-      zh: 2019年9月 – 2020年10月；2021年6月
+      en: "Sept. 2019 – Oct. 2020; Jun. 2021"
+      zh: "2019年9月 – 2020年10月；2021年6月"
     details:
-      - en: "Designed and evaluated SCLoRa, a demodulator that separates collided LoRa transmissions using several signal features (first author, IEEE ICNP 2020)."
-        zh: "设计并评估 SCLoRa 解调器，利用多种信号特征分离发生冲突的 LoRa 传输（IEEE ICNP 2020，第一作者）。"
-      - en: "Implemented a self-correlation detector for collided LoRa packets (WASA 2021)."
-        zh: "实现基于自相关的 LoRa 冲突数据包检测器（WASA 2021）。"
+      - en: "Designed SCLoRa in MATLAB and C++, a base-station decoder that separates colliding LoRa packets by using frequency and power together, with no change to the devices. On USRP B210 radios it tripled the throughput of earlier decoders (first author, ICNP 2020)."
+        zh: "用 MATLAB 和 C++ 设计并实现 SCLoRa：同时利用频率和功率信息，把发生冲突的 LoRa 数据包分离开，不需要改动终端设备。在 USRP B210 上，吞吐量是此前方法的 3 倍（ICNP 2020，第一作者）。"
+      - en: "The journal version (Computer Networks 2025) lowers the error rate further and reuses FFT results to cut the processing at the base station."
+        zh: "期刊版本（Computer Networks 2025）进一步降低了误码率，并通过复用 FFT 结果减少基站的计算量。"
+        two_page_only: true
+      - en: "Implemented FSD, a detector that finds the start of colliding LoRa packets from their self-similarity, up to 20% more accurate than peak detection and cross-correlation (co-author, WASA 2021)."
+        zh: "实现了 FSD：利用 LoRa 信号自身的细粒度相似性检测冲突数据包的前导码，准确率和精确率比峰值检测法和时域互相关法最多提高 20%（WASA 2021，合作者）。"
+
+# One line each on the page.
+timeline:
+  - date:
+      en: "2023–now"
+      zh: "2023 至今"
+    en: "Ph.D. in Electrical and Computer Engineering, University of Southern California"
+    zh: "南加州大学，电子与计算机工程博士（预计 2028 年 5 月毕业）"
+  - date: "2022–2023"
+    en: "Ph.D. student in Computer Science, University of Minnesota"
+    zh: "明尼苏达大学，计算机科学博士阶段学习（随导师转至南加州大学）"
+  - date: "2021–2022"
+    en: "Research assistant, Singapore University of Technology and Design"
+    zh: "新加坡科技设计大学，研究助理"
+  - date: "2019–2022"
+    en: "M.Sc. in Computer Science and Engineering, Southeast University"
+    zh: "东南大学，计算机科学与工程硕士"
+  - date: "2018"
+    en: "Algorithm engineer intern, Guangzhou Desheng Artificial Intelligence Technology, driver-assistance software in C++"
+    zh: "广州德晟人工智能科技有限公司，算法工程师实习，用 C++ 开发辅助驾驶软件"
+  - date: "2015–2019"
+    en: "B.Eng. in Computer Science and Engineering, Southeast University"
+    zh: "东南大学，计算机科学与工程学士"
 
 funded_projects:
   - sponsor:
@@ -377,20 +563,21 @@ industry_experience:
       en: Aug. 2018
       zh: 2018年8月
     details:
-      - en: "Implemented driver-behavior detection and warning algorithms for a camera-based driver-assistance system."
-        zh: "为基于摄像头的辅助驾驶系统实现驾驶员行为检测与预警算法。"
+      - en: "Implemented driver-behavior detection and warnings in C++ for a camera-based driver-assistance system."
+        zh: "用 C++ 为基于摄像头的辅助驾驶系统实现驾驶员行为检测与预警。"
 
 teaching:
   - en: "Teaching Assistant, EE 250 Distributed Systems and the Internet of Things, USC, Spring 2024"
     zh: "助教，EE 250 分布式系统与物联网，南加州大学，2024 年春季学期"
 
+# The page shows the first three; the full CV shows all.
 honors_awards:
   - en: "Student Travel Grant, ACM HotMobile 2026"
     zh: "ACM HotMobile 2026 学生差旅资助"
   - en: "Second Prize, Academic Scholarship, Southeast University (2019, 2020)"
     zh: "东南大学学业奖学金二等奖（2019、2020）"
-  - en: "National Second Prize, National College Student Smart Car Competition (2018)"
-    zh: "全国大学生智能汽车竞赛国家二等奖（2018）"
+  - en: "National Second Prize, National College Student Smart Car Competition (2018, C++)"
+    zh: "全国大学生智能汽车竞赛国家二等奖（2018，C++）"
   - en: "Provincial Second Prize, National College Student Smart Car Competition (2018)"
     zh: "全国大学生智能汽车竞赛省级二等奖（2018）"
   - en: "Merit Student of Southeast University (2017)"
@@ -400,26 +587,32 @@ honors_awards:
 
 skills:
   - label:
-      en: Languages
-      zh: 编程语言
+      en: "Languages"
+      zh: "编程语言"
     items:
-      en: "Python, C/C++, Java, SQL, MATLAB"
-      zh: "Python、C/C++、Java、SQL、MATLAB"
+      en: "Python, C++, C, Java, MATLAB, SQL"
+      zh: "Python、C++、C、Java、MATLAB、SQL"
   - label:
-      en: Networking
-      zh: 网络
+      en: "Networking"
+      zh: "网络"
     items:
-      en: "TCP congestion control (CUBIC, BBR), MPTCP, UDP sockets, WebRTC, Wireshark/tcpdump, network measurement"
-      zh: "TCP 拥塞控制（CUBIC、BBR）、MPTCP、UDP 套接字、WebRTC、Wireshark/tcpdump、网络测量"
+      en: "TCP/IP, UDP sockets, congestion control (CUBIC, BBR), MPTCP, WebRTC, Starlink, 4G/5G, iPerf, Wireshark"
+      zh: "TCP/IP、UDP 套接字、拥塞控制（CUBIC、BBR）、MPTCP、WebRTC、星链、4G/5G、iPerf、Wireshark"
   - label:
-      en: Machine learning
-      zh: 机器学习
+      en: "Wireless"
+      zh: "无线"
     items:
-      en: "PyTorch, time-series forecasting, LSTM, self-supervised learning"
-      zh: "PyTorch、时间序列预测、LSTM、自监督学习"
+      en: "LoRa, WiFi and ZigBee physical layer, demodulation, 4G/5G measurement, GNU Radio, USRP B210"
+      zh: "LoRa、WiFi 和 ZigBee 物理层、解调、4G/5G 测量、GNU Radio、USRP B210"
   - label:
-      en: Systems and tools
-      zh: 系统与工具
+      en: "Systems"
+      zh: "系统"
     items:
-      en: "Linux, Docker, Android, Raspberry Pi, gRPC, Git, GNU Radio/SDR"
-      zh: "Linux、Docker、Android、树莓派、gRPC、Git、GNU Radio/SDR"
+      en: "Linux, Docker, AWS, gRPC, Android, Raspberry Pi, GNU Radio and USRP, Git"
+      zh: "Linux、Docker、AWS、gRPC、Android、树莓派、GNU Radio 和 USRP、Git"
+  - label:
+      en: "Machine learning"
+      zh: "机器学习"
+    items:
+      en: "PyTorch, GPU training, time-series forecasting, GRU/LSTM, self-supervised learning"
+      zh: "PyTorch、GPU 训练、时间序列预测、GRU/LSTM、自监督学习"

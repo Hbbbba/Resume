@@ -48,14 +48,10 @@ def bold_my_name(author: str, my_name: str = "Bin Hu") -> str:
     return a
 
 def section(title: str) -> str:
-    return r"\section*{" + latex_escape(title).upper() + "}\n" + r"\vspace{-2pt}\hrule\vspace{8pt}" + "\n"
-
-def rich(s: str) -> str:
-    """Escape text and turn **marked** parts into bold."""
-    return re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", latex_escape(s))
+    return r"\section*{" + latex_escape(title).upper() + "}\n" + r"\nobreak\vspace{-2pt}\hrule\nobreak\vspace{8pt}\nobreak" + "\n"
 
 def plain_items(lines: list[str]) -> str:
-    return "\n".join([r"\begin{itemize}", *(r"\item " + rich(x) for x in lines), r"\end{itemize}"]) + "\n"
+    return "\n".join([r"\begin{itemize}", *(r"\item " + latex_escape(x) for x in lines), r"\end{itemize}"]) + "\n"
 
 def itemize(lines: list[str]) -> str:
     if not lines:
@@ -182,16 +178,16 @@ def latex_doc(data: dict, lang: str) -> str:
             details = e.get("details", []) or []
             parts.append(r"\textbf{" + org + r"}" + (r"\hfill " + period if period else "") + r"\\")
             if role:
-                parts.append(r"\textbf{" + role + r"}")
+                parts.append(r"\textbf{" + role + r"}\par")
             if details:
                 parts.append(plain_items([pick_lang_value(x, lang) for x in details]))
-            if i == 0:  # the projects belong to the Ph.D. entry
-                for p in data["projects"]:
-                    side = latex_escape(pick_lang_value(p.get("role", ""), lang))
-                    if p.get("url"):
-                        side += (("，" if lang == "zh" else ", ") if side else "") + href(p["url"], pick_lang_value(p["paper"], lang))
-                    parts.append(r"\textbf{" + latex_escape(pick_lang_value(p["title"], lang)) + r"}\hfill " + side)
-                    parts.append(plain_items([pick_lang_value(x, lang) for x in p["details"]]))
+            if i == 0:  # the research items belong to the Ph.D. entry
+                comma = "，" if lang == "zh" else ", "
+                for item in data["research"]:
+                    side = [latex_escape(pick_lang_value(item[k], lang)) for k in ("role", "note") if item.get(k)]
+                    side += [href(x["url"], pick_lang_value(x["label"], lang)) for x in item.get("papers", [])]
+                    parts.append(r"\textbf{" + latex_escape(pick_lang_value(item["title"], lang)) + r"}\hfill " + comma.join(side) + r"\par")
+                    parts.append(plain_items([pick_lang_value(x, lang) for x in item["details"]]))
             parts.append(r"\vspace{4pt}")
 
     pubs = data.get("publications", []) or []
@@ -274,7 +270,7 @@ def latex_doc(data: dict, lang: str) -> str:
             details = e.get("details", []) or []
             parts.append(r"\textbf{" + org + r"}" + (r"\hfill " + period if period else "") + r"\\")
             if role:
-                parts.append(r"\textbf{" + role + r"}")
+                parts.append(r"\textbf{" + role + r"}\par")
             if details:
                 parts.append(itemize([pick_lang_value(x, lang) for x in details]))
             parts.append(r"\vspace{4pt}")

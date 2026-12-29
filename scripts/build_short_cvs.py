@@ -7,13 +7,13 @@ kept in the repository. No script writes them; replace the files to update them.
 from pathlib import Path
 from html import escape
 import yaml
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER
+from reportlab.lib import colors, textsplit
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak
+from reportlab.platypus import paragraph
+from reportlab.platypus import SimpleDocTemplate, HRFlowable, Paragraph
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,85 +23,100 @@ chinese_font = next(p for p in [Path('C:/Windows/Fonts/simsun.ttc'),
 pdfmetrics.registerFont(TTFont('Chinese', str(chinese_font), subfontIndex=0))
 pdfmetrics.registerFontFamily('Chinese', normal='Chinese', bold='Chinese', italic='Chinese', boldItalic='Chinese')
 
+# ReportLab does not know that these marks may not start a line either.
+for module in (textsplit, paragraph):
+    module.ALL_CANNOT_START += '，；：）'
+
 def text(v):
-    """Chinese text, escaped, without the ** marks (the font has no bold)."""
+    """Chinese text, escaped."""
     v = v.get('zh', v.get('en', '')) if isinstance(v, dict) else str(v)
-    return escape(v).replace('**', '').replace('–', '-').replace('—', '-')
+    return escape(v).replace('–', '-')
+
+def link(url, label):
+    return f'<link href="{url}">{label}</link>'
 
 def build(pages):
-    size = 9.4 if pages == 1 else 10.5
-    normal = ParagraphStyle('body', fontName='Chinese', fontSize=size, leading=size * (1.17 if pages == 1 else 1.22),
-                            spaceAfter=1.5 if pages == 1 else 4, wordWrap='CJK')
-    title = ParagraphStyle('name', parent=normal, fontSize=23, leading=27, alignment=TA_CENTER)
-    contact = ParagraphStyle('contact', parent=normal, fontSize=9.5, leading=12, alignment=TA_CENTER)
-    section = ParagraphStyle('section', parent=normal, fontSize=11.5, leading=15,
-                             spaceBefore=6 if pages == 1 else 8, spaceAfter=5, borderWidth=0.4,
-                             borderColor=colors.HexColor('#bcc7d3'), borderPadding=3,
-                             backColor=colors.HexColor('#f1f4f7'), keepWithNext=True)
-    heading = ParagraphStyle('heading', parent=normal, keepWithNext=True)
-    bullet = ParagraphStyle('bullet', parent=normal, leftIndent=9, firstLineIndent=-7)
+    one = pages == 1
+    size = 9.2 if one else 10
+    normal = ParagraphStyle('body', fontName='Chinese', fontSize=size, leading=size * (1.19 if one else 1.32),
+                            spaceAfter=1 if one else 3, wordWrap='CJK')
+    title = ParagraphStyle('name', parent=normal, fontSize=19, leading=24)
+    section = ParagraphStyle('section', parent=normal, fontSize=size + 1.8, leading=(size + 1.8) * 1.25,
+                             spaceBefore=4 if one else 9, spaceAfter=0, keepWithNext=True)
+    heading = ParagraphStyle('heading', parent=normal, spaceBefore=1.5 if one else 4, keepWithNext=True)
+    bullet = ParagraphStyle('bullet', parent=normal, leftIndent=11, bulletIndent=1)
     story = []
     def p(s, style=normal):
         story.append(Paragraph(s, style))
+    def sec(s):
+        p(s, section)
+        rule = HRFlowable(width='100%', thickness=0.8, color=colors.black, spaceBefore=1, spaceAfter=3)
+        rule.keepWithNext = True
+        story.append(rule)
     def bullets(items):
         for s in items:
-            p('- ' + text(s), bullet)
-    def job(e, with_details=True):
-        p(f"{text(e['organization'])} | {text(e['role'])} | {text(e['period'])}", heading)
-        if with_details:
-            bullets(e['details'])
+            if one and isinstance(s, dict) and s.get('two_page_only'):
+                continue
+            story.append(Paragraph(text(s), bullet, bulletText='•'))
+    def job(e):
+        p(f"{text(e['role'])}，{text(e['organization'])} | {text(e['period'])}", heading)
+        bullets(e.get('details') or [])
     profile = DATA['profile']['zh']
+    email, linkedin = profile['email'][0], profile['links']['linkedin']
     p(text(profile['name']), title)
-    p(('系统软件与网络' if pages == 1 else '网络系统与机器学习') + ' | 南加州大学博士研究生', contact)
-    p(text(profile['seeking']), contact)
-    p('Los Angeles, CA | +1 (612) 456-3527 | <link href="mailto:hubin@usc.edu">hubin@usc.edu</link>'
-      ' | <link href="https://Hbbbba.github.io/Resume/">Hbbbba.github.io/Resume</link>', contact)
-    p('教育经历', section)
+    p(' | '.join([link('mailto:' + email, email), '+1 (612) 456-3527',
+                  link(profile['links']['website'], 'hbbbba.github.io/Resume'),
+                  link(linkedin, linkedin.split('www.')[-1])]))
+    p('南加州大学博士生，现居洛杉矶，预计 2028 年 5 月毕业。可在 2027 年 5 月至 8 月实习。')
+    if one:
+        p(text(profile['intro'][1]))
+    else:
+        sec('研究方向')
+        p(text(profile['intro'][1]))
+    sec('教育经历')
     for index in [0, 2, 4]:
         e = DATA['education'][index]
-        p(f"{text(e['institution'])} | {text(e['degree'])} | {text(e['period'])}")
+        p(f"{text(e['institution'])}，{text(e['degree'])} | {text(e['period'])}")
         if index == 0:
-            p('导师：钱风教授。2022 年 8 月在明尼苏达大学开始攻读博士，2023 年 8 月随导师转至南加州大学。')
-    p('技术技能', section)
+            p('导师：钱风教授。2022 年在明尼苏达大学开始读博，后随导师转至南加州大学。')
+    sec('经历' if one else '研究经历')
+    job(DATA['experience'][0])
+    for item in DATA['research']:
+        side = [link(x['url'], text(x['label'])) for x in item.get('papers', [])]
+        side += [text(item[k]) for k in ('role', 'note') if item.get(k)]
+        p(' | '.join([text(item['title'])] + (['，'.join(side)] if side else [])), heading)
+        bullets(item['details'])
+    for e in DATA['experience'][1:]:
+        job(e)
+    if not one:
+        bullets([DATA['wireless_note']])
+    if one:
+        e = DATA['industry_experience'][0]
+        p(f"{text(e['role'])}，{text(e['organization'])}，用 C++ 开发辅助驾驶软件 | {text(e['period'])}", heading)
+    else:
+        sec('论文')
+        for number, pub in enumerate(DATA['publications'], 1):
+            url = pub.get('url') or 'https://doi.org/' + pub['doi']
+            note = '，' + text(pub['note']) if pub.get('note') else ''
+            p(f"{number}. {', '.join(pub['authors'])}. {link(url, text(pub['title']))}. "
+              f"{text(pub['venue'])}, {pub['year']}{note}")
+    sec('技能')
     for s in DATA['skills']:
         p(f"{text(s['label'])}：{text(s['items'])}")
-    p('工程与科研经历' if pages == 1 else '科研与工程经历', section)
-    job(DATA['experience'][0], with_details=pages == 2)
-    for project in DATA['projects']:
-        side = text(project.get('role', ''))
-        if project.get('url'):
-            side += f"{'，' if side else ''}<link href=\"{project['url']}\">{text(project['paper'])}</link>"
-        p(f"{text(project['title'])} | {side}", heading)
-        bullets(project['details'][:2] if pages == 1 else project['details'])
-    for e in DATA['experience'][1:] + DATA['industry_experience']:
-        job(e)
-    p('代表论文' if pages == 1 else '论文', section)
-    for pub in DATA['publications']:
-        # One page: only HotMobile, NSDI and ICNP; the others are linked under projects or left out.
-        url = pub.get('url') or 'https://doi.org/' + pub['doi']
-        venue = text(pub['venue'])
-        if pages == 1:
-            venue = venue.split('(')[-1].rstrip(')')
-            if venue not in ('HotMobile', 'NSDI', 'ICNP'):
-                continue
-        authors = ', '.join(pub['authors'])
-        note = '，' + text(pub['note']) if pub.get('note') else ''
-        p(f"{authors + '. ' if pages == 2 else ''}<link href=\"{url}\">{text(pub['title'])}</link>. "
-          f"{venue}, {pub['year']}{note}")
-    p('教学与荣誉', section)
-    bullets(DATA['teaching'])
-    p('；'.join(text(a) for a in DATA['honors_awards'][:3]))
+    if one:
+        sec('论文、教学与奖项')
+        p('共七篇。HotMobile 2026、INFOCOM 2026（海报）和 ICNP 2020 为第一作者，NSDI 2024 为合作者。完整列表见'
+          + link(profile['links']['website'], '个人主页') + '。')
+        p('；'.join(text(x) for x in DATA['teaching'] + [DATA['honors_awards'][i] for i in (0, 2)]) + '。')
+    else:
+        sec('实习、教学与奖项')
+        job(DATA['industry_experience'][0])
+        p('；'.join(text(x) for x in DATA['teaching'] + DATA['honors_awards'][:3]) + '。')
     out = ROOT / 'site' / f'cv_zh_{pages}page.pdf'
-    def footer(canvas, doc):
-        if pages == 2:
-            canvas.setFont('Chinese', 9)
-            canvas.setFillColor(colors.HexColor('#657080'))
-            canvas.drawString(39, 25, profile['name'])
-            canvas.drawRightString(573, 25, f'{doc.page} / {pages}')
-    doc = SimpleDocTemplate(str(out), pagesize=letter, rightMargin=39, leftMargin=39,
-                            topMargin=31, bottomMargin=35, title=f'{profile["name"]} - {pages}-page resume',
+    doc = SimpleDocTemplate(str(out), pagesize=letter, rightMargin=44, leftMargin=44,
+                            topMargin=32 if one else 46, bottomMargin=30 if one else 44, title=f'{profile["name"]} - {pages}-page resume',
                             author='Bin Hu')
-    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    doc.build(story)
     actual = len(PdfReader(out).pages)
     if actual != pages:
         raise ValueError(f'{out.name}: expected {pages} pages, got {actual}; edit content or spacing.')

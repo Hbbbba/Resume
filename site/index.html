@@ -3,295 +3,668 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bin Hu | Networked Systems Ph.D. Student at USC</title>
-<meta name="description" content="Networked systems Ph.D. student at USC working on Starlink and 4G/5G performance prediction, congestion control and real-time video. Seeking a Summer 2027 internship (May to August).">
+<title>Bin Hu, Ph.D. student at USC: Starlink and 5G networking</title>
+<meta name="description" content="I am a Ph.D. student at the University of Southern California, advised by Feng Qian. I study how Starlink and 5G links behave, and how transport protocols and video calls can keep up with them.">
 <link rel="canonical" href="https://Hbbbba.github.io/Resume/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Bin Hu | Networked Systems Ph.D. Student at USC">
-<meta property="og:description" content="Networked systems Ph.D. student at USC working on Starlink and 4G/5G performance prediction, congestion control and real-time video. Seeking a Summer 2027 internship (May to August).">
+<meta property="og:title" content="Bin Hu, Ph.D. student at USC: Starlink and 5G networking">
+<meta property="og:description" content="I am a Ph.D. student at the University of Southern California, advised by Feng Qian. I study how Starlink and 5G links behave, and how transport protocols and video calls can keep up with them.">
 <meta property="og:url" content="https://Hbbbba.github.io/Resume/">
 <meta property="og:image" content="https://Hbbbba.github.io/Resume/assets/profile.jpg">
-<meta property="og:image:alt" content="Bin Hu">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta name="twitter:card" content="summary">
 <style>
+/* Spacing: 4, 8, 12, 16, 24, 40, 64 px. Text sizes: 28, 22, 18, 16, 14 px.
+   Line heights: 1.6 body (Chinese 1.75), 1.5 small text, 1.3 titles, 1.2 name. */
 :root {
-  --bg: #f7f8fb;
-  --card: #ffffff;
-  --text: #111827;
-  --muted: #4b5563;
-  --line: #e5e7eb;
-  --accent: #1d4ed8;
+  --text: #1c1b1a;
+  --muted: #5d5955;
+  --line: #e3dfda;
+  --tint: #f7f5f2;
+  --accent: #990000;
+  --measure: 576px;  /* 60 to 80 characters in a line */
 }
 
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
-
+html { scroll-padding-top: 80px; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: #fff;
   color: var(--text);
-  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-        Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+        "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+#zh { line-height: 1.75; line-break: strict; }
+
+/* One language at a time: #zh, or a section inside it, in the address shows the Chinese page. */
+#zh:not(:target):not(:has(:target)) { display: none; }
+body:has(#zh:target, #zh :target) #en { display: none; }
+@supports not selector(:has(a)) { #zh:not(:target) { display: none; } }
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h2, h3 { line-height: 1.3; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul { list-style: none; }
+.keep, .part { white-space: nowrap; }
+.small, .label, .authors { font-size: 14px; line-height: 1.5; }
+.small, .label { color: var(--muted); }
+a { color: var(--accent); text-decoration-color: #d3a3a3; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+/* Page: one centred frame with the left column, the section menu and the content. */
+main {
+  display: grid;
+  grid-template-columns: 298px minmax(0, 1fr);
+  grid-template-rows: 56px 1fr;
+  max-width: 1176px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-a { color: var(--accent); text-underline-offset: 2px; }
-a:focus-visible, button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.side { grid-column: 1; grid-row: 1 / 3; border-right: 1px solid var(--line); }
+.side-inner { position: sticky; top: 0; max-height: 100vh; padding: 24px 40px 24px 8px; overflow-y: auto; }
+.portrait { display: block; width: 180px; height: 220px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; }
+h1 { margin: 16px 0 4px; font-size: 28px; line-height: 1.2; }
+.contact { margin-top: 8px; }
+.works-on { margin-top: 24px; }
+.works-on h2 { margin-bottom: 4px; font-size: 16px; }
+.seeking { margin-top: 24px; padding: 12px 16px; background: var(--tint); border: 1px solid #cfc9c2; border-radius: 4px; font-weight: 600; }
 
-.container { max-width: 940px; margin: 0 auto; padding: 20px 20px 48px; }
+nav, .tools { position: sticky; top: 0; grid-column: 2; grid-row: 1 / 3; align-self: start; display: flex; align-items: center; height: 56px; }
+nav { z-index: 1; gap: 24px; margin-left: 48px; background: #fff; border-bottom: 1px solid var(--line); }
+nav a { color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--accent); text-decoration: underline; }
 
-/* language switch; shown only when JavaScript runs */
-.lang-switch {
-  display: flex;
-  width: max-content;
-  margin: 0 0 12px auto;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  overflow: hidden;
+.tools { z-index: 2; justify-self: end; }
+.switch { display: flex; gap: 12px; margin-right: 4px; }
+.switch span { font-weight: 600; }
+/* The dots, not the box around them, line up with the right edge of the text. */
+.menu { position: relative; margin-right: -16px; }
+.menu summary { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; font-size: 22px; font-weight: 700; }
+.menu summary:hover, .menu[open] summary { background: #efebe6; }
+.menu ul {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  padding: 8px 0;
+  background: #fff;
+  border: 1px solid #cfc9c2;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+  white-space: nowrap;
 }
-.lang-switch button {
-  border: 0;
-  background: var(--card);
-  color: var(--text);
-  padding: 7px 16px;
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
+.menu li a { display: block; padding: 8px 16px; color: var(--text); text-decoration: none; }
+.menu li a:hover, .menu li a:focus-visible { background: var(--tint); color: var(--accent); text-decoration: underline; outline-offset: -2px; }
+
+/* Content: labels in a narrow column, everything else on one left edge. */
+.content { grid-column: 2; grid-row: 2; padding: 40px 0 64px 48px; }
+.row { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+.body { grid-column: 2; }
+.body > p:not(.small, .authors), p.body, .more p { max-width: var(--measure); }
+.intro p + p { margin-top: 12px; }
+
+section { margin-top: 64px; }
+section h2 { margin-bottom: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 22px; }
+
+/* Projects */
+section > .row + .row { margin-top: 40px; }
+h3 { margin-bottom: 4px; font-size: 18px; }
+.venue { color: var(--accent); }
+.venue a { font-weight: 600; }
+.venue .part { display: block; }
+.venue .sep { display: none; }
+.venue::first-letter { text-transform: uppercase; }
+.result { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--accent); font-weight: 600; }
+/* Tools and "More" share a row; the opened text goes below both. */
+.used { float: left; margin-right: 16px; }
+.more { font-size: 14px; line-height: 1.5; }
+.more summary { display: inline-block; color: var(--accent); }
+.more summary::before { content: "+"; display: inline-block; width: 12px; }
+.more[open] summary::before { content: "−"; }
+.more summary:hover { text-decoration: underline; }
+.more p { clear: both; padding-top: 4px; font-size: 16px; line-height: 1.6; }
+#zh .more p { line-height: 1.75; }
+
+/* Publications and timeline */
+.pubs li + li { margin-top: 24px; }
+.pubs h3 { font-size: 16px; font-weight: 600; text-wrap: pretty; }
+.pubs .authors { text-wrap: wrap; }
+.timeline li + li { margin-top: 12px; }
+
+#zh .seeking { word-break: keep-all; }
+#zh .seeking, #zh .result, #zh .switch span { font-weight: 700; }
+
+/* Short windows: keep the internship line in view. */
+@media (max-height: 800px) and (min-width: 901px) {
+  .portrait { width: 82px; height: 100px; }
+  .works-on, .seeking { margin-top: 16px; }
 }
-.lang-switch button[aria-pressed="true"] { background: var(--text); color: #fff; }
 
-.header, .section {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  margin-bottom: 16px;
+@media (max-width: 1120px) {
+  main { grid-template-columns: 274px minmax(0, 1fr); }
+  .side-inner { padding-right: 24px; padding-left: 0; }
+  nav { margin-left: 32px; }
+  .content { padding-left: 32px; }
+  .row { grid-template-columns: 160px minmax(0, 1fr); column-gap: 16px; }
 }
 
-/* intro */
-.header { display: flex; flex-direction: row-reverse; gap: 28px; padding: 26px 28px; }
-.intro { flex: 1; min-width: 0; }
-.intro p { margin: 0 0 10px; }
-.photo { flex: none; width: 160px; height: 200px; object-fit: cover; border-radius: 12px; }
-h1 { margin: 0; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
-.intro .tagline { margin: 4px 0 12px; color: var(--muted); }
-.seeking { font-size: 18px; font-weight: 700; line-height: 1.4; }
-.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.button {
-  border: 1px solid #9ca3af;
-  border-radius: 8px;
-  padding: 8px 13px;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
+@media (max-width: 900px), print {
+  main { display: block; position: relative; padding: 0; }
+  .side { border: 0; background: var(--tint); }
+  .side-inner { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; max-width: 768px; max-height: none; margin: 0 auto; padding: 24px; overflow: visible; }
+  .portrait { width: 114px; height: 140px; }
+  h1 { margin-top: 16px; }
+  .contact { margin-top: 0; }
+  .works-on { display: none; }
+  .seeking { grid-column: 1 / 3; margin-top: 16px; background: #fff; }
+  .tools { position: absolute; right: 24px; }
+  nav { margin: 0; padding: 0 24px; justify-content: center; }
+  .content { max-width: 768px; margin: 0 auto; padding: 24px 24px 64px; }
 }
-.button:hover { border-color: var(--text); }
-.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.button.primary:hover { background: #1e40af; }
-.intro .more { margin: 10px 0 0; font-size: 14px; }
 
-/* sections */
-.section { padding: 20px 28px; }
-h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.3; }
-h3 { margin: 0; font-size: 16px; line-height: 1.45; }
-.org { font-weight: 400; }
-.item + .item { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-.row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
-.side { flex: none; color: var(--muted); font-size: 14px; }
-.small { color: var(--muted); font-size: 14px; }
-.skill { margin: 0 0 6px; }
-ul, ol { margin: 6px 0 0; padding-left: 20px; }
-li { margin: 4px 0; }
-ol li { margin: 0 0 12px; }
-.pub { font-weight: 600; }
+/* Phones and print: labels go above the text. */
+@media (max-width: 600px), print {
+  .row { display: block; }
+  .venue .part, .venue .sep { display: inline; }
+}
 
-@media (max-width: 720px) {
-  .container { padding: 12px 12px 32px; }
-  .header { display: block; padding: 18px 16px; }
-  .photo { float: right; width: 84px; height: 105px; margin: 0 0 8px 12px; }
-  h1 { font-size: 30px; }
-  .place { display: none; }
-  .seeking { font-size: 17px; }
-  .buttons { clear: both; }
-  .section { padding: 16px; }
-  .row { flex-wrap: wrap; }
-  .side { flex: 0 1 auto; }
+@media (max-width: 600px) {
+  .side-inner { padding: 16px; }
+  .side-inner .who p { font-size: 14px; }
+  .portrait { width: 98px; }
+  h1 { margin-top: 24px; }
+  .tools { right: 16px; height: 48px; }
+  nav { gap: 0; height: 48px; padding: 0 16px; justify-content: space-between; font-size: 14px; }
+  .content { padding: 24px 16px 48px; }
+  section { margin-top: 48px; }
+  section h2 { margin-bottom: 16px; }
+  section > .row + .row { margin-top: 32px; }
+}
+
+@media print {
+  body, #zh { font-size: 10.5pt; }
+  .tools, nav, .more summary { display: none; }
+  .side { background: none; }
+  main { --measure: none; }
+  .side-inner, .content { max-width: none; }
+  .side-inner, .content { padding: 0; }
+  h1 { margin-top: 0; }
+  .content { padding-top: 16px; }
+  .used { float: none; }
+  .more p { font-size: inherit; }
+  .more { font-size: inherit; }
+  .more::details-content { display: block; content-visibility: visible; height: auto; }
+  article, li { break-inside: avoid; }
+  h2, h3, .label { break-after: avoid; }
+  section { margin-top: 24px; }
+  section h2 { margin-bottom: 12px; }
+  section > .row + .row { margin-top: 16px; }
+  .pubs li + li { margin-top: 12px; }
 }
 </style>
 </head>
 <body>
-<div class="container">
-<div class="lang-switch" id="lang-switch" hidden>
-<button type="button" data-lang="en" aria-pressed="true">EN</button>
-<button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+<main id="en" lang="en">
+
+<div class="tools">
+<div class="switch"><span aria-current="true">English</span><a href="#zh" lang="zh-CN">中文</a></div>
+<details class="menu">
+<summary aria-label="Resume and CV" title="Resume and CV">⋮</summary>
+<ul>
+<li><a href="cv_en_1page.pdf">Software resume (PDF), 1 page</a></li>
+<li><a href="cv_en_2page.pdf">Research resume (PDF), 2 pages</a></li>
+<li><a href="cv_en.pdf">Full CV (PDF)</a></li>
+</ul>
+</details>
 </div>
-<main id="page-en" lang="en">
-<header class="header">
-<img class="photo" src="assets/profile.jpg" alt="Bin Hu" width="800" height="1158">
-<div class="intro">
+
+<header class="side">
+<div class="side-inner">
+<img class="portrait" src="assets/profile.jpg" alt="Bin Hu" width="800" height="1158">
+<div class="who">
 <h1>Bin Hu</h1>
-<p class="tagline">Networked systems Ph.D. student at USC<span class="place"> · Los Angeles, CA, USA</span></p>
-<p class="seeking">Seeking a Summer 2027 internship (May to August) in software engineering or research.</p>
-<p>I build and measure networked systems whose links change quickly, mainly Starlink and 4G/5G. My work predicts link performance from real measurements and uses those predictions in congestion control and real-time video. My advisor is Prof. Feng Qian, and I expect to graduate in May 2028.</p>
-<div class="buttons"><a class="button primary" href="cv_en_1page.pdf">Software resume (1 page)</a><a class="button primary" href="cv_en_2page.pdf">Research resume (2 pages)</a><a class="button" href="https://www.linkedin.com/in/bin-hu-2574b33a0">LinkedIn</a><a class="button" href="mailto:hubin@usc.edu">hubin@usc.edu</a></div>
-<p class="more"><a href="cv_en.pdf">Full CV (PDF)</a></p>
+<p>Ph.D. student</p>
+<p>University of Southern California</p>
+<p>Los Angeles</p>
+<p class="contact"><a href="mailto:hubin@usc.edu">hubin@usc.edu</a></p>
+<p><a href="https://www.linkedin.com/in/bin-hu-2574b33a0">LinkedIn</a></p>
+</div>
+<div class="works-on">
+<h2>Works on</h2>
+<ul>
+<li>Starlink and LEO satellites</li>
+<li>4G/5G</li>
+<li>Congestion control and multipath</li>
+<li>Real-time video</li>
+<li>LoRa and wireless PHY</li>
+<li>Machine learning for networks</li>
+</ul>
+</div>
+<p class="seeking">Looking for a <span class="keep">Summer 2027</span> internship, <span class="keep">May to August</span>. <span class="keep">Graduating May 2028.</span></p>
 </div>
 </header>
-<section class="section">
-<h2>Projects</h2>
-<div class="item"><div class="row"><h3>Starlink performance prediction</h3><div class="side">First author, <a href="https://doi.org/10.1145/3789514.3792058">ACM HotMobile 2026</a></div></div>
-<ul><li>Cut throughput prediction error by <strong>72%</strong> (29.5 to 8.4 Mbps) and latency error by <strong>46%</strong> (26.3 to 14.3 ms) against a published LSTM-based model on real Starlink measurements.</li><li>Reimplemented three satellite transport designs (SaTCP, SatPipe, LeoCC) on a Starlink testbed and added the predictions to their CUBIC- and BBR-based rate control, raising throughput by <strong>up to 20%</strong>.</li><li>Built a PyTorch pipeline that joins Starlink dish telemetry with satellite orbit data to predict the next satellite connection and per-second throughput and latency.</li></ul></div>
-<div class="item"><div class="row"><h3>Prediction-driven video calls over satellite</h3><div class="side">First author, <a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">IEEE INFOCOM 2026 poster</a></div></div>
-<ul><li>Developed a Docker-based WebRTC system that records video-call quality over Starlink for repeatable experiments.</li><li>Co-designed a video pipeline that sends essential data before a predicted link drop and reconstructs the missing content.</li></ul></div>
-<div class="item"><div class="row"><h3>Starlink and 4G/5G measurement study</h3><div class="side"><a href="https://doi.org/10.1145/3624354.3630588">ACM CoNEXT Companion 2023</a></div></div>
-<ul><li>Showed in trace-driven emulation that MPTCP with tuned buffers delivers <strong>30–66%</strong> more throughput than the better single network.</li><li>Compared two Starlink setups with three cellular carriers over <strong>3,800 km</strong> of driving in five U.S. states (1,239 tests, 9,083 minutes of traces).</li></ul></div>
-<div class="item"><div class="row"><h3>Self-supervised model for network control</h3><div class="side">Ongoing</div></div>
-<ul><li>Develop a 4M-parameter world model pretrained on network telemetry from <strong>450,000+</strong> Puffer video streams (225,000+ viewer sessions).</li><li>Evaluated its transfer from adaptive streaming to congestion control, with the model frozen and only a linear readout fitted on 20 traces. Capacity forecast error (MSLE) was <strong>0.84 versus 1.93</strong> without pretraining, in open-loop emulation.</li></ul></div>
-<div class="item"><div class="row"><h3>Multipath transport and mobile systems</h3><div class="side">Python, C++, Java</div></div>
-<ul><li>Built client, server and Raspberry Pi relay software that sends numbered UDP packets over two Starlink links and removes duplicates on arrival.</li><li>Contributed to an Android client that measures latency and packet loss, and to rebuilding NIER, a neural low-bitrate video-conferencing model, for Android phones.</li></ul></div>
+
+<nav aria-label="Sections">
+<a href="#en-research">Research</a>
+<a href="#en-wireless">Wireless</a>
+<a href="#en-publications">Publications</a>
+<a href="#en-timeline">Experience</a>
+</nav>
+
+<div class="content">
+
+<div class="row intro">
+<div class="body">
+<p>I am a <span class="keep">Ph.D. student</span> at the University of Southern California, advised by <span class="keep">Feng Qian</span>. I study how Starlink and 5G links behave, and how transport protocols and video calls can <span class="keep">keep up with them.</span></p>
+<p>Starlink reassigns each dish to a satellite about every <span class="keep">15 seconds</span>, and the bandwidth can change sharply when it does. TCP and video calls notice too late. I measure this on real dishes and phones, predict the next switch, and use the prediction in congestion control and video. Before Starlink I worked on the wireless physical layer: LoRa receivers <span class="keep">and software radio.</span></p>
+</div>
+</div>
+
+<section id="en-research">
+<h2>Research</h2>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3789514.3792058">HotMobile 2026</a></span><span class="sep"> · </span><span class="part">first author</span></p>
+<div class="body">
+<h3>Predicting Starlink links</h3>
+<p>Works out which satellite a dish is using, predicts the next one, then the throughput and <span class="keep">latency of each second.</span></p>
+<p class="result">Throughput error of <span class="keep">8.4 Mbps</span>, against 29.5 for a published model. In congestion control, <span class="keep">up to 20% more throughput.</span></p>
+<p class="small used">Python, PyTorch, gRPC, CUBIC, BBR</p>
+<details class="more">
+<summary aria-label="More: Predicting Starlink links">More</summary>
+<p>The dish does not report which satellite it is using. It does expose a small sky map, so I match the track in that map against satellite positions computed from public orbit data, corrected for how the dish is pointed. Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second. The throughput error was <span class="keep">41.1 Mbps</span> for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. I then put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed, and throughput <span class="keep">rose by up to 20%.</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span></p>
+<div class="body">
+<h3>Starlink against <span class="keep">4G/5G on the road</span></h3>
+<p>Drive tests over <span class="keep">3,800 km</span> in five states, with two Starlink dishes and phones <span class="keep">on three carriers.</span></p>
+<p class="result">On Starlink, TCP got <span class="keep">29 Mbps</span> where UDP got 128. MPTCP with larger buffers beat the better single link by <span class="keep">30% to 66% in emulation.</span></p>
+<p class="small used">MPTCP, iPerf, tcpdump, Android, AWS</p>
+<details class="more">
+<summary aria-label="More: Starlink against 4G/5G on the road">More</summary>
+<p>We drove <span class="keep">3,800 km</span> through five states with two Starlink dishes and phones on AT&amp;T, <span class="keep">T-Mobile</span> and Verizon, and came back with <span class="keep">1,239 tests</span> and <span class="keep">9,083 minutes</span> of traces. On Starlink, TCP averaged <span class="keep">29 Mbps</span> where UDP reached 128, because of packet loss. Driving speed made little difference. Cellular was better in cities, Starlink in suburbs and rural areas. MPTCP over both networks gained almost nothing until we enlarged the OS buffers. After that it beat the better single link by 30% (AT&amp;T) and 66% (Verizon) in <span class="keep">trace-driven emulation.</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">INFOCOM 2026 poster</a></span><span class="sep"> · </span><span class="part">first author</span></p>
+<div class="body">
+<h3>Video <span class="keep">calls over Starlink</span></h3>
+<p>A WebRTC test system over live Starlink links, and a codec that prepares for a bad <span class="keep">period before it comes.</span></p>
+<p class="result">Extra reference data goes out while the link is good, and the receiver rebuilds what <span class="keep">is missing later.</span></p>
+<p class="small used">WebRTC, Docker</p>
+<details class="more">
+<summary aria-label="More: Video calls over Starlink">More</summary>
+<p>I built a WebRTC test system in Docker that places calls over a live Starlink link and logs their quality, so that runs can be repeated and compared. With <span class="keep">co-authors</span> I designed a codec that sends extra reference data while the link is good and only compact frames once a bad period is predicted. The receiver <span class="keep">rebuilds what is missing.</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue">ongoing</p>
+<div class="body">
+<h3>One model for <span class="keep">several network tasks</span></h3>
+<p>A <span class="keep">4M-parameter</span> model trained without labels on <span class="keep">450,000+ video streams</span>, then tested on <span class="keep">congestion control.</span></p>
+<p class="result">Forecast error (MSLE) of 0.84, against 1.93 <span class="keep">with random weights.</span></p>
+<p class="small used">Python, PyTorch</p>
+<details class="more">
+<summary aria-label="More: One model for several network tasks">More</summary>
+<p>I train a <span class="keep">4M-parameter</span> model without labels on <span class="keep">450,000+ video streams</span> from the public Puffer dataset, then check whether what it learned carries over to congestion control. With the model frozen and one linear layer fitted on <span class="keep">20 traces</span>, its forecast error (MSLE) is 0.84, against 1.93 <span class="keep">with random weights.</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<div class="body">
+<h3>Other <span class="keep">software</span></h3>
+<p>A multipath UDP client, server and <span class="keep">Raspberry Pi</span> relay that number packets, send them over two links and drop duplicates on arrival. With <span class="keep">co-authors</span>: an Android app that measures latency and loss, and NIER, a neural <span class="keep">video-call</span> model for very low bitrates, rebuilt to run <span class="keep">on Android phones.</span></p>
+</div>
+</article>
 </section>
-<section class="section">
+
+<section id="en-wireless">
+<h2>Wireless and LoRa</h2>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">ICNP 2020</a></span><span class="sep"> · </span><span class="part">first author</span><span class="sep">; </span><span class="part"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Computer Networks 2025</a></span></p>
+<div class="body">
+<h3>SCLoRa: decoding LoRa <span class="keep">packets that collide</span></h3>
+<p>Separates colliding LoRa packets at the base station by frequency and power, with no <span class="keep">change to the devices.</span></p>
+<p class="result">Three times the throughput of earlier decoders on <span class="keep">USRP B210 radios.</span></p>
+<p class="small used">MATLAB, C++, USRP B210</p>
+<details class="more">
+<summary aria-label="More: SCLoRa: decoding LoRa packets that collide">More</summary>
+<p>When many LoRa devices send at once, their packets overlap at the base station and are lost. SCLoRa separates them by using frequency and power together, with no change to the devices. On <span class="keep">USRP B210</span> base stations and commodity LoRa nodes it tripled the throughput of earlier decoders. I wrote it in <span class="keep">MATLAB and C++</span>. The journal version lowers the error rate further and reuses FFT results to cut the processing at <span class="keep">the base station.</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1007/978-3-030-86137-7_53">WASA 2021</a></span></p>
+<div class="body">
+<h3>FSD: finding LoRa packets <span class="keep">inside a collision</span></h3>
+<p>Finds the preamble of colliding LoRa packets from the signal&#x27;s <span class="keep">own self-similarity.</span></p>
+<p class="result">Accuracy and precision <span class="keep">up to 20%</span> better than peak detection and <span class="keep">cross-correlation.</span></p>
+<p class="small used">USRP B210</p>
+<details class="more">
+<summary aria-label="More: FSD: finding LoRa packets inside a collision">More</summary>
+<p>Before a packet can be decoded, its preamble has to be found. FSD detects it from the <span class="keep">fine-grained</span> <span class="keep">self-similarity</span> of the LoRa signal. Accuracy and precision improved by <span class="keep">up to 20%</span> over peak detection and <span class="keep">time-domain</span> <span class="keep">cross-correlation</span>, measured on <span class="keep">USRP B210 radios.</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao">NSDI 2024</a></span></p>
+<div class="body">
+<h3><span class="keep">NN-Defined</span> Modulator: <span class="keep">a radio modulator</span> written <span class="keep">as a neural network</span></h3>
+<p>One modulator design that runs on both a <span class="keep">Raspberry Pi</span> <span class="keep">and a Jetson Nano.</span></p>
+<p class="result">Produces WiFi and ZigBee packets that <span class="keep">off-the-shelf chips accept.</span></p>
+<details class="more">
+<summary aria-label="More: NN-Defined Modulator: a radio modulator written as a neural network">More</summary>
+<p>IoT gateways are tied to the radio chips soldered on them. Here the modulator is a neural network, so the same design runs on a <span class="keep">Raspberry Pi</span> or a <span class="keep">Jetson Nano</span> and can use their accelerators. It produces WiFi and ZigBee packets that <span class="keep">off-the-shelf</span> chips accept. I worked on it at <span class="keep">SUTD in Singapore.</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue">SUTD, 2021–2022</p>
+<div class="body">
+<h3>Recognizing the modulation <span class="keep">of a radio signal</span></h3>
+<p>I designed interpretable models for automatic modulation classification, so that the model&#x27;s decisions <span class="keep">can be explained.</span></p>
+</div>
+</article>
+<div class="row"><p class="body">I also took part in two funded projects in China: direct communication between different IoT radios without a gateway (National Key R&amp;D Program), and concurrent transmission in large industrial <span class="keep">LoRa networks (NSFC).</span></p></div>
+</section>
+
+<section id="en-publications">
 <h2>Publications</h2>
-<ol><li><div class="pub"><a href="https://doi.org/10.1145/3789514.3792058">Predicting Connectivity and Link Performance in Dynamic LEO Satellite Networks</a></div><div class="small"><strong>Bin Hu</strong>, Feng Qian, Ahmad Hassan, Z. Morley Mao, Zhi-Li Zhang</div><div class="small">International Workshop on Mobile Computing Systems and Applications (HotMobile), 2026</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">Prediction-Driven QoE Optimization for Video Calls over LEO Satellite Networks</a></div><div class="small"><strong>Bin Hu</strong>, Ritvik Janamsetty, Anlan Zhang, Feng Qian</div><div class="small">IEEE Conference on Computer Communications (INFOCOM), 2026, Poster</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Joint Multidimensional Features for LoRa Reception in Burst Traffic</a></div><div class="small">Kai Sun, <strong>Bin Hu</strong>, Zhimeng Yin, Shuai Wang, Shuai Wang, Zhuqing Xu, Tian He</div><div class="small">Computer Networks, 2025</div></li>
-<li><div class="pub"><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao">NN-Defined Modulator: Reconfigurable and Portable Software Modulator on IoT Gateways</a></div><div class="small">Jiazhao Wang, Wenchao Jiang, Ruofeng Liu, <strong>Bin Hu</strong>, Demin Gao, Shuai Wang</div><div class="small">USENIX Symposium on Networked Systems Design and Implementation (NSDI), 2024</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1145/3624354.3630588">LEO Satellite vs. Cellular Networks: Exploring the Potential for Synergistic Integration</a></div><div class="small"><strong>Bin Hu</strong>, Xumiao Zhang, Qixin Zhang, Nitin Varyani, Z. Morley Mao, Feng Qian, Zhi-Li Zhang</div><div class="small">ACM CoNEXT Companion, 2023</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1007/978-3-030-86137-7_53">Leveraging Fine-Grained Self-Correlation in Detecting Collided LoRa Transmissions</a></div><div class="small">Wenwei Li, <strong>Bin Hu</strong>, Xiaolei Zhou, Shuai Wang</div><div class="small">International Conference on Wireless Algorithms, Systems, and Applications (WASA), 2021</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging Multi-Dimensionality in Decoding Collided LoRa Transmissions</a></div><div class="small"><strong>Bin Hu</strong>, Zhimeng Yin, Shuai Wang, Zhuqing Xu, Tian He</div><div class="small">IEEE International Conference on Network Protocols (ICNP), 2020</div></li></ol>
+<ul class="pubs">
+<li class="row"><p class="label">2026</p>
+<div class="body"><h3><a href="https://doi.org/10.1145/3789514.3792058">Predicting Connectivity and Link Performance in Dynamic LEO <span class="keep">Satellite Networks</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Feng Qian</span>, <span class="keep">Ahmad Hassan</span>, <span class="keep">Z. Morley Mao, Zhi-Li Zhang</span></p><p class="small">International Workshop on Mobile Computing Systems and Applications (HotMobile)</p></div></li>
+<li class="row"><p class="label">2026</p>
+<div class="body"><h3><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440"><span class="keep">Prediction-Driven</span> QoE Optimization for Video Calls over LEO <span class="keep">Satellite Networks</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Ritvik Janamsetty</span>, <span class="keep">Anlan Zhang, Feng Qian</span></p><p class="small">IEEE Conference on Computer Communications (INFOCOM) · Poster</p></div></li>
+<li class="row"><p class="label">2025</p>
+<div class="body"><h3><a href="https://doi.org/10.1016/j.comnet.2025.111476">Joint Multidimensional Features for LoRa <span class="keep">Reception in Burst Traffic</span></a></h3><p class="authors"><span class="keep">Kai Sun</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">Computer Networks</p></div></li>
+<li class="row"><p class="label">2024</p>
+<div class="body"><h3><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao"><span class="keep">NN-Defined</span> Modulator: Reconfigurable and Portable Software <span class="keep">Modulator on IoT Gateways</span></a></h3><p class="authors"><span class="keep">Jiazhao Wang</span>, <span class="keep">Wenchao Jiang</span>, <span class="keep">Ruofeng Liu</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Demin Gao, Shuai Wang</span></p><p class="small">USENIX Symposium on Networked Systems Design and Implementation (NSDI)</p></div></li>
+<li class="row"><p class="label">2023</p>
+<div class="body"><h3><a href="https://doi.org/10.1145/3624354.3630588">LEO Satellite vs. Cellular Networks: Exploring the Potential for <span class="keep">Synergistic Integration</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Xumiao Zhang</span>, <span class="keep">Qixin Zhang</span>, <span class="keep">Nitin Varyani</span>, <span class="keep">Z. Morley Mao</span>, <span class="keep">Feng Qian, Zhi-Li Zhang</span></p><p class="small">ACM CoNEXT Companion</p></div></li>
+<li class="row"><p class="label">2021</p>
+<div class="body"><h3><a href="https://doi.org/10.1007/978-3-030-86137-7_53">Leveraging <span class="keep">Fine-Grained</span> <span class="keep">Self-Correlation</span> in Detecting Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep">Wenwei Li</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Xiaolei Zhou, Shuai Wang</span></p><p class="small">International Conference on Wireless Algorithms, Systems, and Applications (WASA)</p></div></li>
+<li class="row"><p class="label">2020</p>
+<div class="body"><h3><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging <span class="keep">Multi-Dimensionality</span> in Decoding Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">IEEE International Conference on Network Protocols (ICNP)</p></div></li>
+</ul>
 </section>
-<section class="section">
-<h2>Experience</h2>
-<div class="item"><div class="row"><h3>Ph.D. Researcher<span class="org">, University of Southern California / University of Minnesota</span></h3><div class="side">Aug. 2022 – Present</div></div>
-<ul><li>Collect and synchronize network measurements and satellite data, and build PyTorch models for network and satellite prediction.</li></ul></div>
-<div class="item"><div class="row"><h3>Research Assistant<span class="org">, Singapore University of Technology and Design (SUTD)</span></h3><div class="side">May 2021 – Apr. 2022</div></div>
-<ul><li>Implemented a neural-network software modulator for IoT gateways (co-author, USENIX NSDI 2024).</li><li>Designed interpretable machine-learning models that classify radio signal modulation.</li></ul></div>
-<div class="item"><div class="row"><h3>Graduate Researcher<span class="org">, Southeast University (SEU)</span></h3><div class="side">Sept. 2019 – Oct. 2020; Jun. 2021</div></div>
-<ul><li>Designed and evaluated SCLoRa, a demodulator that separates collided LoRa transmissions using several signal features (first author, IEEE ICNP 2020).</li><li>Implemented a self-correlation detector for collided LoRa packets (WASA 2021).</li></ul></div>
-<div class="item"><div class="row"><h3>Algorithm Engineer Intern<span class="org">, Guangzhou Desheng Artificial Intelligence Technology Co. Ltd.</span></h3><div class="side">Aug. 2018</div></div>
-<ul><li>Implemented driver-behavior detection and warning algorithms for a camera-based driver-assistance system.</li></ul></div>
+
+<section id="en-timeline">
+<h2>Education and experience</h2>
+<ul class="timeline">
+<li class="row"><p class="label">2023–now</p> <p class="body">Ph.D. in Electrical and Computer Engineering, University of <span class="keep">Southern California</span></p></li>
+<li class="row"><p class="label">2022–2023</p> <p class="body"><span class="keep">Ph.D. student</span> in Computer Science, <span class="keep">University of Minnesota</span></p></li>
+<li class="row"><p class="label">2021–2022</p> <p class="body">Research assistant, Singapore University of <span class="keep">Technology and Design</span></p></li>
+<li class="row"><p class="label">2019–2022</p> <p class="body">M.Sc. in Computer Science and Engineering, <span class="keep">Southeast University</span></p></li>
+<li class="row"><p class="label">2018</p> <p class="body">Algorithm engineer intern, Guangzhou Desheng Artificial Intelligence Technology, <span class="keep">driver-assistance software in C++</span></p></li>
+<li class="row"><p class="label">2015–2019</p> <p class="body">B.Eng. in Computer Science and Engineering, <span class="keep">Southeast University</span></p></li>
+</ul>
 </section>
-<section class="section">
-<h2>Education</h2>
-<div class="item"><div class="row"><h3>University of Southern California (USC)</h3><div class="side">Aug. 2023 – May 2028 (Expected)</div></div>
-<div class="small">Ph.D. in Electrical and Computer Engineering · Advisor: Prof. Feng Qian</div></div>
-<div class="item"><div class="row"><h3>University of Minnesota, Twin Cities</h3><div class="side">Aug. 2022 – Aug. 2023</div></div>
-<div class="small">Doctoral studies in Computer Science and Engineering (transferred to USC with advisor) · Advisor: Prof. Feng Qian</div></div>
-<div class="item"><div class="row"><h3>Southeast University (SEU)</h3><div class="side">Sept. 2019 – Jun. 2022</div></div>
-<div class="small">M.Sc. in Computer Science and Engineering · Advisor: Prof. Tian He</div></div>
-<div class="item"><div class="row"><h3>Singapore University of Technology and Design (SUTD)</h3><div class="side">May 2021 – Apr. 2022</div></div>
-<div class="small">Exchange Student / Research Assistant · Advisor: Prof. Wenchao Jiang</div></div>
-<div class="item"><div class="row"><h3>Southeast University (SEU)</h3><div class="side">Sept. 2015 – Jun. 2019</div></div>
-<div class="small">B.Eng. in Computer Science and Engineering</div></div>
+
+<section id="en-teaching">
+<h2>Teaching and awards</h2>
+<ul class="timeline">
+<li class="row"><p class="body">Teaching Assistant, <span class="keep">EE 250</span> Distributed Systems and the Internet of <span class="keep">Things, USC, Spring 2024</span></p></li>
+<li class="row"><p class="body">Student Travel Grant, <span class="keep">ACM HotMobile 2026</span></p></li>
+<li class="row"><p class="body">Second Prize, Academic Scholarship, Southeast <span class="keep">University (2019, 2020)</span></p></li>
+<li class="row"><p class="body">National Second Prize, National College Student Smart Car <span class="keep">Competition (2018, C++)</span></p></li>
+</ul>
 </section>
-<section class="section">
-<h2>Skills</h2>
-<p class="skill"><strong>Languages: </strong>Python, C/C++, Java, SQL, MATLAB</p>
-<p class="skill"><strong>Networking: </strong>TCP congestion control (CUBIC, BBR), MPTCP, UDP sockets, WebRTC, Wireshark/tcpdump, network measurement</p>
-<p class="skill"><strong>Machine learning: </strong>PyTorch, time-series forecasting, LSTM, self-supervised learning</p>
-<p class="skill"><strong>Systems and tools: </strong>Linux, Docker, Android, Raspberry Pi, gRPC, Git, GNU Radio/SDR</p>
-</section>
-<section class="section">
-<h2>Teaching and honors</h2>
-<ul><li>Teaching Assistant, EE 250 Distributed Systems and the Internet of Things, USC, Spring 2024</li><li>Student Travel Grant, ACM HotMobile 2026</li><li>Second Prize, Academic Scholarship, Southeast University (2019, 2020)</li><li>National Second Prize, National College Student Smart Car Competition (2018)</li><li>Provincial Second Prize, National College Student Smart Car Competition (2018)</li><li>Merit Student of Southeast University (2017)</li><li>Outstanding Student, School of Computer Science and Engineering, SEU (2016)</li></ul>
-</section>
+
+</div>
+
 </main>
-<main id="page-zh" lang="zh-CN" hidden>
-<header class="header">
-<img class="photo" src="assets/profile.jpg" alt="胡斌" width="800" height="1158">
-<div class="intro">
+
+<main id="zh" lang="zh-CN">
+
+<div class="tools">
+<div class="switch"><a href="#en" lang="en">English</a><span aria-current="true">中文</span></div>
+<details class="menu">
+<summary aria-label="简历" title="简历">⋮</summary>
+<ul>
+<li><a href="cv_zh_1page.pdf">软件方向简历（PDF），1 页</a></li>
+<li><a href="cv_zh_2page.pdf">研究方向简历（PDF），2 页</a></li>
+<li><a href="cv_zh.pdf">完整简历（PDF）</a></li>
+</ul>
+</details>
+</div>
+
+<header class="side">
+<div class="side-inner">
+<img class="portrait" src="assets/profile.jpg" alt="胡斌" width="800" height="1158">
+<div class="who">
 <h1>胡斌</h1>
-<p class="tagline">南加州大学博士生，研究网络系统<span class="place"> · 美国加州洛杉矶</span></p>
-<p class="seeking">正在寻找 2027 年暑期实习（5 月至 8 月），软件工程或研究方向均可。</p>
-<p>我的工作是搭建和测量链路变化很快的网络系统，主要面向星链（Starlink）和 4G/5G：先用真实测量数据预测链路性能，再把预测用到拥塞控制和实时视频中。导师为钱风教授，预计 2028 年 5 月毕业。</p>
-<div class="buttons"><a class="button primary" href="cv_zh_1page.pdf">软件方向简历（1 页）</a><a class="button primary" href="cv_zh_2page.pdf">研究方向简历（2 页）</a><a class="button" href="https://www.linkedin.com/in/bin-hu-2574b33a0">LinkedIn</a><a class="button" href="mailto:hubin@usc.edu">hubin@usc.edu</a></div>
-<p class="more"><a href="cv_zh.pdf">完整简历（PDF）</a></p>
+<p>南加州大学博士生</p>
+<p>洛杉矶</p>
+<p class="contact"><a href="mailto:hubin@usc.edu">hubin@usc.edu</a></p>
+<p><a href="https://www.linkedin.com/in/bin-hu-2574b33a0">LinkedIn</a></p>
+</div>
+<div class="works-on">
+<h2>研究方向</h2>
+<ul>
+<li>星链与低轨卫星</li>
+<li>4G/5G</li>
+<li>拥塞控制与多路径传输</li>
+<li>实时视频</li>
+<li>LoRa 与无线物理层</li>
+<li>面向网络的机器学习</li>
+</ul>
+</div>
+<p class="seeking">寻找&nbsp;2027&nbsp;年暑期实习，5&nbsp;月至&nbsp;8&nbsp;月。预计&nbsp;2028&nbsp;年&nbsp;5&nbsp;月毕业。</p>
 </div>
 </header>
-<section class="section">
-<h2>项目</h2>
-<div class="item"><div class="row"><h3>星链性能预测</h3><div class="side">第一作者，<a href="https://doi.org/10.1145/3789514.3792058">ACM HotMobile 2026</a></div></div>
-<ul><li>在真实星链测量数据上，与已发表的 LSTM 模型相比，吞吐量预测误差降低 <strong>72%</strong>（29.5 降至 8.4 Mbps），时延预测误差降低 <strong>46%</strong>（26.3 降至 14.3 毫秒）。</li><li>在星链测试平台上复现 SaTCP、SatPipe、LeoCC 三种卫星传输方案，并把预测结果加入其基于 CUBIC 和 BBR 的速率控制，吞吐量<strong>最多提高 20%</strong>。</li><li>用 PyTorch 搭建预测流程，结合星链终端遥测与卫星轨道数据，预测下一次卫星连接以及逐秒的吞吐量和时延。</li></ul></div>
-<div class="item"><div class="row"><h3>预测驱动的卫星视频通话</h3><div class="side">第一作者，<a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">IEEE INFOCOM 2026 海报</a></div></div>
-<ul><li>开发基于 Docker 的 WebRTC 测量系统，记录星链上的视频通话质量，实验可重复进行。</li><li>合作设计视频传输方案：在预测到链路变差之前先发送关键数据，之后重建缺失的画面。</li></ul></div>
-<div class="item"><div class="row"><h3>星链与 4G/5G 移动测量</h3><div class="side"><a href="https://doi.org/10.1145/3624354.3630588">ACM CoNEXT Companion 2023</a></div></div>
-<ul><li>基于实测轨迹的仿真表明，调整缓冲区后，MPTCP 的吞吐量比两者中较好的单一网络高 <strong>30%–66%</strong>。</li><li>驾车行驶 <strong>3,800 公里</strong>，途经美国五个州，对比两种星链配置与三家蜂窝运营商（1,239 次测试，9,083 分钟轨迹数据）。</li></ul></div>
-<div class="item"><div class="row"><h3>面向网络控制的自监督模型</h3><div class="side">进行中</div></div>
-<ul><li>开发一个 400 万参数的世界模型，用 Puffer 平台 <strong>45 万余条</strong>视频流（22.5 万余个观看会话）的网络遥测数据进行预训练。</li><li>评估模型从自适应码率流媒体到拥塞控制的迁移效果：冻结模型，只用 20 条轨迹拟合线性读出层。在开环仿真中，容量预测误差（MSLE）为 <strong>0.84，未经预训练时为 1.93</strong>。</li></ul></div>
-<div class="item"><div class="row"><h3>多路径传输与移动端系统</h3><div class="side">Python、C++、Java</div></div>
-<ul><li>编写客户端、服务端和树莓派中继程序，通过两条星链链路发送带编号的 UDP 数据包，并在接收端去重。</li><li>参与开发测量时延和丢包率的 Android 客户端，并参与重建低码率神经视频会议模型 NIER，使其能在 Android 手机上运行。</li></ul></div>
-</section>
-<section class="section">
-<h2>论文</h2>
-<ol><li><div class="pub"><a href="https://doi.org/10.1145/3789514.3792058">Predicting Connectivity and Link Performance in Dynamic LEO Satellite Networks</a></div><div class="small"><strong>Bin Hu</strong>, Feng Qian, Ahmad Hassan, Z. Morley Mao, Zhi-Li Zhang</div><div class="small">International Workshop on Mobile Computing Systems and Applications (HotMobile), 2026</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">Prediction-Driven QoE Optimization for Video Calls over LEO Satellite Networks</a></div><div class="small"><strong>Bin Hu</strong>, Ritvik Janamsetty, Anlan Zhang, Feng Qian</div><div class="small">IEEE Conference on Computer Communications (INFOCOM), 2026，海报论文</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Joint Multidimensional Features for LoRa Reception in Burst Traffic</a></div><div class="small">Kai Sun, <strong>Bin Hu</strong>, Zhimeng Yin, Shuai Wang, Shuai Wang, Zhuqing Xu, Tian He</div><div class="small">Computer Networks, 2025</div></li>
-<li><div class="pub"><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao">NN-Defined Modulator: Reconfigurable and Portable Software Modulator on IoT Gateways</a></div><div class="small">Jiazhao Wang, Wenchao Jiang, Ruofeng Liu, <strong>Bin Hu</strong>, Demin Gao, Shuai Wang</div><div class="small">USENIX Symposium on Networked Systems Design and Implementation (NSDI), 2024</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1145/3624354.3630588">LEO Satellite vs. Cellular Networks: Exploring the Potential for Synergistic Integration</a></div><div class="small"><strong>Bin Hu</strong>, Xumiao Zhang, Qixin Zhang, Nitin Varyani, Z. Morley Mao, Feng Qian, Zhi-Li Zhang</div><div class="small">ACM CoNEXT Companion, 2023</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1007/978-3-030-86137-7_53">Leveraging Fine-Grained Self-Correlation in Detecting Collided LoRa Transmissions</a></div><div class="small">Wenwei Li, <strong>Bin Hu</strong>, Xiaolei Zhou, Shuai Wang</div><div class="small">International Conference on Wireless Algorithms, Systems, and Applications (WASA), 2021</div></li>
-<li><div class="pub"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging Multi-Dimensionality in Decoding Collided LoRa Transmissions</a></div><div class="small"><strong>Bin Hu</strong>, Zhimeng Yin, Shuai Wang, Zhuqing Xu, Tian He</div><div class="small">IEEE International Conference on Network Protocols (ICNP), 2020</div></li></ol>
-</section>
-<section class="section">
-<h2>经历</h2>
-<div class="item"><div class="row"><h3>博士研究生<span class="org">，南加州大学 / 明尼苏达大学双城分校</span></h3><div class="side">2022年8月 – 至今</div></div>
-<ul><li>采集并同步网络测量数据与卫星信息，用 PyTorch 构建网络与卫星预测模型。</li></ul></div>
-<div class="item"><div class="row"><h3>研究助理<span class="org">，新加坡科技设计大学（SUTD）</span></h3><div class="side">2021年5月 – 2022年4月</div></div>
-<ul><li>实现面向物联网网关的神经网络软件调制器（USENIX NSDI 2024，合作者）。</li><li>设计可解释的机器学习模型，识别无线信号的调制方式。</li></ul></div>
-<div class="item"><div class="row"><h3>硕士研究生<span class="org">，东南大学（SEU）</span></h3><div class="side">2019年9月 – 2020年10月；2021年6月</div></div>
-<ul><li>设计并评估 SCLoRa 解调器，利用多种信号特征分离发生冲突的 LoRa 传输（IEEE ICNP 2020，第一作者）。</li><li>实现基于自相关的 LoRa 冲突数据包检测器（WASA 2021）。</li></ul></div>
-<div class="item"><div class="row"><h3>算法工程师（实习）<span class="org">，广州德晟人工智能科技有限公司</span></h3><div class="side">2018年8月</div></div>
-<ul><li>为基于摄像头的辅助驾驶系统实现驾驶员行为检测与预警算法。</li></ul></div>
-</section>
-<section class="section">
-<h2>教育背景</h2>
-<div class="item"><div class="row"><h3>南加州大学（USC）</h3><div class="side">2023年8月 – 2028年5月（预计）</div></div>
-<div class="small">电子与计算机工程博士 · 导师：钱风教授</div></div>
-<div class="item"><div class="row"><h3>明尼苏达大学双城分校</h3><div class="side">2022年8月 – 2023年8月</div></div>
-<div class="small">计算机科学与工程博士阶段学习（随导师转至南加州大学） · 导师：钱风教授</div></div>
-<div class="item"><div class="row"><h3>东南大学（SEU）</h3><div class="side">2019年9月 – 2022年6月</div></div>
-<div class="small">计算机科学与工程硕士 · 导师：何田教授</div></div>
-<div class="item"><div class="row"><h3>新加坡科技设计大学（SUTD）</h3><div class="side">2021年5月 – 2022年4月</div></div>
-<div class="small">交换生 / 研究助理 · 导师：蒋文超教授</div></div>
-<div class="item"><div class="row"><h3>东南大学（SEU）</h3><div class="side">2015年9月 – 2019年6月</div></div>
-<div class="small">计算机科学与工程学士</div></div>
-</section>
-<section class="section">
-<h2>技能</h2>
-<p class="skill"><strong>编程语言：</strong>Python、C/C++、Java、SQL、MATLAB</p>
-<p class="skill"><strong>网络：</strong>TCP 拥塞控制（CUBIC、BBR）、MPTCP、UDP 套接字、WebRTC、Wireshark/tcpdump、网络测量</p>
-<p class="skill"><strong>机器学习：</strong>PyTorch、时间序列预测、LSTM、自监督学习</p>
-<p class="skill"><strong>系统与工具：</strong>Linux、Docker、Android、树莓派、gRPC、Git、GNU Radio/SDR</p>
-</section>
-<section class="section">
-<h2>教学与荣誉</h2>
-<ul><li>助教，EE 250 分布式系统与物联网，南加州大学，2024 年春季学期</li><li>ACM HotMobile 2026 学生差旅资助</li><li>东南大学学业奖学金二等奖（2019、2020）</li><li>全国大学生智能汽车竞赛国家二等奖（2018）</li><li>全国大学生智能汽车竞赛省级二等奖（2018）</li><li>东南大学三好学生（2017）</li><li>东南大学计算机科学与工程学院优秀学生（2016）</li></ul>
-</section>
-</main>
+
+<nav aria-label="栏目">
+<a href="#zh-research">研究</a>
+<a href="#zh-wireless">无线</a>
+<a href="#zh-publications">论文</a>
+<a href="#zh-timeline">经历</a>
+</nav>
+
+<div class="content">
+
+<div class="row intro">
+<div class="body">
+<p>我是<span class="keep">南加州大学</span>博士生，导师是钱风教授。我研究星链和 <span class="keep">5G</span> <span class="keep">链路</span>的特性，以及传输协议和<span class="keep">视频通话</span>怎样才能<span class="keep">跟上链路的变化。</span></p>
+<p>星链大约每 <span class="keep">15 秒</span>给终端重新分配一次卫星，带宽常常随之突变，而 TCP 和<span class="keep">视频通话</span>反应得太晚。我用真实的终端和手机做测量，预测下一次切换，再把预测用到<span class="keep">拥塞控制</span>和视频传输里。做星链之前，我研究无线物理层：LoRa <span class="keep">接收机和软件无线电。</span></p>
 </div>
+</div>
+
+<section id="zh-research">
+<h2>研究</h2>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3789514.3792058">HotMobile 2026</a></span><span class="sep"> · </span><span class="part">第一作者</span></p>
+<div class="body">
+<h3>预测星链<span class="keep">链路</span></h3>
+<p>推算终端正在使用哪颗卫星，预测下一颗，再预测每一秒<span class="keep">的吞吐量和时延。</span></p>
+<p class="result"><span class="keep">吞吐量</span>误差 <span class="keep">8.4 Mbps</span>，已发表的模型为 29.5。用于<span class="keep">拥塞控制</span>时，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
+<p class="small used">Python、PyTorch、gRPC、CUBIC、BBR</p>
+<details class="more">
+<summary aria-label="详细: 预测星链链路">详细</summary>
+<p>终端不会告诉你它连的是哪颗卫星，只给出一张很小的天空图。我把图中的轨迹与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正。知道了当前卫星，就能以 <span class="keep">83%</span> 的准确率预测下一颗，进而预测每一秒的<span class="keep">吞吐量</span>和时延。只用网络数据的 LSTM，<span class="keep">吞吐量</span>误差为 <span class="keep">41.1 Mbps</span>；加入卫星几何信息后为 27.5；先预测下一次连接，再预测性能，误差降到 8.4。已发表的 LSTM 模型为 29.5。我把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span></p>
+<div class="body">
+<h3>星链<span class="keep">与 4G/5G 路测</span></h3>
+<p>带着两台星链终端和三家运营商的手机，在五个州行<span class="keep">驶 3,800 公里做测量。</span></p>
+<p class="result">星链上 TCP 只有 <span class="keep">29 Mbps</span>，UDP 有 <span class="keep">128 Mbps</span>。加大缓冲区后，MPTCP 在<span class="keep">仿真</span>中比较好的单条<span class="keep">链路</span>高<span class="keep">出 30% 到 66%。</span></p>
+<p class="small used">MPTCP、iPerf、tcpdump、Android、AWS</p>
+<details class="more">
+<summary aria-label="详细: 星链与 4G/5G 路测">详细</summary>
+<p>我们带着两台星链终端，以及使用 AT&amp;T、<span class="keep">T-Mobile</span> 和 Verizon 网络的手机，在五个州行驶 <span class="keep">3,800 公里</span>，得到 <span class="keep">1,239 次</span>测试和 <span class="keep">9,083 分钟</span>的轨迹数据。由于丢包，星链上 TCP 平均只有 <span class="keep">29 Mbps</span>，而 UDP 有 <span class="keep">128 Mbps</span>。车速的影响很小。城市里蜂窝网络更好，郊区和乡村星链更好。同时使用两种网络的 MPTCP 在默认系统缓冲区下几乎没有提升；加大缓冲区之后，在基于实测轨迹的<span class="keep">仿真</span>中，比较好的单条<span class="keep">链路</span>分别高出 <span class="keep">30%</span>（AT&amp;T）和 <span class="keep">66%</span>（<span class="keep">Verizon）。</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">INFOCOM 2026 海报</a></span><span class="sep"> · </span><span class="part">第一作者</span></p>
+<div class="body">
+<h3>星链上的<span class="keep">视频通话</span></h3>
+<p>在真实星链<span class="keep">链路</span>上测试 WebRTC <span class="keep">视频通话</span>，并设计能提前应对<span class="keep">链路</span><span class="keep">变差的编码方案。</span></p>
+<p class="result"><span class="keep">链路</span>好的时候多发参考数据，之后由<span class="keep">接收端</span><span class="keep">重建缺失的画面。</span></p>
+<p class="small used">WebRTC、Docker</p>
+<details class="more">
+<summary aria-label="详细: 星链上的视频通话">详细</summary>
+<p>我用 Docker 搭建了一套 WebRTC 测试系统，在真实星链<span class="keep">链路</span>上拨打<span class="keep">视频通话</span>并记录质量，实验可以重复和对比。我与合作者设计了一种编码方案：<span class="keep">链路</span>好的时候多发参考数据，预测到<span class="keep">链路</span>变差时只发精简帧，缺失的画<span class="keep">面由接收端重建。</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue">进行中</p>
+<div class="body">
+<h3>一个模型<span class="keep">用于多种网络任务</span></h3>
+<p>用 <span class="keep">45 万</span>多条视频流训练一个 <span class="keep">400 万</span>参数的模型，不使用标<span class="keep">注，再用于拥塞控制。</span></p>
+<p class="result">预测误差（MSLE）为 0.84，<span class="keep">随机权重</span><span class="keep">时为 1.93。</span></p>
+<p class="small used">Python、PyTorch</p>
+<details class="more">
+<summary aria-label="详细: 一个模型用于多种网络任务">详细</summary>
+<p>我用公开的 Puffer 数据集中 <span class="keep">45 万</span>多条视频流训练一个 <span class="keep">400 万</span>参数的模型，不使用标注，再检验它学到的东西能否用于<span class="keep">拥塞控制</span>。冻结模型、只用 <span class="keep">20 条</span>轨迹拟合一个线性层，预测误差（MSLE）为 0.84，<span class="keep">随机权重</span><span class="keep">时为 1.93。</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<div class="body">
+<h3>其他软件</h3>
+<p>多路径 UDP 客户端、服务端和树莓派中继：给<span class="keep">数据包</span>编号，经两条<span class="keep">链路</span>发送，<span class="keep">接收端</span>去重。与合作者一起完成：测量时延和丢包的 Android 应用；能在 Android 手机上运行的低码率神经<span class="keep">视频通话</span><span class="keep">模型 NIER。</span></p>
+</div>
+</article>
+</section>
+
+<section id="zh-wireless">
+<h2>无线通信与 LoRa</h2>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">ICNP 2020</a></span><span class="sep"> · </span><span class="part">第一作者</span><span class="sep">；</span><span class="part"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Computer Networks 2025</a></span></p>
+<div class="body">
+<h3>SCLoRa：解码发生冲突<span class="keep">的 LoRa 数据包</span></h3>
+<p>在基站端利用频率和功率分离发生冲突的 LoRa <span class="keep">数据包</span>，终端<span class="keep">设备不需要改动。</span></p>
+<p class="result">在 <span class="keep">USRP B210</span> 上，<span class="keep">吞吐量</span>是此前<span class="keep">方法的 3 倍。</span></p>
+<p class="small used">MATLAB、C++、USRP B210</p>
+<details class="more">
+<summary aria-label="详细: SCLoRa：解码发生冲突的 LoRa 数据包">详细</summary>
+<p>大量 LoRa 设备同时发送时，<span class="keep">数据包</span>会在基站处重叠而丢失。SCLoRa 同时利用频率和功率信息把它们分离开，不需要改动终端设备。在 <span class="keep">USRP B210</span> 基站和商用 LoRa 节点上，<span class="keep">吞吐量</span>是此前方法的 <span class="keep">3 倍</span>。我用 <span class="keep">MATLAB 和 C++</span> 实现。期刊版本进一步降低了误码率，并通过复用 FFT 结果减<span class="keep">少基站的计算量。</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1007/978-3-030-86137-7_53">WASA 2021</a></span></p>
+<div class="body">
+<h3>FSD：在<span class="keep">冲突信号</span>中检<span class="keep">测 LoRa 数据包</span></h3>
+<p>利用 LoRa 信号自身的相似性，在<span class="keep">冲突信号中找到前导码。</span></p>
+<p class="result">准确率和精确率比峰值检测法和互相关法<span class="keep">最多提高 20%。</span></p>
+<p class="small used">USRP B210</p>
+<details class="more">
+<summary aria-label="详细: FSD：在冲突信号中检测 LoRa 数据包">详细</summary>
+<p>解码之前要先找到<span class="keep">数据包</span>的前导码。FSD 利用 LoRa 信号自身的细粒度相似性来检测前导码。在 <span class="keep">USRP B210</span> 上，准确率和精确率比峰值检测法和时域互相关法<span class="keep">最多提高 20%。</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao">NSDI 2024</a></span></p>
+<div class="body">
+<h3><span class="keep">NN-Defined</span> Modulator：用神经网络<span class="keep">表示的无线调制器</span></h3>
+<p>同一套调制器设计可以在树莓派<span class="keep">和 Jetson Nano 上运行。</span></p>
+<p class="result">生成的 WiFi 和 ZigBee <span class="keep">数据包</span>可以被<span class="keep">市售芯片正常接收。</span></p>
+<details class="more">
+<summary aria-label="详细: NN-Defined Modulator：用神经网络表示的无线调制器">详细</summary>
+<p>物联网网关受限于板上焊接的无线芯片。这项工作把调制器表示成神经网络，同一套设计可以在树莓派或 <span class="keep">Jetson Nano</span> 上运行，并利用硬件加速。它生成的 WiFi 和 ZigBee <span class="keep">数据包</span>可以被<span class="keep">市售芯片</span>正常接收。我在新加坡科技设计大学<span class="keep">参与了这项工作。</span></p>
+</details>
+</div>
+</article>
+<article class="row">
+<p class="label venue">SUTD，2021–2022</p>
+<div class="body">
+<h3>无线<span class="keep">信号调制方式识别</span></h3>
+<p>我为自动调制识别设计了可解释的模型，让模型的<span class="keep">判断可以被解释。</span></p>
+</div>
+</article>
+<div class="row"><p class="body">我还参与了两个国内资助项目：异构设备间无网关跨技术通信（国家重点<span class="keep">研发计划</span>），以及大规模工业 LoRa 网络并发传输（国家<span class="keep">自然科学基金）。</span></p></div>
+</section>
+
+<section id="zh-publications">
+<h2>论文</h2>
+<ul class="pubs">
+<li class="row"><p class="label">2026</p>
+<div class="body"><h3><a href="https://doi.org/10.1145/3789514.3792058">Predicting Connectivity and Link Performance in Dynamic LEO <span class="keep">Satellite Networks</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Feng Qian</span>, <span class="keep">Ahmad Hassan</span>, <span class="keep">Z. Morley Mao, Zhi-Li Zhang</span></p><p class="small">International Workshop on Mobile Computing Systems and Applications (HotMobile)</p></div></li>
+<li class="row"><p class="label">2026</p>
+<div class="body"><h3><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440"><span class="keep">Prediction-Driven</span> QoE Optimization for Video Calls over LEO <span class="keep">Satellite Networks</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Ritvik Janamsetty</span>, <span class="keep">Anlan Zhang, Feng Qian</span></p><p class="small">IEEE Conference on Computer Communications (INFOCOM) · 海报论文</p></div></li>
+<li class="row"><p class="label">2025</p>
+<div class="body"><h3><a href="https://doi.org/10.1016/j.comnet.2025.111476">Joint Multidimensional Features for LoRa <span class="keep">Reception in Burst Traffic</span></a></h3><p class="authors"><span class="keep">Kai Sun</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">Computer Networks</p></div></li>
+<li class="row"><p class="label">2024</p>
+<div class="body"><h3><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao"><span class="keep">NN-Defined</span> Modulator: Reconfigurable and Portable Software <span class="keep">Modulator on IoT Gateways</span></a></h3><p class="authors"><span class="keep">Jiazhao Wang</span>, <span class="keep">Wenchao Jiang</span>, <span class="keep">Ruofeng Liu</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Demin Gao, Shuai Wang</span></p><p class="small">USENIX Symposium on Networked Systems Design and Implementation (NSDI)</p></div></li>
+<li class="row"><p class="label">2023</p>
+<div class="body"><h3><a href="https://doi.org/10.1145/3624354.3630588">LEO Satellite vs. Cellular Networks: Exploring the Potential for <span class="keep">Synergistic Integration</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Xumiao Zhang</span>, <span class="keep">Qixin Zhang</span>, <span class="keep">Nitin Varyani</span>, <span class="keep">Z. Morley Mao</span>, <span class="keep">Feng Qian, Zhi-Li Zhang</span></p><p class="small">ACM CoNEXT Companion</p></div></li>
+<li class="row"><p class="label">2021</p>
+<div class="body"><h3><a href="https://doi.org/10.1007/978-3-030-86137-7_53">Leveraging <span class="keep">Fine-Grained</span> <span class="keep">Self-Correlation</span> in Detecting Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep">Wenwei Li</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Xiaolei Zhou, Shuai Wang</span></p><p class="small">International Conference on Wireless Algorithms, Systems, and Applications (WASA)</p></div></li>
+<li class="row"><p class="label">2020</p>
+<div class="body"><h3><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging <span class="keep">Multi-Dimensionality</span> in Decoding Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">IEEE International Conference on Network Protocols (ICNP)</p></div></li>
+</ul>
+</section>
+
+<section id="zh-timeline">
+<h2>教育与经历</h2>
+<ul class="timeline">
+<li class="row"><p class="label">2023 至今</p> <p class="body"><span class="keep">南加州大学</span>，电子与计算机工程博士（预计 <span class="keep">2028 年 5 月毕业）</span></p></li>
+<li class="row"><p class="label">2022–2023</p> <p class="body">明尼苏达大学，计算机科学博士阶段学习（随导师<span class="keep">转至南加州大学）</span></p></li>
+<li class="row"><p class="label">2021–2022</p> <p class="body">新加坡科技设<span class="keep">计大学，研究助理</span></p></li>
+<li class="row"><p class="label">2019–2022</p> <p class="body">东南大学，计算<span class="keep">机科学与工程硕士</span></p></li>
+<li class="row"><p class="label">2018</p> <p class="body">广州德晟人工智能科技有限公司，算法工程师<span class="keep">实习</span>，用 C++ <span class="keep">开发辅助驾驶软件</span></p></li>
+<li class="row"><p class="label">2015–2019</p> <p class="body">东南大学，计算<span class="keep">机科学与工程学士</span></p></li>
+</ul>
+</section>
+
+<section id="zh-teaching">
+<h2>教学与奖项</h2>
+<ul class="timeline">
+<li class="row"><p class="body">助教，<span class="keep">EE 250</span> 分布式系统与物联网，<span class="keep">南加州大学，2024 年春季学期</span></p></li>
+<li class="row"><p class="body"><span class="keep">ACM HotMobile 2026 学生差旅资助</span></p></li>
+<li class="row"><p class="body">东南大学学业奖学金<span class="keep">二等奖</span>（<span class="keep">2019、2020）</span></p></li>
+<li class="row"><p class="body">全国大学生智能汽车竞赛国家<span class="keep">二等奖</span>（<span class="keep">2018，C++）</span></p></li>
+</ul>
+</section>
+
+</div>
+
+</main>
+
 <script>
+// The language switch and the menu work without this script.
+// It keeps the chosen language, sets the title, closes the menu,
+// and opens the details for printing in browsers where the style sheet cannot.
 (function () {
-  var titles = {"en": "Bin Hu | Networked Systems Ph.D. Student at USC", "zh": "胡斌 | 南加州大学网络系统方向博士生"};
-  var bar = document.getElementById("lang-switch");
-  var buttons = bar.querySelectorAll("button");
-  function setLanguage(lang) {
-    if (!titles[lang]) lang = "en";
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  var titles = {"en": "Bin Hu, Ph.D. student at USC: Starlink and 5G networking", "zh": "胡斌，南加州大学博士生：星链与 5G 网络"};
+  function update() {
+    var lang = /^#zh/.test(location.hash) ? "zh" : "en";
     document.title = titles[lang];
-    document.getElementById("page-en").hidden = lang !== "en";
-    document.getElementById("page-zh").hidden = lang !== "zh";
-    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    try { if (location.hash) localStorage.setItem("language", lang); } catch (e) {}
   }
-  buttons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      setLanguage(b.dataset.lang);
-      try { localStorage.setItem("language", b.dataset.lang); } catch (e) {}
-    });
+  try { if (!location.hash && localStorage.getItem("language") === "zh") location.replace("#zh"); } catch (e) {}
+  update();
+  window.addEventListener("hashchange", update);
+
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".menu[open]").forEach(function (m) { if (!m.contains(e.target)) m.open = false; });
   });
-  var saved = "en";
-  try { saved = localStorage.getItem("language") || "en"; } catch (e) {}
-  setLanguage(saved);
-  bar.hidden = false;
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".menu[open]").forEach(function (m) { m.open = false; m.querySelector("summary").focus(); });
+  });
+
+  var opened = [];
+  window.addEventListener("beforeprint", function () {
+    opened = Array.from(document.querySelectorAll(".more:not([open])"));
+    opened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    opened.forEach(function (d) { d.open = false; });
+  });
 })();
 </script>
 </body>
