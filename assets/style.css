@@ -102,6 +102,8 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 .venue .part { display: block; }
 .venue .sep { display: none; }
 .venue::first-letter { text-transform: uppercase; }
+.summary { margin-bottom: 8px; }
+.tools-only { margin-top: 8px; }
 .result { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--accent); font-weight: 600; }
 /* Tools and "More" share a row; the opened text goes below both. */
 .used { float: left; margin-right: 16px; }

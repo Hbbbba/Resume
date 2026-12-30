@@ -116,6 +116,8 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 .venue .part { display: block; }
 .venue .sep { display: none; }
 .venue::first-letter { text-transform: uppercase; }
+.summary { margin-bottom: 8px; }
+.tools-only { margin-top: 8px; }
 .result { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--accent); font-weight: 600; }
 /* Tools and "More" share a row; the opened text goes below both. */
 .used { float: left; margin-right: 16px; }
@@ -263,67 +265,73 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <section id="en-research">
 <h2>Research</h2>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3789514.3792058">HotMobile 2026</a></span><span class="sep"> · </span><span class="part">first author</span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3789514.3792058">HotMobile 2026</a></span></p>
 <div class="body">
 <h3>Predicting Starlink links</h3>
-<p>Works out which satellite a dish is using, predicts the next one, then the throughput and <span class="keep">latency of each second.</span></p>
-<p class="result">Throughput error of <span class="keep">8.4 Mbps</span>, against 29.5 for a published model. In congestion control, <span class="keep">up to 20% more throughput.</span></p>
+<p class="summary">Works out which satellite a dish is using, predicts the next one, then the throughput and <span class="keep">latency of each second.</span></p>
+<p class="result">Throughput error (MAE) of <span class="keep">8.4 Mbps</span>, against 29.5 for our replication of a published model. In congestion control, <span class="keep">up to 20% more throughput.</span></p>
 <p class="small used">Python, PyTorch, gRPC, CUBIC, BBR</p>
 <details class="more">
 <summary aria-label="More: Predicting Starlink links">More</summary>
-<p>Starlink reassigns each dish to a satellite about every <span class="keep">15 seconds</span>, and the bandwidth can change sharply when it does. The dish does not report which satellite it is using. It does expose a small sky map, so I match the track in that map against satellite positions computed from public orbit data, corrected for how the dish is pointed. Once the satellite is known, the next one can be predicted with 83% accuracy, and with it the throughput and latency of each second. The throughput error was <span class="keep">41.1 Mbps</span> for an LSTM on network data alone, 27.5 with satellite geometry added, and 8.4 with the next connection predicted first. A published LSTM model reached 29.5. I then put the predictions into SaTCP, SatPipe and LeoCC on a live Starlink testbed, and throughput <span class="keep">rose by up to 20%.</span></p>
+<p>Starlink reassigns each dish to a satellite about every <span class="keep">15 seconds</span>, and the bandwidth can change sharply when it does. The dish does not report which satellite it is using. I match its obstruction map to satellite tracks computed from public orbit data, corrected for how the dish is pointed. A <span class="keep">three-level</span> model then predicts the next satellite (83% accuracy), the average performance while it serves, and the throughput and latency of each second. The throughput error was <span class="keep">41.1 Mbps</span> for an LSTM on network data alone, 27.5 for an LSTM with satellite data and 8.4 for this model. Our replication of a published LSTM reached 29.5. I also reimplemented SaTCP, SatPipe and LeoCC in <span class="keep">user-space</span> Python and gave them the predictions on a live Starlink testbed. Throughput <span class="keep">rose by up to 20%.</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span><span class="sep"> · </span><span class="part">first author</span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span></p>
 <div class="body">
-<h3>Starlink against <span class="keep">4G/5G on the road</span></h3>
-<p>Drive tests over <span class="keep">3,800 km</span> in five states, with two Starlink dishes and phones <span class="keep">on three carriers.</span></p>
-<p class="result">On Starlink, TCP got <span class="keep">29 Mbps</span> where UDP got 128. MPTCP with larger buffers beat the better single link by <span class="keep">30% to 66% in emulation.</span></p>
+<h3>Starlink vs. <span class="keep">4G/5G on the road</span></h3>
+<p class="summary">Drive tests over <span class="keep">3,800 km</span> in five states, with two Starlink dishes and phones <span class="keep">on three carriers.</span></p>
+<p class="result">On Starlink&#x27;s Mobility plan, TCP downloads averaged <span class="keep">29 Mbps</span> and UDP 128. MPTCP with larger buffers beat the better single link by <span class="keep">30% to 66% in emulation.</span></p>
 <p class="small used">MPTCP, iPerf, tcpdump, Android, AWS</p>
 <details class="more">
-<summary aria-label="More: Starlink against 4G/5G on the road">More</summary>
-<p>We drove <span class="keep">3,800 km</span> through five states with two Starlink dishes and phones on AT&amp;T, <span class="keep">T-Mobile</span> and Verizon, and came back with <span class="keep">1,239 tests</span> and <span class="keep">9,083 minutes</span> of traces. On Starlink, TCP averaged <span class="keep">29 Mbps</span> where UDP reached 128, because of packet loss. Driving speed made little difference. Cellular was better in cities, Starlink in suburbs and rural areas. MPTCP over both networks gained almost nothing until we enlarged the OS buffers. After that it beat the better single link by 30% (AT&amp;T) and 66% (Verizon) in <span class="keep">trace-driven emulation.</span></p>
+<summary aria-label="More: Starlink vs. 4G/5G on the road">More</summary>
+<p>We drove <span class="keep">3,800 km</span> through five states with two Starlink dishes (Roam and Mobility plans) and phones on AT&amp;T, <span class="keep">T-Mobile</span> and Verizon, and came back with <span class="keep">1,239 tests</span> and <span class="keep">9,083 minutes</span> of traces. On the Mobility plan, TCP downloads averaged <span class="keep">29 Mbps</span> where UDP reached 128, because of packet loss. Driving speed made little difference. Cellular was better in cities, Starlink in suburbs and rural areas with fewer obstructions. MPTCP over both networks gained almost nothing until we enlarged the OS buffers. After that it beat the better single link by 30% (AT&amp;T) and 66% (Verizon) in <span class="keep">trace-driven emulation.</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">INFOCOM 2026 poster</a></span><span class="sep"> · </span><span class="part">first author</span></p>
+<div class="body">
+<h3>5G base station with <span class="keep">Starlink backhaul</span></h3>
+<p>I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink, to measure the latency the satellite link adds and how satellite handovers <span class="keep">affect the backhaul.</span></p>
+<p class="small tools-only">USRP, gNB, 5G core</p>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">INFOCOM 2026 poster</a></span></p>
 <div class="body">
 <h3>Video <span class="keep">calls over Starlink</span></h3>
-<p>A WebRTC test system over live Starlink links, and a codec that prepares for a bad <span class="keep">period before it comes.</span></p>
-<p class="result">Extra reference data goes out while the link is good, and the receiver rebuilds what <span class="keep">is missing later.</span></p>
+<p class="summary">A WebRTC test system over live Starlink links, and a proposed codec that prepares for a bad <span class="keep">period before it comes.</span></p>
 <p class="small used">WebRTC, Docker</p>
 <details class="more">
 <summary aria-label="More: Video calls over Starlink">More</summary>
-<p>I built a WebRTC test system in Docker that places calls over a live Starlink link and logs their quality, so that runs can be repeated and compared. With <span class="keep">co-authors</span> I designed a codec that sends extra reference data while the link is good and only compact frames once a bad period is predicted. The receiver <span class="keep">rebuilds what is missing.</span></p>
+<p>I built a WebRTC test system in Docker that places calls over a live Starlink link and records call quality. In an INFOCOM 2026 poster we proposed a codec that uses link prediction: extra reference data while the link is good, and only compact frames once a bad <span class="keep">period is predicted.</span></p>
 </details>
 </div>
 </article>
 <article class="row">
 <p class="label venue">ongoing</p>
 <div class="body">
-<h3>One model for <span class="keep">several network tasks</span></h3>
-<p>A <span class="keep">4M-parameter</span> model trained without labels on <span class="keep">450,000+ video streams</span>, then tested on <span class="keep">congestion control.</span></p>
-<p class="result">Forecast error (MSLE) of 0.84, against 1.93 <span class="keep">with random weights.</span></p>
+<h3><span class="keep">Self-supervised</span> model <span class="keep">of network dynamics</span></h3>
+<p class="summary">A <span class="keep">4M-parameter</span> world model trained without labels on network logs from <span class="keep">450,000+ video streams</span>, then tested on <span class="keep">congestion control.</span></p>
+<p class="result">Capacity forecast error (MSLE) of 0.84, against 1.93 <span class="keep">with random weights.</span></p>
 <p class="small used">Python, PyTorch</p>
 <details class="more">
-<summary aria-label="More: One model for several network tasks">More</summary>
-<p>I train a <span class="keep">4M-parameter</span> model without labels on <span class="keep">450,000+ video streams</span> from the public Puffer dataset, then check whether what it learned carries over to congestion control. With the model frozen and one linear layer fitted on <span class="keep">20 traces</span>, its forecast error (MSLE) is 0.84, against 1.93 <span class="keep">with random weights.</span></p>
+<summary aria-label="More: Self-supervised model of network dynamics">More</summary>
+<p>I <span class="keep">pre-trained</span> a <span class="keep">4M-parameter</span> world model without labels on network logs from <span class="keep">450,000+ video streams</span> in the public Puffer dataset, then checked whether what it learned carries over to congestion control. With the model frozen and a linear probe fitted on <span class="keep">20 traces</span>, its capacity forecast error (MSLE) is 0.84, against 1.93 for the same model <span class="keep">with random weights.</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">ICNP 2020</a></span><span class="sep"> · </span><span class="part">first author</span><span class="sep">; </span><span class="part"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Computer Networks 2025</a></span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">ICNP 2020</a></span><span class="sep">; </span><span class="part"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Computer Networks 2025</a></span></p>
 <div class="body">
 <h3>SCLoRa: decoding LoRa <span class="keep">packets that collide</span></h3>
-<p>Separates colliding LoRa packets at the base station by frequency and power, with no <span class="keep">change to the devices.</span></p>
-<p class="result">Three times the throughput of earlier decoders on <span class="keep">USRP B210 radios.</span></p>
+<p class="summary">Separates colliding LoRa packets at the base station by frequency and power, with no <span class="keep">change to the devices.</span></p>
+<p class="result">Three times the throughput of FTrack, the state of the art at the time, on <span class="keep">USRP B210 radios.</span></p>
 <p class="small used">MATLAB, C++, USRP B210</p>
 <details class="more">
 <summary aria-label="More: SCLoRa: decoding LoRa packets that collide">More</summary>
-<p>When many LoRa devices send at once, their packets overlap at the base station and are lost. SCLoRa separates them by using frequency and power together, with no change to the devices. On <span class="keep">USRP B210</span> base stations and commodity LoRa nodes it tripled the throughput of earlier decoders. I wrote it in <span class="keep">MATLAB and C++</span>. The journal version lowers the error rate further and reuses FFT results to cut the processing at <span class="keep">the base station.</span></p>
+<p>When many LoRa devices send at once, their packets overlap at the base station and are lost. SCLoRa separates them by using frequency and power together, with no change to the devices. On <span class="keep">USRP B210</span> base stations and commodity LoRa nodes it reached three times the throughput of FTrack, the state of the art at the time. I wrote it in <span class="keep">MATLAB and C++</span>. The journal version gets 15% more throughput than the conference design on average when 10 to 18 nodes collide. A separate design that reuses FFT results cuts the <span class="keep">processing by 6 to 15%.</span></p>
 </details>
 </div>
 </article>
@@ -331,12 +339,12 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="label venue"><span class="part"><a href="https://doi.org/10.1007/978-3-030-86137-7_53">WASA 2021</a></span></p>
 <div class="body">
 <h3>FSD: finding LoRa packets <span class="keep">inside a collision</span></h3>
-<p>Finds the preamble of colliding LoRa packets from the signal&#x27;s <span class="keep">own self-similarity.</span></p>
-<p class="result">Accuracy and precision <span class="keep">up to 20%</span> better than peak detection and <span class="keep">cross-correlation.</span></p>
+<p class="summary">Finds the preamble of colliding LoRa packets from the signal&#x27;s <span class="keep">self-correlation.</span></p>
+<p class="result">Up to 20% more accurate than peak detection and <span class="keep">cross-correlation.</span></p>
 <p class="small used">USRP B210</p>
 <details class="more">
 <summary aria-label="More: FSD: finding LoRa packets inside a collision">More</summary>
-<p>Before a packet can be decoded, its preamble has to be found. FSD detects it from the <span class="keep">fine-grained</span> <span class="keep">self-similarity</span> of the LoRa signal. Accuracy and precision improved by <span class="keep">up to 20%</span> over peak detection and <span class="keep">time-domain</span> <span class="keep">cross-correlation</span>, measured on <span class="keep">USRP B210 radios.</span></p>
+<p>Before a packet can be decoded, its preamble has to be found. FSD detects it from the <span class="keep">fine-grained</span> <span class="keep">self-correlation</span> of the LoRa signal, <span class="keep">up to 20%</span> more accurately than peak detection and <span class="keep">time-domain</span> <span class="keep">cross-correlation.</span></p>
 </details>
 </div>
 </article>
@@ -344,11 +352,11 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="label venue"><span class="part"><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao">NSDI 2024</a></span></p>
 <div class="body">
 <h3><span class="keep">NN-Defined</span> Modulator: <span class="keep">a radio modulator</span> written <span class="keep">as a neural network</span></h3>
-<p>One modulator design that runs on both a <span class="keep">Raspberry Pi</span> <span class="keep">and a Jetson Nano.</span></p>
+<p class="summary">One modulator design that runs on both a <span class="keep">Raspberry Pi</span> <span class="keep">and a Jetson Nano.</span></p>
 <p class="result">Produces WiFi and ZigBee packets that <span class="keep">off-the-shelf chips accept.</span></p>
 <details class="more">
 <summary aria-label="More: NN-Defined Modulator: a radio modulator written as a neural network">More</summary>
-<p>IoT gateways are tied to the radio chips soldered on them. Here the modulator is a neural network, so the same design runs on a <span class="keep">Raspberry Pi</span> or a <span class="keep">Jetson Nano</span> and can use their accelerators. It produces WiFi and ZigBee packets that <span class="keep">off-the-shelf</span> chips accept. I worked on it at <span class="keep">SUTD in Singapore.</span></p>
+<p>IoT gateways are tied to the radio chips soldered on them. Here the modulator is a neural network, so the same design runs on a <span class="keep">Raspberry Pi</span> or a <span class="keep">Jetson Nano</span> and can use their accelerators. It produces WiFi and ZigBee packets that <span class="keep">off-the-shelf</span> chips accept. At SUTD in Singapore I worked on the design and ran some <span class="keep">of the experiments.</span></p>
 </details>
 </div>
 </article>
@@ -356,16 +364,16 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="label venue">SUTD, 2021–2022</p>
 <div class="body">
 <h3>Recognizing the modulation <span class="keep">of a radio signal</span></h3>
-<p>I designed interpretable models for automatic modulation classification, so that the model&#x27;s decisions <span class="keep">can be explained.</span></p>
+<p>I designed interpretable models for automatic <span class="keep">modulation classification.</span></p>
 </div>
 </article>
 <article class="row">
 <div class="body">
 <h3>Other <span class="keep">software</span></h3>
-<p>A multipath UDP client, server and <span class="keep">Raspberry Pi</span> relay that number packets, send them over two links and drop duplicates on arrival. With <span class="keep">co-authors</span>: an Android app that measures latency and loss, and NIER, a neural <span class="keep">video-call</span> model for very low bitrates, rebuilt to run <span class="keep">on Android phones.</span></p>
+<p>A multipath UDP client, server and <span class="keep">Raspberry Pi</span> relay that send packets over two links and drop duplicates on arrival. I also worked on the Android app that measures latency and loss in our drive tests, and on porting our lab&#x27;s neural <span class="keep">video-call</span> system NIER (SIGCOMM 2025) <span class="keep">to Android phones.</span></p>
 </div>
 </article>
-<div class="row"><p class="body">I also took part in two funded projects in China: direct communication between different IoT radios without a gateway (National Key R&amp;D Program), and concurrent transmission in large industrial <span class="keep">LoRa networks (NSFC).</span></p></div>
+<div class="row"><p class="body">I also took part in funded projects in China, among them direct communication between different IoT radios without a gateway (National Key R&amp;D Program) and concurrent transmission in large industrial <span class="keep">LoRa networks (NSFC).</span></p></div>
 </section>
 
 <section id="en-publications">
@@ -384,7 +392,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <li class="row"><p class="label">2021</p>
 <div class="body"><h3><a href="https://doi.org/10.1007/978-3-030-86137-7_53">Leveraging <span class="keep">Fine-Grained</span> <span class="keep">Self-Correlation</span> in Detecting Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep">Wenwei Li</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Xiaolei Zhou, Shuai Wang</span></p><p class="small">International Conference on Wireless Algorithms, Systems, and Applications (WASA)</p></div></li>
 <li class="row"><p class="label">2020</p>
-<div class="body"><h3><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging <span class="keep">Multi-Dimensionality</span> in Decoding Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">IEEE International Conference on Network Protocols (ICNP)</p></div></li>
+<div class="body"><h3><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging <span class="keep">Multi-Dimensionality</span> in Decoding Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang (SEU)</span>, <span class="keep">Shuai Wang (GMU)</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">IEEE International Conference on Network Protocols (ICNP)</p></div></li>
 </ul>
 </section>
 
@@ -470,67 +478,73 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <section id="zh-research">
 <h2>研究</h2>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3789514.3792058">HotMobile 2026</a></span><span class="sep"> · </span><span class="part">第一作者</span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3789514.3792058">HotMobile 2026</a></span></p>
 <div class="body">
 <h3>预测星链<span class="keep">链路</span></h3>
-<p>推算终端正在使用哪颗卫星，预测下一颗，再预测每一秒<span class="keep">的吞吐量和时延。</span></p>
-<p class="result"><span class="keep">吞吐量</span>误差 <span class="keep">8.4 Mbps</span>，已发表的模型为 29.5。用于<span class="keep">拥塞控制</span>时，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
+<p class="summary">识别终端正在使用的卫星，预测下一颗，再预测每一秒<span class="keep">的吞吐量和时延。</span></p>
+<p class="result"><span class="keep">吞吐量</span>误差（MAE）为 <span class="keep">8.4 Mbps</span>，复现的<span class="keep">已发表</span><span class="keep">方法</span>为 29.5。用于<span class="keep">拥塞控制</span>时，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
 <p class="small used">Python、PyTorch、gRPC、CUBIC、BBR</p>
 <details class="more">
 <summary aria-label="详细: 预测星链链路">详细</summary>
-<p>星链大约每 <span class="keep">15 秒</span>给终端重新分配一次卫星，带宽常常随之突变。终端不会告诉你它连的是哪颗卫星，只给出一张很小的天空图。我把图中的轨迹与用公开轨道数据算出的卫星位置进行匹配，并按终端朝向做修正。知道了当前卫星，就能以 <span class="keep">83%</span> 的准确率预测下一颗，进而预测每一秒的<span class="keep">吞吐量</span>和时延。只用网络数据的 LSTM，<span class="keep">吞吐量</span>误差为 <span class="keep">41.1 Mbps</span>；加入卫星几何信息后为 27.5；先预测下一次连接，再预测性能，误差降到 8.4。已发表的 LSTM 模型为 29.5。我把预测接入 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
+<p>星链大约每 <span class="keep">15 秒</span>给终端重新分配一次卫星，带宽常常随之突变。终端不提供当前服务卫星的信息，我把它的遮挡图（obstruction map）与由公开轨道数据算出的卫星轨迹匹配，并按终端朝向修正，识别出服务卫星。三级模型再依次预测下一颗卫星（准确率 <span class="keep">83%</span>）、该时段的平均性能，以及每一秒的<span class="keep">吞吐量</span>和时延。只用网络数据的 LSTM，<span class="keep">吞吐量</span>误差为 <span class="keep">41.1 Mbps</span>；加入卫星信息的 LSTM 为 27.5；这个模型为 8.4；复现的<span class="keep">已发表</span> LSTM <span class="keep">方法</span>为 29.5。我还用 Python 在用户态复现了 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上接入预测结果，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span><span class="sep"> · </span><span class="part">第一作者</span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3624354.3630588">CoNEXT Companion 2023</a></span></p>
 <div class="body">
 <h3>星链<span class="keep">与 4G/5G 路测</span></h3>
-<p>带着两台星链终端和三家运营商的手机，在五个州行<span class="keep">驶 3,800 公里做测量。</span></p>
-<p class="result">星链上 TCP 只有 <span class="keep">29 Mbps</span>，UDP 有 <span class="keep">128 Mbps</span>。加大缓冲区后，MPTCP 在<span class="keep">仿真</span>中比较好的单条<span class="keep">链路</span>高<span class="keep">出 30% 到 66%。</span></p>
+<p class="summary">带着两台星链终端和三家运营商的手机，在五个州路<span class="keep">测 3,800 公里。</span></p>
+<p class="result">星链 Mobility 套餐的下行 TCP 平均 <span class="keep">29 Mbps</span>，UDP 为 <span class="keep">128 Mbps</span>。增大<span class="keep">缓冲区</span>后，MPTCP 在<span class="keep">仿真</span>中比最优单<span class="keep">链路</span><span class="keep">高 30% 到 66%。</span></p>
 <p class="small used">MPTCP、iPerf、tcpdump、Android、AWS</p>
 <details class="more">
 <summary aria-label="详细: 星链与 4G/5G 路测">详细</summary>
-<p>我们带着两台星链终端，以及使用 AT&amp;T、<span class="keep">T-Mobile</span> 和 Verizon 网络的手机，在五个州行驶 <span class="keep">3,800 公里</span>，得到 <span class="keep">1,239 次</span>测试和 <span class="keep">9,083 分钟</span>的轨迹数据。由于丢包，星链上 TCP 平均只有 <span class="keep">29 Mbps</span>，而 UDP 有 <span class="keep">128 Mbps</span>。车速的影响很小。城市里蜂窝网络更好，郊区和乡村星链更好。同时使用两种网络的 MPTCP 在默认系统缓冲区下几乎没有提升；加大缓冲区之后，在基于实测轨迹的<span class="keep">仿真</span>中，比较好的单条<span class="keep">链路</span>分别高出 <span class="keep">30%</span>（AT&amp;T）和 <span class="keep">66%</span>（<span class="keep">Verizon）。</span></p>
+<p>我们带着两台星链终端（Roam 和 Mobility 套餐），以及使用 AT&amp;T、<span class="keep">T-Mobile</span> 和 Verizon 网络的手机，在五个州行驶 <span class="keep">3,800 公里</span>，<span class="keep">完成</span> <span class="keep">1,239 次</span>测试，采集 <span class="keep">9,083 分钟</span>网络 trace。Mobility 套餐的下行 TCP 平均只有 <span class="keep">29 Mbps</span>，UDP 为 <span class="keep">128 Mbps</span>，差距来自丢包；车速影响很小。城市中蜂窝网络更优；郊区和乡村遮挡较少，星链更优。默认系统<span class="keep">缓冲区</span>下，同时使用两种网络的 MPTCP 几乎没有增益；增大<span class="keep">缓冲区</span>后，在 trace 驱动的<span class="keep">仿真</span>中比最优单<span class="keep">链路</span>高 <span class="keep">30%</span>（AT&amp;T）和 <span class="keep">66%</span>（<span class="keep">Verizon）。</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">INFOCOM 2026 海报</a></span><span class="sep"> · </span><span class="part">第一作者</span></p>
 <div class="body">
-<h3>星链上的<span class="keep">视频通话</span></h3>
-<p>在真实星链<span class="keep">链路</span>上测试 WebRTC <span class="keep">视频通话</span>，并设计能提前应对<span class="keep">链路</span><span class="keep">变差的编码方案。</span></p>
-<p class="result"><span class="keep">链路</span>好的时候多发参考数据，之后由<span class="keep">接收端</span><span class="keep">重建缺失的画面。</span></p>
+<h3><span class="keep">5G 基站与星链回传</span></h3>
+<p>我参与的 <span class="keep">5G</span> 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 <span class="keep">5G</span> <span class="keep">核心网</span>，用于测量卫星<span class="keep">链路</span>增加的时延，以及卫星切<span class="keep">换对回传的影响。</span></p>
+<p class="small tools-only">USRP、gNB、5G core</p>
+</div>
+</article>
+<article class="row">
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">INFOCOM 2026 海报</a></span></p>
+<div class="body">
+<h3>星链<span class="keep">视频通话</span></h3>
+<p class="summary">在真实星链<span class="keep">链路</span>上测试 WebRTC <span class="keep">视频通话</span>，并提出能提前应对<span class="keep">链路</span><span class="keep">变差的编码方案。</span></p>
 <p class="small used">WebRTC、Docker</p>
 <details class="more">
-<summary aria-label="详细: 星链上的视频通话">详细</summary>
-<p>我用 Docker 搭建了一套 WebRTC 测试系统，在真实星链<span class="keep">链路</span>上拨打<span class="keep">视频通话</span>并记录质量，实验可以重复和对比。我与合作者设计了一种编码方案：<span class="keep">链路</span>好的时候多发参考数据，预测到<span class="keep">链路</span>变差时只发精简帧，缺失的画<span class="keep">面由接收端重建。</span></p>
+<summary aria-label="详细: 星链视频通话">详细</summary>
+<p>我用 Docker 搭建了 WebRTC 测试系统，在真实星链<span class="keep">链路</span>上进行<span class="keep">视频通话</span>并记录通话质量。我们在 INFOCOM 2026 海报中提出由<span class="keep">链路</span>预测驱动的视频编码方案：<span class="keep">链路</span>好时多发参考数据，预测到<span class="keep">链路</span>变<span class="keep">差时只发精简帧。</span></p>
 </details>
 </div>
 </article>
 <article class="row">
 <p class="label venue">进行中</p>
 <div class="body">
-<h3>一个模型<span class="keep">用于多种网络任务</span></h3>
-<p>用 <span class="keep">45 万</span>多条视频流训练一个 <span class="keep">400 万</span>参数的模型，不使用标<span class="keep">注，再用于拥塞控制。</span></p>
-<p class="result">预测误差（MSLE）为 0.84，<span class="keep">随机权重</span><span class="keep">时为 1.93。</span></p>
+<h3>网络<span class="keep">动态的自监督模型</span></h3>
+<p class="summary">用 <span class="keep">45 万</span>余条视频流的网络日志预训练 <span class="keep">400 万</span>参数的世界模<span class="keep">型，再用于拥塞控制。</span></p>
+<p class="result">容量预测误差（MSLE）为 0.84，<span class="keep">随机初始化</span><span class="keep">时为 1.93。</span></p>
 <p class="small used">Python、PyTorch</p>
 <details class="more">
-<summary aria-label="详细: 一个模型用于多种网络任务">详细</summary>
-<p>我用公开的 Puffer 数据集中 <span class="keep">45 万</span>多条视频流训练一个 <span class="keep">400 万</span>参数的模型，不使用标注，再检验它学到的东西能否用于<span class="keep">拥塞控制</span>。冻结模型、只用 <span class="keep">20 条</span>轨迹拟合一个线性层，预测误差（MSLE）为 0.84，<span class="keep">随机权重</span><span class="keep">时为 1.93。</span></p>
+<summary aria-label="详细: 网络动态的自监督模型">详细</summary>
+<p>我用公开数据集 Puffer 中 <span class="keep">45 万</span>余条视频流的网络日志，在不使用标注的情况下预训练了一个 <span class="keep">400 万</span>参数的世界模型，再检验它能否迁移到<span class="keep">拥塞控制</span>。冻结模型，仅用 <span class="keep">20 条</span> trace 做线性探测（linear probe），容量预测误差（MSLE）为 0.84，<span class="keep">随机初始化</span><span class="keep">时为 1.93。</span></p>
 </details>
 </div>
 </article>
 <article class="row">
-<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">ICNP 2020</a></span><span class="sep"> · </span><span class="part">第一作者</span><span class="sep">；</span><span class="part"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Computer Networks 2025</a></span></p>
+<p class="label venue"><span class="part"><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">ICNP 2020</a></span><span class="sep">；</span><span class="part"><a href="https://doi.org/10.1016/j.comnet.2025.111476">Computer Networks 2025</a></span></p>
 <div class="body">
 <h3>SCLoRa：解码发生冲突<span class="keep">的 LoRa 数据包</span></h3>
-<p>在基站端利用频率和功率分离发生冲突的 LoRa <span class="keep">数据包</span>，终端<span class="keep">设备不需要改动。</span></p>
-<p class="result">在 <span class="keep">USRP B210</span> 上，<span class="keep">吞吐量</span>是此前<span class="keep">方法的 3 倍。</span></p>
+<p class="summary">在基站端利用频率和功率分离发生冲突的 LoRa <span class="keep">数据包</span>，终<span class="keep">端设备无需改动。</span></p>
+<p class="result">在 <span class="keep">USRP B210</span> 上，<span class="keep">吞吐量</span>是当时最优<span class="keep">方法 FTrack 的 3 倍。</span></p>
 <p class="small used">MATLAB、C++、USRP B210</p>
 <details class="more">
 <summary aria-label="详细: SCLoRa：解码发生冲突的 LoRa 数据包">详细</summary>
-<p>大量 LoRa 设备同时发送时，<span class="keep">数据包</span>会在基站处重叠而丢失。SCLoRa 同时利用频率和功率信息把它们分离开，不需要改动终端设备。在 <span class="keep">USRP B210</span> 基站和商用 LoRa 节点上，<span class="keep">吞吐量</span>是此前方法的 <span class="keep">3 倍</span>。我用 <span class="keep">MATLAB 和 C++</span> 实现。期刊版本进一步降低了误码率，并通过复用 FFT 结果减<span class="keep">少基站的计算量。</span></p>
+<p>大量 LoRa 设备同时发送时，<span class="keep">数据包</span>会在基站处重叠而丢失。SCLoRa 联合利用频率和功率把它们分离开，终端设备无需改动。在 <span class="keep">USRP B210</span> 基站和商用 LoRa 节点上，<span class="keep">吞吐量</span>是当时最优<span class="keep">方法</span> FTrack 的 <span class="keep">3 倍</span>。我用 <span class="keep">MATLAB 和 C++</span> 实现。期刊扩展版在 10 至 <span class="keep">18 个</span>节点冲突时，<span class="keep">吞吐量</span>比会议版平均再提高 <span class="keep">15%</span>；另一项复用 FFT 结果的设计使计算量减<span class="keep">少 6%–15%。</span></p>
 </details>
 </div>
 </article>
@@ -538,12 +552,12 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="label venue"><span class="part"><a href="https://doi.org/10.1007/978-3-030-86137-7_53">WASA 2021</a></span></p>
 <div class="body">
 <h3>FSD：在<span class="keep">冲突信号</span>中检<span class="keep">测 LoRa 数据包</span></h3>
-<p>利用 LoRa 信号自身的相似性，在<span class="keep">冲突信号中找到前导码。</span></p>
-<p class="result">准确率和精确率比峰值检测法和互相关法<span class="keep">最多提高 20%。</span></p>
+<p class="summary">利用 LoRa 信号的自相关，在<span class="keep">冲突信号中找到前导码。</span></p>
+<p class="result">准确率比峰值检测和互相关<span class="keep">方法</span><span class="keep">最多高 20%。</span></p>
 <p class="small used">USRP B210</p>
 <details class="more">
 <summary aria-label="详细: FSD：在冲突信号中检测 LoRa 数据包">详细</summary>
-<p>解码之前要先找到<span class="keep">数据包</span>的前导码。FSD 利用 LoRa 信号自身的细粒度相似性来检测前导码。在 <span class="keep">USRP B210</span> 上，准确率和精确率比峰值检测法和时域互相关法<span class="keep">最多提高 20%。</span></p>
+<p>解码之前要先找到<span class="keep">数据包</span>的前导码。FSD 利用 LoRa 信号细粒度的自相关来检测前导码，准确率比峰值检测和时域互相关<span class="keep">方法</span><span class="keep">最多高 20%。</span></p>
 </details>
 </div>
 </article>
@@ -551,11 +565,11 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="label venue"><span class="part"><a href="https://www.usenix.org/conference/nsdi24/presentation/wang-jiazhao">NSDI 2024</a></span></p>
 <div class="body">
 <h3><span class="keep">NN-Defined</span> Modulator：用神经网络<span class="keep">表示的无线调制器</span></h3>
-<p>同一套调制器设计可以在树莓派<span class="keep">和 Jetson Nano 上运行。</span></p>
-<p class="result">生成的 WiFi 和 ZigBee <span class="keep">数据包</span>可以被<span class="keep">市售芯片正常接收。</span></p>
+<p class="summary">同一套调制器设计可以在树莓派<span class="keep">和 Jetson Nano 上运行。</span></p>
+<p class="result">生成的 WiFi 和 ZigBee <span class="keep">数据包</span>可被<span class="keep">商用芯片正常接收。</span></p>
 <details class="more">
 <summary aria-label="详细: NN-Defined Modulator：用神经网络表示的无线调制器">详细</summary>
-<p>物联网网关受限于板上焊接的无线芯片。这项工作把调制器表示成神经网络，同一套设计可以在树莓派或 <span class="keep">Jetson Nano</span> 上运行，并利用硬件加速。它生成的 WiFi 和 ZigBee <span class="keep">数据包</span>可以被<span class="keep">市售芯片</span>正常接收。我在新加坡科技设计大学<span class="keep">参与了这项工作。</span></p>
+<p>物联网网关受限于板上焊接的无线芯片。这项工作把调制器表示成神经网络，同一套设计可以在树莓派或 <span class="keep">Jetson Nano</span> 上运行，并利用硬件加速。它生成的 WiFi 和 ZigBee <span class="keep">数据包</span>可被<span class="keep">商用芯片</span>正常接收。我在新加坡科技设计大学参与了它的设计，并<span class="keep">完成了部分实验。</span></p>
 </details>
 </div>
 </article>
@@ -563,16 +577,16 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="label venue">SUTD，2021–2022</p>
 <div class="body">
 <h3>无线<span class="keep">信号调制方式识别</span></h3>
-<p>我为自动调制识别设计了可解释的模型，让模型的<span class="keep">判断可以被解释。</span></p>
+<p>我设计了面向自动调制识<span class="keep">别的可解释模型。</span></p>
 </div>
 </article>
 <article class="row">
 <div class="body">
 <h3>其他软件</h3>
-<p>多路径 UDP 客户端、服务端和树莓派中继：给<span class="keep">数据包</span>编号，经两条<span class="keep">链路</span>发送，<span class="keep">接收端</span>去重。与合作者一起完成：测量时延和丢包的 Android 应用；能在 Android 手机上运行的低码率神经<span class="keep">视频通话</span><span class="keep">模型 NIER。</span></p>
+<p>多路径 UDP 的客户端、服务端和树莓派中继：<span class="keep">数据包</span>经两条<span class="keep">链路</span>发送，<span class="keep">接收端</span>去重。我还参与了路测中测量时延和丢包的 Android 应用，并参与将课题组的神经<span class="keep">视频通话</span>系统 NIER（<span class="keep">SIGCOMM 2025</span>）移植到 Android 手机，<span class="keep">完成了手机端测试。</span></p>
 </div>
 </article>
-<div class="row"><p class="body">我还参与了两个国内资助项目：异构设备间无网关跨技术通信（国家重点<span class="keep">研发计划</span>），以及大规模工业 LoRa 网络并发传输（国家<span class="keep">自然科学基金）。</span></p></div>
+<div class="row"><p class="body">我还参与了国内资助项目，包括异构设备间无网关跨技术通信（国家重点<span class="keep">研发计划</span>）和大规模工业 LoRa 网络并发传输（国家<span class="keep">自然科学基金）。</span></p></div>
 </section>
 
 <section id="zh-publications">
@@ -591,7 +605,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <li class="row"><p class="label">2021</p>
 <div class="body"><h3><a href="https://doi.org/10.1007/978-3-030-86137-7_53">Leveraging <span class="keep">Fine-Grained</span> <span class="keep">Self-Correlation</span> in Detecting Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep">Wenwei Li</span>, <span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Xiaolei Zhou, Shuai Wang</span></p><p class="small">International Conference on Wireless Algorithms, Systems, and Applications (WASA)</p></div></li>
 <li class="row"><p class="label">2020</p>
-<div class="body"><h3><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging <span class="keep">Multi-Dimensionality</span> in Decoding Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">IEEE International Conference on Network Protocols (ICNP)</p></div></li>
+<div class="body"><h3><a href="https://doi.org/10.1109/ICNP49622.2020.9259397">SCLoRa: Leveraging <span class="keep">Multi-Dimensionality</span> in Decoding Collided <span class="keep">LoRa Transmissions</span></a></h3><p class="authors"><span class="keep"><strong>Bin Hu</strong></span>, <span class="keep">Zhimeng Yin</span>, <span class="keep">Shuai Wang (SEU)</span>, <span class="keep">Shuai Wang (GMU)</span>, <span class="keep">Zhuqing Xu, Tian He</span></p><p class="small">IEEE International Conference on Network Protocols (ICNP)</p></div></li>
 </ul>
 </section>
 

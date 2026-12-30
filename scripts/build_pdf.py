@@ -187,19 +187,16 @@ def latex_doc(data: dict, lang: str) -> str:
             org = latex_escape(pick_lang_value(e.get("organization", ""), lang))
             role = latex_escape(pick_lang_value(e.get("role", ""), lang))
             period = latex_escape(pick_lang_value(e.get("period", ""), lang))
-            details = e.get("details", []) or []
             parts.append(r"\textbf{" + org + r"}" + (r"\hfill " + period if period else "") + r"\\")
             if role:
                 parts.append(r"\textbf{" + role + r"}\par")
-            if details:
-                parts.append(plain_items([pick_lang_value(x, lang) for x in details]))
-            if i == 0:  # the research items belong to the Ph.D. entry
-                comma = "，" if lang == "zh" else ", "
-                for item in data["research"]:
-                    side = [latex_escape(pick_lang_value(item[k], lang)) for k in ("role", "note") if item.get(k)]
-                    side += [href(x["url"], pick_lang_value(x["label"], lang)) for x in item.get("papers", [])]
-                    parts.append(r"\textbf{" + latex_escape(pick_lang_value(item["title"], lang)) + r"}\hfill " + comma.join(side) + r"\par")
-                    parts.append(plain_items([pick_lang_value(x, lang) for x in item["details"]]))
+            # The research items belong to the Ph.D. entry, the wireless items to the entries before it.
+            comma = "，" if lang == "zh" else ", "
+            for item in data["research"] if i == 0 else [data["wireless"][n] for n in e["wireless"]]:
+                side = [latex_escape(pick_lang_value(item[k], lang)) for k in ("role", "note") if item.get(k)]
+                side += [href(x["url"], pick_lang_value(x["label"], lang)) for x in item.get("papers", [])]
+                parts.append(r"\textbf{" + latex_escape(pick_lang_value(item["title"], lang)) + r"}\hfill " + comma.join(side) + r"\par")
+                parts.append(plain_items([pick_lang_value(item["text"], lang)]))
             parts.append(r"\vspace{4pt}")
 
     pubs = data.get("publications", []) or []

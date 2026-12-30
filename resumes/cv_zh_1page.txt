@@ -1,0 +1,57 @@
+胡斌
+hubin@usc.edu | +1 (612) 456-3527 | hbbbba.github.io/Resume | linkedin.com/in/bin-hu-2574b33a0
+南加州大学博士生，现居洛杉矶，预计 2028 年 5 月毕业。
+卫星与蜂窝（4G/5G）网络：测量、预测、拥塞控制、多路径、实时视频
+无线通信：信号冲突、远距离通信（LoRa）、跨技术通信
+
+教育经历
+南加州大学（USC），电子与计算机工程，博士 | 2023.08 – 2028.05（预计）
+导师：钱风教授。2022 年在明尼苏达大学开始读博，后随导师转至南加州大学。
+东南大学（SEU），计算机科学与工程，硕士 | 2019.09 – 2022.06
+东南大学（SEU），计算机科学与工程，本科 | 2015.09 – 2019.06
+
+经历
+博士研究生，南加州大学 / 明尼苏达大学双城分校 | 2022.08 – 至今
+
+星链链路预测与拥塞控制 | Python、PyTorch、gRPC | HotMobile 2026
+• 训练预测模型：先预测下一颗服务卫星（约每 15 秒重新分配一次，准确率 83%），再预测每秒的吞吐量和时延。吞吐量 MAE 为 8.4 Mbps，复现的已发表 LSTM 方法为 29.5。
+• 终端不提供当前服务卫星的信息；将 gRPC 读取的遮挡图（obstruction map）与由公开轨道数据（TLE）算出的卫星轨迹匹配，识别出服务卫星。
+• 用 Python 在用户态复现 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上用预测结果设置 CUBIC 的 W_max 和 BBR 的带宽估计，吞吐量最多提高 20%。
+
+星链与 4G/5G 路测 | MPTCP、iPerf、tcpdump、Android、AWS | CoNEXT Companion 2023
+• 途经五个州，路测 3,800 公里：车顶装两台星链终端，手机使用 AT&T、T-Mobile 和 Verizon 网络，共完成 1,239 次测试，采集 9,083 分钟网络 trace。
+• 星链 Mobility 套餐的下行 TCP 平均只有 29 Mbps，UDP 为 128 Mbps，差距来自丢包。
+• 默认系统缓冲区下，星链加蜂窝的 MPTCP 几乎没有增益；增大缓冲区后，在 trace 驱动的仿真中比最优单链路高 30%（AT&T）和 66%（Verizon）。
+
+多路径 UDP、5G 测试平台与手机端神经视频 | UDP 套接字、USRP、树莓派、Android
+• 编写多路径 UDP 的客户端、服务端和树莓派中继，数据包经两条链路发送，接收端去重。
+• 参与 5G 测试平台项目：基站（gNB，射频前端为 USRP）经星链接入 5G 核心网。
+• 参与将课题组的神经视频通话系统 NIER（SIGCOMM 2025）移植到 Android 手机，并完成手机端测试。
+
+星链视频通话 | WebRTC、Docker
+• 用 Docker 搭建 WebRTC 测试系统，在真实星链链路上进行视频通话并记录通话质量。
+• 提出由链路预测驱动的视频编码方案：链路好时多发参考数据，预测到链路变差时只发精简帧（INFOCOM 2026 海报）。
+
+网络动态的自监督世界模型 | Python、PyTorch | 进行中
+• 用公开数据集 Puffer 中 45 万余条视频流的网络日志，预训练 400 万参数的模型。冻结模型，仅用 20 条 trace 做线性探测，迁移到拥塞控制任务，容量预测误差（MSLE）为 0.84，随机初始化时为 1.93。
+
+研究助理，新加坡科技设计大学（SUTD） | 2021.05 – 2022.04
+• 参与设计基于神经网络的软件调制器，并完成部分实验；它在树莓派或 Jetson Nano 上生成的 WiFi 和 ZigBee 数据包可被商用芯片正常接收（NSDI 2024）。
+
+硕士阶段研究，东南大学（SEU） | 2019.09 – 2021.06
+• 设计 SCLoRa（MATLAB、C++）：基站联合利用频率和功率分离冲突的 LoRa 数据包。在 USRP B210 上，吞吐量是当时最优方法 FTrack 的 3 倍（ICNP 2020）。
+• 实现基于自相关的前导码检测方法 FSD，检测冲突 LoRa 数据包的准确率比峰值检测和互相关方法最多高 20%（WASA 2021）。
+
+算法工程师（实习），广州德晟人工智能科技有限公司 | 2018.08
+• 用 C++ 实现车载摄像头辅助驾驶系统中的驾驶员行为检测与预警。
+
+技能
+编程语言：Python、C/C++、MATLAB、Java（课程项目）
+网络：TCP/IP、UDP 套接字、拥塞控制（CUBIC、BBR）、MPTCP、WebRTC、iPerf、tcpdump、Wireshark
+无线：软件无线电（USRP、GNU Radio）、5G gNB 测试平台、4G/5G 测量、LoRa、WiFi/ZigBee 物理层
+系统：Linux、Docker、AWS、gRPC、Android、树莓派、Git
+机器学习：PyTorch、GPU 训练、时间序列预测、GRU/LSTM、自监督学习
+
+论文、教学与奖项
+论文：HotMobile 2026、INFOCOM 2026（海报）、Computer Networks 2025、NSDI 2024、CoNEXT Companion 2023、WASA 2021、ICNP 2020。题目与作者见 hbbbba.github.io/Resume。
+助教，EE 250 分布式系统与物联网，南加州大学，2024 年春季学期。ACM HotMobile 2026 学生差旅资助。全国大学生智能汽车竞赛国家二等奖（2018，C++）。

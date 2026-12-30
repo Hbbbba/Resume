@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the one- and two-page Chinese resumes from content.yml.
+"""Build the one- and two-page Chinese resumes.
+
+Their text is in resumes/cv_zh_1page.txt and resumes/cv_zh_2page.txt: "|" separates
+the parts of a heading line and "•" starts a bullet. The list of papers in the
+two-page version and the links to the papers come from content.yml.
 
 The English ones (site/cv_en_1page.pdf, site/cv_en_2page.pdf) are finished PDFs
 kept in the repository. No script writes them; replace the files to update them.
@@ -11,6 +15,7 @@ from io import BytesIO
 from pathlib import Path
 from html import escape
 import os
+import re
 import yaml
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -29,8 +34,8 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[1]
 DATA = yaml.safe_load((ROOT / 'content.yml').read_text(encoding='utf-8'))
 FONT_DIR = Path(os.environ.get('CJK_FONT_DIR', '/usr/share/fonts/opentype/noto'))
-CHARACTERS = {chr(c) for c in range(32, 127)} | set((ROOT / 'content.yml').read_text(encoding='utf-8')
-                                                    + Path(__file__).read_text(encoding='utf-8'))
+TEXT = {n: (ROOT / 'resumes' / f'cv_zh_{n}page.txt').read_text(encoding='utf-8') for n in (1, 2)}
+CHARACTERS = {chr(c) for c in range(32, 127)} | set((ROOT / 'content.yml').read_text(encoding='utf-8') + TEXT[1] + TEXT[2])
 
 def truetype(weight):
     """Noto Serif CJK SC as a TrueType font with the characters used here.
@@ -78,32 +83,53 @@ rl_config.canvas_basefontname = 'Chinese'
 for module in (textsplit, paragraph):
     module.ALL_CANNOT_START += '，；：）'
 
-def text(v):
-    """Chinese text, escaped."""
-    v = v.get('zh', v.get('en', '')) if isinstance(v, dict) else str(v)
-    return escape(v).replace('–', '-')
+SECTIONS = {'研究方向', '教育经历', '经历', '研究经历', '技能', '论文、教学与奖项', '实习、教学与奖项'}
+PAPERS = {re.sub(' 海报$', '', x['label']['zh']): x['url']
+          for item in DATA['research'] + DATA['wireless'] for x in item.get('papers', [])}
 
 def link(url, label):
-    return f'<link href="{url}">{label}</link>'
+    return f'<link href="{escape(url)}">{label}</link>'
 
-def paragraph_without_short_end(markup, style, width, **options):
-    """Narrow the paragraph a little if its last line would hold only a few characters."""
-    for indent in range(0, 80, 2):
+def linked(s):
+    """Escaped text with links on the papers and the page address."""
+    s = escape(s, quote=False)
+    s = re.sub('(?<!ACM )(' + '|'.join(PAPERS) + ')', lambda m: link(PAPERS[m[1]], m[1]), s)
+    return s.replace('hbbbba.github.io/Resume', link(DATA['profile']['zh']['links']['website'], 'hbbbba.github.io/Resume'))
+
+def line_text(line):
+    """Text of a wrapped line, with or without markup."""
+    if hasattr(line, 'words'):
+        return ''.join(w.text for w in line.words)
+    return ''.join(w if isinstance(w, str) else w.text for w in line[1])
+
+def paragraph_with_good_breaks(markup, style, width, **options):
+    """Narrow the paragraph a little to avoid bad line ends.
+
+    These are a last line of only a few characters, an opening bracket at the end
+    of a line, and a venue separated from its year.
+    """
+    best = None
+    for indent in range(0, 130, 2):
         p = Paragraph(markup, ParagraphStyle(style.name, parent=style, rightIndent=indent), **options)
         p.wrap(width, 1000)
         lines = p.blPara.lines
-        if len(lines) == 1:
-            return p
+        texts = [line_text(x).strip() for x in lines]
         space = lines[-1].extraSpace if hasattr(lines[-1], 'extraSpace') else lines[-1][0]
-        if width - style.leftIndent - indent - space >= 6 * style.fontSize:
-            return p
-    return Paragraph(markup, style, **options)
+        faults = sum(x.endswith('（') or bool(re.search('[A-Za-z]$', x) and re.match(r'20\d\d', y))
+                     for x, y in zip(texts, texts[1:]))
+        if len(lines) > 1 and width - style.leftIndent - indent - space < 6 * style.fontSize:
+            faults += 2
+        if best is None or faults < best[0]:
+            best = faults, p
+        if not faults:
+            break
+    return best[1]
 
 def build(pages):
     one = pages == 1
     size = 9.2 if one else 10
-    normal = ParagraphStyle('body', fontName='Chinese', fontSize=size, leading=size * (1.19 if one else 1.28),
-                            spaceAfter=1 if one else 3, wordWrap='CJK')
+    normal = ParagraphStyle('body', fontName='Chinese', fontSize=size, leading=size * (1.19 if one else 1.24),
+                            spaceAfter=1 if one else 2, wordWrap='CJK')
     title = ParagraphStyle('name', parent=normal, fontName='Chinese-Bold', fontSize=19, leading=24)
     section = ParagraphStyle('section', parent=normal, fontName='Chinese-Bold', fontSize=size + 1.8, leading=(size + 1.8) * 1.25,
                              spaceBefore=4 if one else 9, spaceAfter=0, keepWithNext=True)
@@ -113,74 +139,46 @@ def build(pages):
     width = letter[0] - 2 * 44 - 12  # page margins and frame padding
     story = []
     def p(s, style=normal):
-        story.append(paragraph_without_short_end(s, style, width))
+        story.append(paragraph_with_good_breaks(s, style, width))
     def sec(s):
         p(s, section)
         rule = HRFlowable(width='100%', thickness=0.8, color=colors.black, spaceBefore=1, spaceAfter=3)
         rule.keepWithNext = True
         story.append(rule)
-    def bullets(items):
-        for s in items:
-            if one and isinstance(s, dict) and s.get('two_page_only'):
-                continue
-            story.append(paragraph_without_short_end(text(s), bullet, width, bulletText='•'))
-    def job(e):
-        p(f"<b>{text(e['role'])}，{text(e['organization'])}</b> | {text(e['period'])}", heading)
-        bullets(e.get('details') or [])
-    profile = DATA['profile']['zh']
-    email, linkedin = profile['email'][0], profile['links']['linkedin']
-    p(text(profile['name']), title)
-    p(' | '.join([link('mailto:' + email, email), '+1 (612) 456-3527',
-                  link(profile['links']['website'], 'hbbbba.github.io/Resume'),
-                  link(linkedin, linkedin.split('www.')[-1])]))
-    p('南加州大学博士生，现居洛杉矶，预计 2028 年 5 月毕业。')
-    if not one:
-        sec('研究方向')
-    for line in profile['resume_opening']:
-        p(f"<b>{text(line['label'])}：</b>{text(line['items'])}")
-    sec('教育经历')
-    for index in [0, 2, 4]:
-        e = DATA['education'][index]
-        p(f"<b>{text(e['institution'])}</b>，{text(e['degree'])} | {text(e['period'])}")
-        if index == 0:
-            p('导师：钱风教授。2022 年在明尼苏达大学开始读博，后随导师转至南加州大学。')
-    sec('经历' if one else '研究经历')
-    job(DATA['experience'][0])
-    for item in DATA['research']:
-        side = [link(x['url'], text(x['label'])) for x in item.get('papers', [])]
-        side += [text(item[k]) for k in ('role', 'note') if item.get(k)]
-        p(' | '.join([f"<b>{text(item['title'])}</b>"] + (['，'.join(side)] if side else [])), heading)
-        bullets(item['details'])
-    for e in DATA['experience'][1:]:
-        job(e)
-    if not one:
-        bullets([DATA['wireless_note']])
-    if one:
-        e = DATA['industry_experience'][0]
-        p(f"<b>{text(e['role'])}，{text(e['organization'])}</b>，用 C++ 开发辅助驾驶软件 | {text(e['period'])}", heading)
-    else:
+    def papers():
         sec('论文')
         for number, pub in enumerate(DATA['publications'], 1):
             url = pub.get('url') or 'https://doi.org/' + pub['doi']
-            note = '，' + text(pub['note']) if pub.get('note') else ''
-            p(f"{number}. {', '.join(pub['authors'])}. {link(url, text(pub['title']))}. "
-              f"{text(pub['venue'])}, {pub['year']}{note}")
-    sec('技能')
-    for s in DATA['skills']:
-        p(f"<b>{text(s['label'])}：</b>{text(s['items'])}")
-    if one:
-        sec('论文、教学与奖项')
-        p('共七篇，完整列表见' + link(profile['links']['website'], '个人主页')
-          + '。HotMobile 2026、INFOCOM 2026（海报）、CoNEXT Companion 2023 和 ICNP 2020 为第一作者，NSDI 2024 为合作者。')
-        p('；'.join(text(x) for x in DATA['teaching'] + [DATA['honors_awards'][i] for i in (0, 2)]) + '。')
-    else:
-        sec('实习、教学与奖项')
-        job(DATA['industry_experience'][0])
-        p('；'.join(text(x) for x in DATA['teaching'] + DATA['honors_awards'][:3]) + '。')
+            note = '，' + pub['note']['zh'] if pub.get('note') else ''
+            authors = ', '.join(f'<b>{a}</b>' if a == 'Bin Hu' else a for a in pub['authors'])
+            p(f"{number}. {authors}. {link(url, escape(pub['title']))}. {escape(pub['venue'])}, {pub['year']}{note}")
+    lines = [s.strip() for s in TEXT[pages].splitlines() if s.strip()]
+    profile = DATA['profile']['zh']
+    email, linkedin = profile['email'][0], profile['links']['linkedin']
+    p(lines[0], title)
+    shown = linkedin.split('www.')[-1]
+    p(linked(lines[1]).replace(email, link('mailto:' + email, email)).replace(shown, link(linkedin, shown)))
+    current = ''
+    for s in lines[2:]:
+        if s in SECTIONS:
+            if s == '技能' and not one:
+                papers()
+            current = s
+            sec(s)
+        elif s.startswith('•'):
+            story.append(paragraph_with_good_breaks(linked(s[1:].strip()), bullet, width, bulletText='•'))
+        elif ' | ' in s:
+            first, rest = s.split(' | ', 1)
+            name, comma, degree = first.partition('，') if current == '教育经历' else (first, '', '')
+            p(f'<b>{linked(name)}</b>{comma}{degree} | {linked(rest)}', normal if current == '教育经历' else heading)
+        elif '：' in s and current in ('', '研究方向', '技能'):
+            label, items = s.split('：', 1)
+            p(f'<b>{label}：</b>{linked(items)}')
+        else:
+            p(linked(s))
     out = ROOT / 'site' / f'cv_zh_{pages}page.pdf'
     doc = SimpleDocTemplate(str(out), pagesize=letter, rightMargin=44, leftMargin=44,
-                            topMargin=32 if one else 46, bottomMargin=30 if one else 32, title=f'{profile["name"]} - {pages}-page resume',
-                            author='Bin Hu')
+                            topMargin=32 if one else 40, bottomMargin=30 if one else 32, title='胡斌 - 简历', author='胡斌', creator='')
     doc.build(story)
     actual = len(PdfReader(out).pages)
     if actual != pages:

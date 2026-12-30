@@ -66,7 +66,7 @@ KEEP = {
                      r"|\d[\d,.]*\+? (?:Mbps|km|seconds|minutes|tests|traces|video streams)"
                      r"|\w+(?:-\w+)+"),  # words with a hyphen
     "zh": re.compile(r"Raspberry Pi|Jetson Nano|USRP B210|MATLAB 和 C\+\+|EE 250|30% 到 66%|最多提高 20%|NN-Defined|T-Mobile"
-                     r"|吞吐量|链路|拥塞控制|数据包|接收端|接收机|市售芯片|随机权重|视频通话|冲突信号|仿真|二等奖|南加州大学|实习|研发计划|此前我研究无线通信，|主要是 LoRa。"
+                     r"|吞吐量|链路|拥塞控制|数据包|接收端|接收机|商用芯片|核心网|缓冲区|方法|已发表|SIGCOMM 2025|完成|随机初始化|视频通话|冲突信号|仿真|二等奖|南加州大学|实习|研发计划|此前我研究无线通信，|主要是 LoRa。"
                      r"|[45]G(?:/5G)?|\d[\d,.]* ?(?:Mbps|%|公里|分钟|次|秒|条|万|倍|个|年|月)"),
 }
 
@@ -177,8 +177,6 @@ def build_venue(item: dict, lang: str) -> str:
     parts = []
     for p in item.get("papers", []):
         part = f'<span class="part">{link(p["url"], pick(p["label"], lang))}</span>'
-        if p.get("role"):
-            part += f'<span class="sep"> · </span><span class="part">{h(pick(p["role"], lang))}</span>'
         parts.append(part)
     separator = f'<span class="sep">{I18N[lang]["semicolon"]}</span>'
     return separator.join(parts) or h(pick(item.get("note"), lang))
@@ -190,16 +188,20 @@ def build_projects(items: list, lang: str) -> str:
     for r in items:
         title = pick(r["title"], lang)
         text = f'<p>{prose(pick(r["text"], lang), lang)}</p>'
+        tools = h(t["sep"].join(r.get("tools", [])))
         block = [f"<h3>{prose(title, lang)}</h3>"]
         if r.get("summary"):
-            block.append(f'<p>{prose(pick(r["summary"], lang), lang)}</p>')
-            block.append(f'<p class="result">{prose(pick(r["result"], lang), lang)}</p>')
-            if r.get("tools"):
-                block.append(f'<p class="small used">{h(t["sep"].join(r["tools"]))}</p>')
+            block.append(f'<p class="summary">{prose(pick(r["summary"], lang), lang)}</p>')
+            if r.get("result"):
+                block.append(f'<p class="result">{prose(pick(r["result"], lang), lang)}</p>')
+            if tools:
+                block.append(f'<p class="small used">{tools}</p>')
             block.append(f'<details class="more">\n<summary aria-label="{h(t["more"])}: {h(title)}">{h(t["more"])}</summary>\n'
                          f"{text}\n</details>")
         else:
             block.append(text)
+            if tools:
+                block.append(f'<p class="small tools-only">{tools}</p>')
         venue = build_venue(r, lang)
         label = f'<p class="label venue">{venue}</p>\n' if venue else ""
         out.append(f'<article class="row">\n{label}<div class="body">\n' + "\n".join(block) + "\n</div>\n</article>")
