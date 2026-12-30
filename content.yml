@@ -23,7 +23,7 @@ profile:
 
     # Used in the PDFs only; the page shows no phone number.
     phone:
-      - "+1 6124563527"
+      - "+1 (612) 456-3527"
 
     links:
       website: "https://Hbbbba.github.io/Resume/"
@@ -53,7 +53,7 @@ profile:
 
     # Used in the PDFs only; the page shows no phone number.
     phone:
-      - "+1 6124563527"
+      - "+1 (612) 456-3527"
 
     links:
       website: "https://Hbbbba.github.io/Resume/"

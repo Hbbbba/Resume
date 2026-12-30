@@ -135,7 +135,7 @@ def latex_doc(data: dict, lang: str) -> str:
 
     link_parts = []
     if website:
-        show = re.sub(r"^https?://", "", website)
+        show = re.sub(r"^https?://", "", website).rstrip("/").replace("Hbbbba", "hbbbba")
         link_parts.append(labels["website"] + ": " + href(website, show))
     linkedin = links.get("linkedin", "")
     if linkedin:
@@ -261,15 +261,9 @@ def latex_doc(data: dict, lang: str) -> str:
         items = []
         for fp in funded:
             sponsor = pick_lang_value(fp.get("sponsor", ""), lang)
-            title = pick_lang_value(fp.get("title", ""), lang)
-            projects = fp.get("projects", []) or []
-            if title:
-                items.append(f"{sponsor} — {title}")
-            else:
-                if sponsor and projects:
-                    items.append(f"{sponsor}: " + "; ".join(pick_lang_value(x, lang) for x in projects))
-                elif sponsor:
-                    items.append(str(sponsor))
+            projects = [fp["title"]] if fp.get("title") else fp["projects"]
+            colon, semicolon = ("：", "；") if lang == "zh" else (": ", "; ")
+            items.append(sponsor + colon + semicolon.join(pick_lang_value(x, lang) for x in projects))
         parts.append(itemize(items))
 
     industry = data.get("industry_experience", []) or []
