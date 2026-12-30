@@ -101,7 +101,7 @@ research:
   - title:
       en: "5G base station with Starlink backhaul"
       zh: "5G 基站与星链回传"
-    tools: ["USRP", "gNB", "5G core"]
+    tools: ["USRP", "gNB"]
     text:
       en: "I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink, to measure the latency the satellite link adds and how satellite handovers affect the backhaul."
       zh: "我参与的 5G 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 5G 核心网，用于测量卫星链路增加的时延，以及卫星切换对回传的影响。"
