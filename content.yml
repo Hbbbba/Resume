@@ -103,8 +103,8 @@ research:
       zh: "5G 基站与星链回传"
     tools: ["USRP", "gNB"]
     text:
-      en: "I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink, to measure the latency the satellite link adds and how satellite handovers affect the backhaul."
-      zh: "我参与的 5G 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 5G 核心网，用于测量卫星链路增加的时延，以及卫星切换对回传的影响。"
+      en: "I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink. The project asks how much latency the satellite link adds and how satellite handovers affect the backhaul."
+      zh: "我参与的 5G 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 5G 核心网。项目研究卫星链路增加的时延，以及卫星切换对回传的影响。"
 
   - title:
       en: "Video calls over Starlink"
@@ -117,8 +117,8 @@ research:
       zh: "在真实星链链路上测试 WebRTC 视频通话，并提出能提前应对链路变差的编码方案。"
     tools: ["WebRTC", "Docker"]
     text:
-      en: "I built a WebRTC test system in Docker that places calls over a live Starlink link and records call quality. In an INFOCOM 2026 poster we proposed a codec that uses link prediction: extra reference data while the link is good, and only compact frames once a bad period is predicted."
-      zh: "我用 Docker 搭建了 WebRTC 测试系统，在真实星链链路上进行视频通话并记录通话质量。我们在 INFOCOM 2026 海报中提出由链路预测驱动的视频编码方案：链路好时多发参考数据，预测到链路变差时只发精简帧。"
+      en: "I built a WebRTC test system in Docker that places calls over a live Starlink link and records call quality. In an INFOCOM 2026 poster we proposed a codec that uses link prediction: extra reference data while the link is good, and mainly compact frames in predicted bad periods."
+      zh: "我用 Docker 搭建了 WebRTC 测试系统，在真实星链链路上进行视频通话并记录通话质量。我们在 INFOCOM 2026 海报中提出由链路预测驱动的视频编码方案：链路好时多发参考数据，在预测的低质量时段主要发精简帧。"
 
   - title:
       en: "Self-supervised model of network dynamics"
@@ -132,8 +132,8 @@ research:
       zh: "容量预测误差（MSLE）为 0.84，随机初始化时为 1.93。"
     tools: ["Python", "PyTorch"]
     text:
-      en: "I pre-trained a 4M-parameter world model without labels on network logs from 450,000+ video streams in the public Puffer dataset, then checked whether what it learned carries over to congestion control. With the model frozen and a linear probe fitted on 20 traces, its capacity forecast error (MSLE) is 0.84, against 1.93 for the same model with random weights."
-      zh: "我用公开数据集 Puffer 中 45 万余条视频流的网络日志，在不使用标注的情况下预训练了一个 400 万参数的世界模型，再检验它能否迁移到拥塞控制。冻结模型，仅用 20 条 trace 做线性探测（linear probe），容量预测误差（MSLE）为 0.84，随机初始化时为 1.93。"
+      en: "I pre-trained a 4M-parameter world model without labels on network logs from 450,000+ video streams in the public Puffer dataset, then checked whether what it learned carries over to congestion control. With the model frozen and a linear probe fitted on 20 traces, its capacity forecast error (MSLE) in trace-driven emulation is 0.84, against 1.93 with random weights."
+      zh: "我用公开数据集 Puffer 中 45 万余条视频流的网络日志，在不使用标注的情况下预训练了一个 400 万参数的世界模型，再检验它能否迁移到拥塞控制。冻结模型，仅用 20 条 trace 做线性探测（linear probe），在 trace 驱动的仿真中，容量预测误差（MSLE）为 0.84，随机初始化时为 1.93。"
 
   - title:
       en: "Other software"

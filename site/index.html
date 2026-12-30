@@ -293,7 +293,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <article class="row">
 <div class="body">
 <h3>5G base station with <span class="keep">Starlink backhaul</span></h3>
-<p>I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink, to measure the latency the satellite link adds and how satellite handovers <span class="keep">affect the backhaul.</span></p>
+<p>I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink. The project asks how much latency the satellite link adds and how satellite handovers <span class="keep">affect the backhaul.</span></p>
 <p class="small tools-only">USRP, gNB</p>
 </div>
 </article>
@@ -305,7 +305,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="small used">WebRTC, Docker</p>
 <details class="more">
 <summary aria-label="More: Video calls over Starlink">More</summary>
-<p>I built a WebRTC test system in Docker that places calls over a live Starlink link and records call quality. In an INFOCOM 2026 poster we proposed a codec that uses link prediction: extra reference data while the link is good, and only compact frames once a bad <span class="keep">period is predicted.</span></p>
+<p>I built a WebRTC test system in Docker that places calls over a live Starlink link and records call quality. In an INFOCOM 2026 poster we proposed a codec that uses link prediction: extra reference data while the link is good, and mainly compact frames in <span class="keep">predicted bad periods.</span></p>
 </details>
 </div>
 </article>
@@ -318,7 +318,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="small used">Python, PyTorch</p>
 <details class="more">
 <summary aria-label="More: Self-supervised model of network dynamics">More</summary>
-<p>I <span class="keep">pre-trained</span> a <span class="keep">4M-parameter</span> world model without labels on network logs from <span class="keep">450,000+ video streams</span> in the public Puffer dataset, then checked whether what it learned carries over to congestion control. With the model frozen and a linear probe fitted on <span class="keep">20 traces</span>, its capacity forecast error (MSLE) is 0.84, against 1.93 for the same model <span class="keep">with random weights.</span></p>
+<p>I <span class="keep">pre-trained</span> a <span class="keep">4M-parameter</span> world model without labels on network logs from <span class="keep">450,000+ video streams</span> in the public Puffer dataset, then checked whether what it learned carries over to congestion control. With the model frozen and a linear probe fitted on <span class="keep">20 traces</span>, its capacity forecast error (MSLE) in <span class="keep">trace-driven</span> emulation is 0.84, against 1.93 <span class="keep">with random weights.</span></p>
 </details>
 </div>
 </article>
@@ -506,7 +506,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <article class="row">
 <div class="body">
 <h3><span class="keep">5G 基站与星链回传</span></h3>
-<p>我参与的 <span class="keep">5G</span> 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 <span class="keep">5G</span> <span class="keep">核心网</span>，用于测量卫星<span class="keep">链路</span>增加的时延，以及卫星切<span class="keep">换对回传的影响。</span></p>
+<p>我参与的 <span class="keep">5G</span> 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 <span class="keep">5G</span> <span class="keep">核心网</span>。项目研究卫星<span class="keep">链路</span>增加的时延，以及卫星切<span class="keep">换对回传的影响。</span></p>
 <p class="small tools-only">USRP、gNB</p>
 </div>
 </article>
@@ -518,7 +518,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="small used">WebRTC、Docker</p>
 <details class="more">
 <summary aria-label="详细: 星链视频通话">详细</summary>
-<p>我用 Docker 搭建了 WebRTC 测试系统，在真实星链<span class="keep">链路</span>上进行<span class="keep">视频通话</span>并记录通话质量。我们在 INFOCOM 2026 海报中提出由<span class="keep">链路</span>预测驱动的视频编码方案：<span class="keep">链路</span>好时多发参考数据，预测到<span class="keep">链路</span>变<span class="keep">差时只发精简帧。</span></p>
+<p>我用 Docker 搭建了 WebRTC 测试系统，在真实星链<span class="keep">链路</span>上进行<span class="keep">视频通话</span>并记录通话质量。我们在 INFOCOM 2026 海报中提出由<span class="keep">链路</span>预测驱动的视频编码方案：<span class="keep">链路</span>好时多发参考数据，在预测的低质量时<span class="keep">段主要发精简帧。</span></p>
 </details>
 </div>
 </article>
@@ -531,7 +531,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <p class="small used">Python、PyTorch</p>
 <details class="more">
 <summary aria-label="详细: 网络动态的自监督模型">详细</summary>
-<p>我用公开数据集 Puffer 中 <span class="keep">45 万</span>余条视频流的网络日志，在不使用标注的情况下预训练了一个 <span class="keep">400 万</span>参数的世界模型，再检验它能否迁移到<span class="keep">拥塞控制</span>。冻结模型，仅用 <span class="keep">20 条</span> trace 做线性探测（linear probe），容量预测误差（MSLE）为 0.84，<span class="keep">随机初始化</span><span class="keep">时为 1.93。</span></p>
+<p>我用公开数据集 Puffer 中 <span class="keep">45 万</span>余条视频流的网络日志，在不使用标注的情况下预训练了一个 <span class="keep">400 万</span>参数的世界模型，再检验它能否迁移到<span class="keep">拥塞控制</span>。冻结模型，仅用 <span class="keep">20 条</span> trace 做线性探测（linear probe），在 trace 驱动的<span class="keep">仿真</span>中，容量预测误差（MSLE）为 0.84，<span class="keep">随机初始化</span><span class="keep">时为 1.93。</span></p>
 </details>
 </div>
 </article>
