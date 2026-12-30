@@ -64,6 +64,15 @@ FSD：冲突 LoRa 数据包的前导码检测 | WASA 2021
 跨技术通信与大规模 LoRa 网络 | 科研项目
 • 参与国家重点研发计划项目（异构物联网设备间无网关跨技术通信，含蓝牙）和国家自然科学基金项目（大规模工业 LoRa 网络并发传输）。
 
+论文
+1. Bin Hu, Feng Qian, Ahmad Hassan, Z. Morley Mao, Zhi-Li Zhang. Predicting Connectivity and Link Performance in Dynamic LEO Satellite Networks. ACM HotMobile 2026.
+2. Bin Hu, Ritvik Janamsetty, Anlan Zhang, Feng Qian. Prediction-Driven QoE Optimization for Video Calls over LEO Satellite Networks. IEEE INFOCOM 2026 poster.
+3. Kai Sun, Bin Hu, Zhimeng Yin, et al. Joint Multidimensional Features for LoRa Reception in Burst Traffic. Computer Networks 2025.
+4. Jiazhao Wang, Wenchao Jiang, Ruofeng Liu, Bin Hu, Demin Gao, Shuai Wang. NN-Defined Modulator: Reconfigurable and Portable Software Modulator on IoT Gateways. USENIX NSDI 2024.
+5. Bin Hu, Xumiao Zhang, Qixin Zhang, Nitin Varyani, Z. Morley Mao, Feng Qian, Zhi-Li Zhang. LEO Satellite vs. Cellular Networks: Exploring the Potential for Synergistic Integration. ACM CoNEXT Companion 2023.
+6. Wenwei Li, Bin Hu, Xiaolei Zhou, Shuai Wang. Leveraging Fine-Grained Self-Correlation in Detecting Collided LoRa Transmissions. WASA 2021.
+7. Bin Hu, Zhimeng Yin, Shuai Wang (SEU), Shuai Wang (GMU), Zhuqing Xu, Tian He. SCLoRa: Leveraging Multi-Dimensionality in Decoding Collided LoRa Transmissions. IEEE ICNP 2020.
+
 技能
 编程语言：Python、C/C++、MATLAB、Java（课程项目）
 网络：TCP/IP、UDP 套接字、拥塞控制（CUBIC、BBR）、MPTCP、WebRTC、iPerf、tcpdump、Wireshark
@@ -71,8 +80,7 @@ FSD：冲突 LoRa 数据包的前导码检测 | WASA 2021
 系统：Linux、Docker、AWS、gRPC、Android、树莓派、Git
 机器学习：PyTorch、GPU 训练、时间序列预测、GRU/LSTM、自监督学习、可解释 AI
 
-论文、实习、教学与奖项
-论文：HotMobile 2026、INFOCOM 2026（海报）、Computer Networks 2025、NSDI 2024、CoNEXT Companion 2023、WASA 2021、ICNP 2020。题目与作者见 hbbbba.github.io/Resume。
+实习、教学与奖项
 算法工程师（实习），广州德晟人工智能科技有限公司 | 2018.08
 • 用 C++ 实现车载摄像头辅助驾驶系统中的驾驶员行为检测与预警。
 助教，EE 250 分布式系统与物联网，南加州大学，2024 年春季学期。

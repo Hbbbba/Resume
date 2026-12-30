@@ -2,7 +2,7 @@
 """Build the one- and two-page Chinese resumes.
 
 Their text is in resumes/cv_zh_1page.txt and resumes/cv_zh_2page.txt: "|" separates
-the parts of a heading line and "•" starts a bullet. The links to the papers come
+the parts of a heading line, "•" starts a bullet and "1." a paper. The links to the papers come
 from content.yml.
 
 The English ones (site/cv_en_1page.pdf, site/cv_en_2page.pdf) are finished PDFs
@@ -83,7 +83,7 @@ rl_config.canvas_basefontname = 'Chinese'
 for module in (textsplit, paragraph):
     module.ALL_CANNOT_START += '，；：）'
 
-SECTIONS = {'研究方向', '教育经历', '经历', '研究经历', '技能', '论文、教学与奖项', '论文、实习、教学与奖项'}
+SECTIONS = {'研究方向', '教育经历', '经历', '研究经历', '技能', '论文、教学与奖项', '论文', '实习、教学与奖项'}
 PAPERS = {re.sub(' 海报$', '', x['label']['zh']): x['url']
           for item in DATA['research'] + DATA['wireless'] for x in item.get('papers', [])}
 
@@ -95,6 +95,12 @@ def linked(s):
     s = escape(s, quote=False)
     s = re.sub('(?<!ACM )(' + '|'.join(PAPERS) + ')', lambda m: link(PAPERS[m[1]], m[1]), s)
     return s.replace('hbbbba.github.io/Resume', link(DATA['profile']['zh']['links']['website'], 'hbbbba.github.io/Resume'))
+
+def paper(s):
+    """A paper of the list, with the name in bold and a link on the venue."""
+    text, venue = s.rstrip('.').rsplit('. ', 1)
+    url = next(u for name, u in PAPERS.items() if name in venue)
+    return escape(text, quote=False).replace('Bin Hu', '<b>Bin Hu</b>') + '. ' + link(url, venue) + '.'
 
 def line_text(line):
     """Text of a wrapped line, with or without markup."""
@@ -129,7 +135,7 @@ def paragraph_with_good_breaks(markup, style, width, **options):
 
 def build(pages):
     one = pages == 1
-    size = 9 if one else 10
+    size = 9 if one else 9.7
     normal = ParagraphStyle('body', fontName='Chinese', fontSize=size, leading=size * (1.19 if one else 1.24),
                             spaceAfter=1 if one else 2, wordWrap='CJK')
     title = ParagraphStyle('name', parent=normal, fontName='Chinese-Bold', fontSize=19, leading=24)
@@ -140,6 +146,7 @@ def build(pages):
     bullet = ParagraphStyle('bullet', parent=normal, leftIndent=12, bulletIndent=12 - 1.7 * size,
                             bulletFontName='Chinese-Bold', bulletFontSize=size)  # the dot is a full-width character
     side = 41 if one else 44
+    numbered = ParagraphStyle('numbered', parent=normal, leftIndent=16, bulletIndent=3, bulletFontName='Chinese', bulletFontSize=size)
     width = letter[0] - 2 * side - 12  # page margins and frame padding
     story = []
     def p(s, style=normal):
@@ -163,6 +170,9 @@ def build(pages):
         elif s.startswith('•'):
             story.append(paragraph_with_good_breaks(linked(s[1:].strip()), bullet, width, bulletText='•'))
             story[-1].keepWithNext = following.startswith('•')  # no page break inside a project
+        elif current == '论文':
+            number, rest = s.split(' ', 1)
+            story.append(paragraph_with_good_breaks(paper(rest), numbered, width, bulletText=number))
         elif ' | ' in s:
             first, rest = s.split(' | ', 1)
             name, comma, degree = first.partition('，') if current == '教育经历' else (first, '', '')

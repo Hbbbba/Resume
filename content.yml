@@ -76,8 +76,8 @@ research:
     en: "Predicts the next serving satellite, the average performance on that satellite, and the fluctuation around the average."
     zh: "预测下一颗服务卫星、在这颗卫星上的平均性能，以及性能相对均值的波动。"
   result:
-    en: "Throughput MAE of 8.4 Mbps, vs. 29.5 for our replication of a published LSTM and 41.1 for a general LSTM in early tests. In congestion control, up to 20% more throughput."
-    zh: "吞吐量 MAE 为 8.4 Mbps，已有 LSTM 方法（复现）为 29.5，早期实验中的通用 LSTM 为 41.1。用于拥塞控制时，吞吐量最多提高 20%。"
+    en: "Throughput MAE of 8.4 Mbps, vs. 29.5 for our replication of a published LSTM and 41.1 for a general LSTM in early tests. In congestion control, up to 20% more throughput than without predictions."
+    zh: "吞吐量 MAE 为 8.4 Mbps，已有 LSTM 方法（复现）为 29.5，早期实验中的通用 LSTM 为 41.1。用于拥塞控制时，吞吐量比不用预测时最多高 20%。"
   tools:
   - Python
   - PyTorch
@@ -85,8 +85,8 @@ research:
   - CUBIC
   - BBR
   text:
-    en: "Starlink reassigns each dish to a satellite about every 15 seconds, and the bandwidth can change sharply when it does. We used GRU time-series models and an attention mechanism to predict the satellite and the fluctuation. The latency MAE was 14.3 ms, vs. 26.3 for our replication of a published LSTM. The dish does not report its satellite. We improved the identification by combining the obstruction map read over gRPC, satellite tracks computed from CelesTrak data, and the dish orientation and location. We worked out the map's projection by rotating the dish and tracking the changes. In later tests (unpublished), exactly one satellite fit the map in 98% of 1,694 windows of 15 seconds. In another test, our projected track covered 95% of the pixels drawn by the dish, vs. 26% for the best public tool we tried. I also reimplemented SaTCP, SatPipe and LeoCC in user-space Python on a live Starlink testbed and used the predictions to set CUBIC's W_max in SaTCP, the BBR bandwidth estimate in SatPipe and the capacity estimators in LeoCC. Throughput was up to 20% higher than without predictions."
-    zh: "星链大约每 15 秒给终端重新分配一次卫星，带宽常常随之突变。我们用 GRU 时序模型和注意力机制预测卫星和波动。时延 MAE 为 14.3 ms，已有 LSTM 方法（复现）为 26.3 ms。终端不报告自己连接的是哪颗卫星。我们结合经 gRPC 读取的遮挡图（obstruction map）、由 CelesTrak 数据算出的卫星轨迹以及终端的朝向和位置，改进服务卫星的识别，并通过旋转终端、观察遮挡图中轨迹的变化，确定投影方式。后续测试（未发表）中，1,694 个 15 秒窗口里有 98% 恰好只有一颗卫星与遮挡图吻合；另一组测试中，遮挡图中的轨迹像素有 95% 落在我们的投影轨迹上，试过的公开工具（原版）最好只到 26%。我还用 Python 在用户态复现了 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上用预测结果设置 SaTCP 中 CUBIC 的 W_max、SatPipe 中 BBR 的带宽估计和 LeoCC 的容量估计，吞吐量比不用预测时最多高 20%。"
+    en: "Starlink reassigns each dish to a satellite about every 15 seconds, and the bandwidth can change sharply when it does. We used GRU time-series models and an attention mechanism to predict the satellite and the fluctuation. The latency MAE was 14.3 ms, vs. 26.3 for our replication of a published LSTM.\n\nThe dish does not report which satellite it is using. We improved the identification by combining the obstruction map read over gRPC, satellite tracks computed from CelesTrak data, and the dish orientation and location. We worked out the map's projection by rotating the dish and tracking the changes. In later tests (unpublished), exactly one satellite fit the map in 98% of 1,694 windows of 15 seconds. In another test, our projected track covered 95% of the pixels drawn by the dish, vs. 26% for the best public tool we tried.\n\nI also reimplemented SaTCP, SatPipe and LeoCC in user-space Python on a live Starlink testbed and used the predictions to set CUBIC's W_max in SaTCP, the BBR bandwidth estimate in SatPipe and the capacity estimators in LeoCC."
+    zh: "星链大约每 15 秒给终端重新分配一次卫星，带宽常常随之突变。我们用 GRU 时序模型和注意力机制预测卫星和波动。时延 MAE 为 14.3 ms，已有 LSTM 方法（复现）为 26.3 ms。\n\n终端不报告自己连接的是哪颗卫星。我们结合经 gRPC 读取的遮挡图（obstruction map）、由 CelesTrak 数据算出的卫星轨迹以及终端的朝向和位置，改进服务卫星的识别，并通过旋转终端、观察遮挡图中轨迹的变化，确定投影方式。后续测试（未发表）中，1,694 个 15 秒窗口里有 98% 恰好只有一颗卫星与遮挡图吻合；另一组测试中，遮挡图中的轨迹像素有 95% 落在我们的投影轨迹上，试过的公开工具（原版）最好只到 26%。\n\n我还用 Python 在用户态复现了 SaTCP、SatPipe 和 LeoCC，在真实星链测试平台上用预测结果设置 SaTCP 中 CUBIC 的 W_max、SatPipe 中 BBR 的带宽估计和 LeoCC 的容量估计。"
 - title:
     en: "Starlink vs. 4G/5G on the road"
     zh: "星链与 4G/5G 路测"
@@ -108,8 +108,8 @@ research:
   - Android
   - AWS
   text:
-    en: "The dishes were on the car roof, and the test servers ran on AWS. In total, 1,239 tests and 9,083 minutes of traces. On the Mobility dish, TCP download throughput was much lower than UDP because of packet loss, which was heavier than on cellular networks. We also found that driving speed had little effect. Cellular was better in cities, while Starlink easily lost its connection there due to obstructions. Starlink performed better in suburbs and rural areas with fewer obstructions. We replayed the traces in MpShell to test MPTCP over Starlink plus cellular. With default OS buffers it gained almost nothing, and some runs collapsed to zero. The gains came with buffers above 10x the bandwidth-delay product. I also developed an Android app that measures latency and loss for both Starlink and cellular networks."
-    zh: "星链终端装在车顶，测试服务器在 AWS 上；共 1,239 次测试、9,083 分钟 trace。Mobility 终端的下行 TCP 吞吐量远低于 UDP，原因是丢包严重，也比蜂窝网络更严重。另外发现，车速对性能影响很小。城市里蜂窝网络更优，星链容易因遮挡中断；在遮挡较少的郊区和乡村，星链表现更好。我们在 MpShell 中回放实测 trace，测试星链加蜂窝的 MPTCP：系统默认缓冲区下几乎没有增益，有的测试吞吐量直接掉到 0；缓冲区超过带宽时延积的 10 倍后才有明显增益。我还开发了 Android 应用，测量星链和蜂窝网络的时延与丢包。"
+    en: "The dishes were on the car roof, and the test servers ran on AWS. In total, 1,239 tests and 9,083 minutes of traces. I also developed an Android app that measures latency and loss for both Starlink and cellular networks.\n\nOn the Mobility dish, TCP download throughput was much lower than UDP because of packet loss, which was heavier than on cellular networks. We also found that driving speed had little effect. Cellular was better in cities, while Starlink easily lost its connection there due to obstructions. Starlink performed better in suburbs and rural areas with fewer obstructions.\n\nWe replayed the traces in MpShell to test MPTCP over Starlink plus cellular. With default OS buffers it gained almost nothing, and some runs collapsed to zero. The gains came with buffers above 10x the bandwidth-delay product."
+    zh: "星链终端装在车顶，测试服务器在 AWS 上；共 1,239 次测试、9,083 分钟 trace。我还开发了 Android 应用，测量星链和蜂窝网络的时延与丢包。\n\nMobility 终端的下行 TCP 吞吐量远低于 UDP，原因是丢包严重，也比蜂窝网络更严重。另外发现，车速对性能影响很小。城市里蜂窝网络更优，星链容易因遮挡中断；在遮挡较少的郊区和乡村，星链表现更好。\n\n我们在 MpShell 中回放实测 trace，测试星链加蜂窝的 MPTCP：系统默认缓冲区下几乎没有增益，有的测试吞吐量直接掉到 0；缓冲区超过带宽时延积的 10 倍后才有明显增益。"
 - title:
     en: "5G base station with Starlink backhaul"
     zh: "5G 基站与星链回传"
@@ -117,7 +117,6 @@ research:
     en: "A 5G-Starlink backhaul: the base station reaches the 5G core over Starlink. I set up the core and the Starlink connection, and ran the measurements."
     zh: "5G 星链回传：基站经星链连接 5G 核心网。我搭建了核心网，接通星链链路，并做了测量。"
   tools:
-  - "5G core"
   - gNB
   - USRP
   text:
@@ -141,8 +140,8 @@ research:
   - WebRTC
   - Docker
   text:
-    en: "I built a WebRTC test system in Docker that places calls over a live Starlink link and logs getStats() from both ends. In an INFOCOM 2026 poster we proposed a video coding scheme that sends I-frames and side information while the link is good, and low-bitrate inter frames when it is predicted to be bad."
-    zh: "我用 Docker 搭建了 WebRTC 测试系统，在真实星链链路上进行视频通话，两端记录 getStats() 数据。我们在 INFOCOM 2026 海报中提出一种视频编码方案：链路好时发送 I 帧和辅助信息，预测到链路变差时发送低码率的帧间预测帧。"
+    en: "I built the test system in Docker. It places calls over the link and logs getStats() from both ends. In an INFOCOM 2026 poster we proposed to send I-frames and side information while the link is good, and low-bitrate inter frames when it is predicted to be bad."
+    zh: "测试系统由我用 Docker 搭建，通话时两端都记录 getStats() 数据。我们在 INFOCOM 2026 海报中提出：链路好时发送 I 帧和辅助信息，预测到链路变差时发送低码率的帧间预测帧。"
 - title:
     en: "Multipath system over the Starlink network and neural video on phones"
     zh: "星链网络上的多路径系统与手机端神经网络视频"
@@ -197,8 +196,8 @@ wireless:
   - "C++"
   - "USRP B210"
   text:
-    en: "When many LoRa devices send at once, their packets overlap at the base station and are lost. SCLoRa separates them by using frequency and power together, with no change to the devices. On USRP B210 base stations and commodity LoRa nodes it reached three times the throughput of FTrack, the state of the art at the time. I wrote it in MATLAB and C++. The journal version got 15% more throughput than the conference design on average when 10 to 18 nodes sent at once. A separate design that reuses FFT results cut the computation by 6 to 15%."
-    zh: "大量 LoRa 设备同时发送时，数据包会在基站处重叠而丢失。SCLoRa 联合利用频率和功率把它们分离开，终端设备无需改动。在 USRP B210 基站和商用 LoRa 节点上，吞吐量是当时最优方法 FTrack 的 3 倍。我用 MATLAB 和 C++ 实现。期刊扩展版在 10 至 18 个节点同时发送时，吞吐量比会议版平均高 15%；另一项复用 FFT 结果的设计使计算量减少 6%–15%。"
+    en: "When many LoRa devices send at once, their packets overlap at the base station and are lost. I wrote the decoder in MATLAB and C++, and we tested it on USRP B210 base stations with commodity LoRa nodes. The journal version got 15% more throughput than the conference design on average when 10 to 18 nodes sent at once. A separate design that reuses FFT results cut the computation by 6 to 15%."
+    zh: "大量 LoRa 设备同时发送时，数据包会在基站处重叠而丢失。我用 MATLAB 和 C++ 实现了解码器，并在 USRP B210 基站和商用 LoRa 节点上测试。期刊扩展版在 10 至 18 个节点同时发送时，吞吐量比会议版平均高 15%；另一项复用 FFT 结果的设计使计算量减少 6%–15%。"
 - title:
     en: "FSD: finding LoRa packets inside a collision"
     zh: "FSD：在冲突信号中检测 LoRa 数据包"
@@ -216,8 +215,8 @@ wireless:
   tools:
   - "USRP B210"
   text:
-    en: "Before a packet can be decoded, its preamble has to be found. FSD detects it from the fine-grained self-correlation of the LoRa signal, up to 20% more accurately than peak detection and time-domain cross-correlation."
-    zh: "解码之前要先找到数据包的前导码。FSD 利用 LoRa 信号细粒度的自相关来检测前导码，准确率比峰值检测和时域互相关方法最多高 20%。"
+    en: "Before a packet can be decoded, its preamble has to be found, which is hard when packets overlap. FSD relies on the fine-grained similarity inside the LoRa signal. We implemented it and tested it on USRP B210 base stations with commodity LoRa devices."
+    zh: "解码之前要先找到数据包的前导码，而数据包重叠时很难找到。FSD 利用 LoRa 信号内部细粒度的相似性。我们实现了 FSD，并在 USRP B210 基站和商用 LoRa 设备上测试。"
 - title:
     en: "NN-Defined Modulator: a radio modulator written as a neural network"
     zh: "NN-Defined Modulator：用神经网络表示的无线调制器"
@@ -233,8 +232,11 @@ wireless:
     en: "Produces WiFi and ZigBee packets that off-the-shelf chips accept."
     zh: "生成的 WiFi 和 ZigBee 数据包可被商用芯片正常接收。"
   text:
-    en: "IoT gateways are tied to the radio chips soldered on them. Here the modulator is a neural network, so the same design runs on a Raspberry Pi or a Jetson Nano and can use their accelerators. It was tested with TI CC2650 (ZigBee) and Intel AX201 (WiFi) receivers. At SUTD in Singapore I worked on the design and ran some of the experiments."
-    zh: "物联网网关受限于板上焊接的无线芯片。这项工作把调制器表示成神经网络，同一套设计可以在树莓派或 Jetson Nano 上运行，并利用硬件加速。TI CC2650 和 Intel AX201 能正常接收它发出的 ZigBee 和 WiFi 数据包。我在新加坡科技设计大学参与了它的设计，做了部分实验。"
+    en: "IoT gateways are tied to the radio chips soldered on them. Here the modulator is a neural network built in PyTorch. Exported to ONNX, it can run on other boards and use their accelerators. The receivers in our tests were a TI CC2650 (ZigBee) and an Intel AX201 (WiFi). At SUTD in Singapore I worked on the design and ran some of the experiments."
+    zh: "物联网网关受限于板上焊接的无线芯片。这项工作把调制器表示成神经网络，用 PyTorch 实现并导出为 ONNX，因此可以换到别的开发板上运行，并利用其硬件加速。测试用的接收端是 TI CC2650（ZigBee）和 Intel AX201（WiFi）。我在新加坡科技设计大学参与了它的设计，做了部分实验。"
+  tools:
+  - PyTorch
+  - ONNX
 - title:
     en: "Recognizing the modulation of a radio signal"
     zh: 无线信号调制方式识别
