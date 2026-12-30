@@ -196,12 +196,15 @@ def latex_doc(data: dict, lang: str) -> str:
                 side = [latex_escape(pick_lang_value(item[k], lang)) for k in ("role", "note") if item.get(k)]
                 side += [href(x["url"], pick_lang_value(x["label"], lang)) for x in item.get("papers", [])]
                 parts.append(r"\textbf{" + latex_escape(pick_lang_value(item["title"], lang)) + r"}\hfill " + comma.join(side) + r"\par")
-                parts.append(plain_items([pick_lang_value(item["text"], lang)]))
+                # The texts of the research items leave out what their summary and result say.
+                keys = ("summary", "result", "text") if i == 0 else ("text",)
+                parts.append(plain_items([pick_lang_value(item[k], lang) for k in keys if item.get(k)]))
             parts.append(r"\vspace{4pt}")
 
     pubs = data.get("publications", []) or []
     if pubs:
-        parts.append(r"\clearpage")
+        # Start on a new page only if less than about 120pt is left on this one.
+        parts.append(r"\par\vspace{0pt plus 120pt}\penalty-250\vspace{0pt plus -120pt}")
         parts.append(section(labels["publications"]))
         parts.append(r"\begin{enumerate}")
         for p in pubs:
