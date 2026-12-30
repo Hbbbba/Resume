@@ -101,10 +101,13 @@ research:
   - title:
       en: "5G base station with Starlink backhaul"
       zh: "5G 基站与星链回传"
+    summary:
+      en: "A testbed whose base station reaches the 5G core over Starlink. I set up the core and the Starlink connection, and ran the measurements."
+      zh: "5G 测试平台的基站经星链接入核心网。我搭建了核心网，接通星链链路，并完成测量。"
     tools: ["USRP", "gNB"]
     text:
-      en: "I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink. The project asks how much latency the satellite link adds and how satellite handovers affect the backhaul."
-      zh: "我参与的 5G 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 5G 核心网。项目研究卫星链路增加的时延，以及卫星切换对回传的影响。"
+      en: "The base station is a gNB with a USRP as its radio, and its backhaul to the 5G core runs over Starlink. The project asked how much latency the satellite link adds and how satellite handovers affect the backhaul. I worked on the design, set up the core, connected it over Starlink and ran the measurements."
+      zh: "基站是以 USRP 为射频前端的 gNB，到 5G 核心网的回传经由星链。项目关注卫星链路增加的时延，以及卫星切换对回传的影响。我参与了方案设计，搭建核心网，接通星链链路，并完成测量。"
 
   - title:
       en: "Video calls over Starlink"
@@ -515,7 +518,7 @@ skills:
   - label: {en: "Networking", zh: "网络"}
     items: {en: "TCP/IP, UDP sockets, congestion control (CUBIC, BBR), MPTCP, WebRTC, iPerf, tcpdump, Wireshark", zh: "TCP/IP、UDP 套接字、拥塞控制（CUBIC、BBR）、MPTCP、WebRTC、iPerf、tcpdump、Wireshark"}
   - label: {en: "Wireless", zh: "无线"}
-    items: {en: "software-defined radio (USRP, GNU Radio), 5G gNB testbed, 4G/5G measurement, LoRa, WiFi/ZigBee PHY", zh: "软件无线电（USRP、GNU Radio）、5G gNB 测试平台、4G/5G 测量、LoRa、WiFi/ZigBee 物理层"}
+    items: {en: "software-defined radio (USRP, GNU Radio), 5G core setup, 4G/5G measurement, LoRa, WiFi/ZigBee PHY", zh: "软件无线电（USRP、GNU Radio）、5G 核心网搭建、4G/5G 测量、LoRa、WiFi/ZigBee 物理层"}
   - label: {en: "Systems", zh: "系统"}
     items: {en: "Linux, Docker, AWS, gRPC, Android, Raspberry Pi, Git", zh: "Linux、Docker、AWS、gRPC、Android、树莓派、Git"}
   - label: {en: "Machine learning", zh: "机器学习"}

@@ -293,8 +293,12 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <article class="row">
 <div class="body">
 <h3>5G base station with <span class="keep">Starlink backhaul</span></h3>
-<p>I worked on a 5G testbed whose base station (a gNB with a USRP as its radio) reaches the 5G core over Starlink. The project asks how much latency the satellite link adds and how satellite handovers <span class="keep">affect the backhaul.</span></p>
-<p class="small tools-only">USRP, gNB</p>
+<p class="summary">A testbed whose base station reaches the 5G core over Starlink. I set up the core and the Starlink connection, and ran <span class="keep">the measurements.</span></p>
+<p class="small used">USRP, gNB</p>
+<details class="more">
+<summary aria-label="More: 5G base station with Starlink backhaul">More</summary>
+<p>The base station is a gNB with a USRP as its radio, and its backhaul to the 5G core runs over Starlink. The project asked how much latency the satellite link adds and how satellite handovers affect the backhaul. I worked on the design, set up the core, connected it over Starlink and ran <span class="keep">the measurements.</span></p>
+</details>
 </div>
 </article>
 <article class="row">
@@ -480,7 +484,7 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <article class="row">
 <p class="label venue"><span class="part"><a href="https://doi.org/10.1145/3789514.3792058">HotMobile 2026</a></span></p>
 <div class="body">
-<h3>预测星链<span class="keep">链路</span></h3>
+<h3>预测<span class="keep">星链链路</span></h3>
 <p class="summary">识别终端正在使用的卫星，预测下一颗，再预测每一秒<span class="keep">的吞吐量和时延。</span></p>
 <p class="result"><span class="keep">吞吐量</span>误差（MAE）为 <span class="keep">8.4 Mbps</span>，复现的<span class="keep">已发表</span><span class="keep">方法</span>为 29.5。用于<span class="keep">拥塞控制</span>时，<span class="keep">吞吐量</span><span class="keep">最多提高 20%。</span></p>
 <p class="small used">Python、PyTorch、gRPC、CUBIC、BBR</p>
@@ -506,19 +510,23 @@ h3 { margin-bottom: 4px; font-size: 18px; }
 <article class="row">
 <div class="body">
 <h3><span class="keep">5G 基站与星链回传</span></h3>
-<p>我参与的 <span class="keep">5G</span> 测试平台中，基站（gNB，射频前端为 USRP）经星链接入 <span class="keep">5G</span> <span class="keep">核心网</span>。项目研究卫星<span class="keep">链路</span>增加的时延，以及卫星切<span class="keep">换对回传的影响。</span></p>
-<p class="small tools-only">USRP、gNB</p>
+<p class="summary"><span class="keep">5G</span> 测试平台的基站经星链接入<span class="keep">核心网</span>。我搭建了<span class="keep">核心网</span>，<span class="keep">接通星链链路，并完成测量。</span></p>
+<p class="small used">USRP、gNB</p>
+<details class="more">
+<summary aria-label="详细: 5G 基站与星链回传">详细</summary>
+<p>基站是以 USRP 为射频前端的 gNB，到 <span class="keep">5G</span> <span class="keep">核心网</span>的回传经由星链。项目关注卫星<span class="keep">链路</span>增加的时延，以及卫星切换对回传的影响。我参与了方案设计，搭建<span class="keep">核心网</span>，<span class="keep">接通星链链路，并完成测量。</span></p>
+</details>
 </div>
 </article>
 <article class="row">
 <p class="label venue"><span class="part"><a href="https://doi.org/10.1109/INFOCOM59046.2026.11571440">INFOCOM 2026 海报</a></span></p>
 <div class="body">
 <h3>星链<span class="keep">视频通话</span></h3>
-<p class="summary">在真实星链<span class="keep">链路</span>上测试 WebRTC <span class="keep">视频通话</span>，并提出能提前应对<span class="keep">链路</span><span class="keep">变差的编码方案。</span></p>
+<p class="summary">在真实<span class="keep">星链链路</span>上测试 WebRTC <span class="keep">视频通话</span>，并提出能提前应对<span class="keep">链路</span><span class="keep">变差的编码方案。</span></p>
 <p class="small used">WebRTC、Docker</p>
 <details class="more">
 <summary aria-label="详细: 星链视频通话">详细</summary>
-<p>我用 Docker 搭建了 WebRTC 测试系统，在真实星链<span class="keep">链路</span>上进行<span class="keep">视频通话</span>并记录通话质量。我们在 INFOCOM 2026 海报中提出由<span class="keep">链路</span>预测驱动的视频编码方案：<span class="keep">链路</span>好时多发参考数据，在预测的低质量时<span class="keep">段主要发精简帧。</span></p>
+<p>我用 Docker 搭建了 WebRTC 测试系统，在真实<span class="keep">星链链路</span>上进行<span class="keep">视频通话</span>并记录通话质量。我们在 INFOCOM 2026 海报中提出由<span class="keep">链路</span>预测驱动的视频编码方案：<span class="keep">链路</span>好时多发参考数据，在预测的低质量时<span class="keep">段主要发精简帧。</span></p>
 </details>
 </div>
 </article>

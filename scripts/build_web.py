@@ -66,7 +66,7 @@ KEEP = {
                      r"|\d[\d,.]*\+? (?:Mbps|km|seconds|minutes|tests|traces|video streams)"
                      r"|\w+(?:-\w+)+"),  # words with a hyphen
     "zh": re.compile(r"Raspberry Pi|Jetson Nano|USRP B210|MATLAB 和 C\+\+|EE 250|30% 到 66%|最多提高 20%|NN-Defined|T-Mobile"
-                     r"|吞吐量|链路|拥塞控制|数据包|接收端|接收机|商用芯片|核心网|缓冲区|方法|已发表|SIGCOMM 2025|完成|随机初始化|视频通话|冲突信号|仿真|二等奖|南加州大学|实习|研发计划|此前我研究无线通信，|主要是 LoRa。"
+                     r"|吞吐量|(?:(?:接通)?星链)?链路|拥塞控制|数据包|接收端|接收机|商用芯片|核心网|缓冲区|方法|已发表|SIGCOMM 2025|完成|随机初始化|视频通话|冲突信号|仿真|二等奖|南加州大学|实习|研发计划|此前我研究无线通信，|主要是 LoRa。"
                      r"|[45]G(?:/5G)?|\d[\d,.]* ?(?:Mbps|%|公里|分钟|次|秒|条|万|倍|个|年|月)"),
 }
 

@@ -23,9 +23,9 @@ hubin@usc.edu | +1 (612) 456-3527 | hbbbba.github.io/Resume | linkedin.com/in/bi
 • 星链 Mobility 套餐的下行 TCP 平均只有 29 Mbps，UDP 为 128 Mbps，差距来自丢包。
 • 默认系统缓冲区下，星链加蜂窝的 MPTCP 几乎没有增益；增大缓冲区后，在 trace 驱动的仿真中比最优单链路高 30%（AT&T）和 66%（Verizon）。
 
-多路径 UDP、5G 测试平台与手机端神经视频 | UDP 套接字、USRP、树莓派、Android
+多路径 UDP、5G 测试平台与手机端神经视频 | UDP 套接字、5G 核心网、树莓派、Android
 • 编写多路径 UDP 的客户端、服务端和树莓派中继，数据包经两条链路发送，接收端去重。
-• 参与 5G 测试平台项目：基站（gNB，射频前端为 USRP）经星链接入 5G 核心网。
+• 搭建 5G 测试平台的核心网和星链回传（基站为 gNB，射频前端为 USRP），并完成测量。
 • 参与将课题组的神经视频通话系统 NIER（SIGCOMM 2025）移植到 Android 手机，并完成手机端测试。
 
 星链视频通话 | WebRTC、Docker
@@ -48,7 +48,7 @@ hubin@usc.edu | +1 (612) 456-3527 | hbbbba.github.io/Resume | linkedin.com/in/bi
 技能
 编程语言：Python、C/C++、MATLAB、Java（课程项目）
 网络：TCP/IP、UDP 套接字、拥塞控制（CUBIC、BBR）、MPTCP、WebRTC、iPerf、tcpdump、Wireshark
-无线：软件无线电（USRP、GNU Radio）、5G gNB 测试平台、4G/5G 测量、LoRa、WiFi/ZigBee 物理层
+无线：软件无线电（USRP、GNU Radio）、5G 核心网搭建、4G/5G 测量、LoRa、WiFi/ZigBee 物理层
 系统：Linux、Docker、AWS、gRPC、Android、树莓派、Git
 机器学习：PyTorch、GPU 训练、时间序列预测、GRU/LSTM、自监督学习
 

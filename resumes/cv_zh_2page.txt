@@ -28,8 +28,8 @@ hubin@usc.edu | +1 (612) 456-3527 | hbbbba.github.io/Resume | linkedin.com/in/bi
 • 默认系统缓冲区下，星链加蜂窝的 MPTCP 几乎没有增益；增大缓冲区后，在 trace 驱动的仿真中比最优单链路高 30%（AT&T）和 66%（Verizon）。
 • 参与开发测量时延和丢包的 Android 应用。
 
-5G 基站与星链回传 | USRP、gNB、5G 核心网
-• 参与 5G 测试平台项目：基站（gNB，射频前端为 USRP）经星链接入 5G 核心网，研究卫星链路增加的时延，以及卫星切换对回传的影响。
+5G 基站与星链回传 | 5G 核心网、gNB、USRP
+• 参与设计 5G 测试平台：基站（gNB，射频前端为 USRP）经星链接入 5G 核心网。搭建核心网和星链回传，并完成测量。项目关注卫星链路增加的时延和卫星切换对回传的影响。
 
 星链视频通话 | WebRTC、Docker
 • 用 Docker 搭建 WebRTC 测试系统，在真实星链链路上进行视频通话并记录通话质量。
@@ -56,7 +56,7 @@ hubin@usc.edu | +1 (612) 456-3527 | hbbbba.github.io/Resume | linkedin.com/in/bi
 技能
 编程语言：Python、C/C++、MATLAB、Java（课程项目）
 网络：TCP/IP、UDP 套接字、拥塞控制（CUBIC、BBR）、MPTCP、WebRTC、iPerf、tcpdump、Wireshark
-无线：软件无线电（USRP、GNU Radio）、5G gNB 测试平台、4G/5G 测量、LoRa、WiFi/ZigBee 物理层
+无线：软件无线电（USRP、GNU Radio）、5G 核心网搭建、4G/5G 测量、LoRa、WiFi/ZigBee 物理层
 系统：Linux、Docker、AWS、gRPC、Android、树莓派、Git
 机器学习：PyTorch、GPU 训练、时间序列预测、GRU/LSTM、自监督学习
 
